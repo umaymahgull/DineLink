@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Error handling and logging</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<nav class="top"><a href="index.html">&larr; All documents</a></nav>
+<header id="title-block-header">
+<h1 class="title">Error handling and logging</h1>
+</header>
+<h1 id="error-handling-and-logging">Error handling and logging</h1>
+<h2 id="custom-exceptions-coreexception">Custom exceptions
+(<code>core/exception/</code>)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Exception</th>
+<th>Type</th>
+<th>Thrown by</th>
+<th>Caught by</th>
+<th>What the user sees</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>OrderValidationException</code></td>
+<td>checked</td>
+<td><code>OrderBuilder.build()</code> when the cart is empty, has more
+than 30 lines, or a dish or deal is no longer available</td>
+<td><code>GuestViewModel.placeOrder</code></td>
+<td>The exception message, e.g. "Chicken Karahi is no longer available.
+Remove it from your cart."</td>
+</tr>
+<tr class="even">
+<td><code>IllegalOrderTransitionException</code></td>
+<td>unchecked</td>
+<td><code>OrderLifecycle.requireTransition()</code> when a status change
+is not allowed</td>
+<td><code>WaiterViewModel.canMove</code>,
+<code>KitchenActivity.canMove</code></td>
+<td>"This order has already moved on." Nothing is written to
+Firestore.</td>
+</tr>
+<tr class="odd">
+<td><code>CartStorageException</code></td>
+<td>checked</td>
+<td><code>CartStore.save()</code> / <code>load()</code> when the cart
+file cannot be written or read, or holds broken JSON (wraps the
+<code>IOException</code> / <code>JSONException</code>)</td>
+<td><code>CartAutoSaver.flush</code>,
+<code>GuestViewModel.readSavedCart</code></td>
+<td>Nothing. The cart keeps working in memory and the problem is
+logged.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Checked or unchecked?</strong> Problems the user can fix
+(change the cart) or that the code must plan for (disk full) are
+<strong>checked</strong>. A programming mistake (a button offered a move
+the state machine does not allow) is <strong>unchecked</strong>.</p>
+<h2 id="no-empty-catch-blocks">No empty catch blocks</h2>
+<p>Each of the old silent catch blocks now handles the problem and logs
+it:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Where</th>
+<th>Before</th>
+<th>After</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>GuestViewModel.saveCart</code> / <code>loadCart</code></td>
+<td><code>catch (Exception ignored) { }</code></td>
+<td>Moved into <code>CartStore</code> and <code>CartAutoSaver</code>;
+the failure is thrown as <code>CartStorageException</code>, caught and
+logged at WARNING</td>
+</tr>
+<tr class="even">
+<td><code>MealDbImporter.parse</code></td>
+<td><code>catch (Exception ignored)</code></td>
+<td><code>catch (JSONException e)</code>, logged at WARNING; an empty
+list is returned</td>
+</tr>
+<tr class="odd">
+<td><code>ReferrerHelper</code> (3 catches)</td>
+<td>one was empty, two were silent</td>
+<td>each logs at INFO / WARNING, then falls back to "no table"</td>
+</tr>
+<tr class="even">
+<td><code>QrHelper.qr</code></td>
+<td><code>catch (Exception e)</code> (SpotBugs REC)</td>
+<td>narrowed to <code>WriterException | IllegalArgumentException</code>,
+logged, blank bitmap returned</td>
+</tr>
+<tr class="odd">
+<td><code>QrPrintAdapter</code></td>
+<td>reported failure only</td>
+<td>also logged at SEVERE</td>
+</tr>
+<tr class="even">
+<td><code>GuestViewModel.tableNumber</code></td>
+<td><code>catch (Exception e)</code></td>
+<td><code>catch (NumberFormatException e)</code>, logged at FINE</td>
+</tr>
+</tbody>
+</table>
+<h2 id="logging-framework-javautillogging">Logging framework:
+<code>java.util.logging</code></h2>
+<ul>
+<li>Every class that logs has
+<code>private static final Logger LOG = Logger.getLogger(X.class.getName());</code></li>
+<li>On Android, <code>java.util.logging</code> output appears in
+<strong>Logcat</strong>, tagged with the class name.</li>
+<li>Levels used:</li>
+</ul>
+<table>
+<thead>
+<tr class="header">
+<th>Level</th>
+<th>Used for</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>SEVERE</code></td>
+<td>a user-visible feature failed completely</td>
+<td>printing the QR cards failed</td>
+</tr>
+<tr class="even">
+<td><code>WARNING</code></td>
+<td>something failed but the app carries on</td>
+<td>a Firestore read failed, the cart file could not be written, a
+status change was refused</td>
+</tr>
+<tr class="odd">
+<td><code>INFO</code></td>
+<td>normal but worth knowing</td>
+<td>an order was not sent because the cart was invalid; no install
+referrer</td>
+</tr>
+<tr class="even">
+<td><code>FINE</code></td>
+<td>developer detail</td>
+<td>"Cart saved (3 lines)"</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><code>android.util.Log</code> and <code>System.out.println</code>
+are no longer used for logging anywhere
+(<code>grep -rn "android.util.Log\|System.out" */src/main</code> finds
+nothing).</li>
+<li>Messages are built with string concatenation only inside
+<code>LOG.isLoggable(...)</code> guards, or with <code>{0}</code>
+parameters, so no text is built for a level that is switched off.</li>
+</ul>
+</body>
+</html>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shown while a dish photo loads, or when it has none. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape>
+            <solid android:color="@color/pine_700" />
+        </shape>
+    </item>
+    <item android:gravity="center" android:width="36dp" android:height="36dp"
+        android:drawable="@drawable/ic_restaurant_light" />
+</layer-list>

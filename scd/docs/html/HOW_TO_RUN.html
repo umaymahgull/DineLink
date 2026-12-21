@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>How to run DineLink in Android Studio</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+    /* CSS for syntax highlighting */
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<nav class="top"><a href="index.html">&larr; All documents</a></nav>
+<header id="title-block-header">
+<h1 class="title">How to run DineLink in Android Studio</h1>
+</header>
+<h1 id="how-to-run-dinelink-in-android-studio">How to run DineLink in
+Android Studio</h1>
+<p>DineLink is <strong>one app</strong>. On the Welcome screen people
+choose <strong>Continue as guest</strong>, <strong>Customer sign
+in</strong> or <strong>Staff sign in</strong>. It is built from three
+Gradle modules:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Module</th>
+<th>Run configuration</th>
+<th>Package</th>
+<th>Who uses it</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>guest</code> (<strong>DineLink</strong>)</td>
+<td><code>guest</code> (the only one you run)</td>
+<td><code>com.dinelink.guest</code></td>
+<td>Everyone: guests, customers, staff</td>
+</tr>
+<tr class="even">
+<td><code>staff</code> (library)</td>
+<td>none</td>
+<td><code>com.dinelink.staff</code></td>
+<td>Waiter, kitchen and owner screens, packaged into the app</td>
+</tr>
+<tr class="odd">
+<td><code>core</code> (library)</td>
+<td>none</td>
+<td><code>com.dinelink.core</code></td>
+<td>Shared code</td>
+</tr>
+</tbody>
+</table>
+<p>The app talks to the same free Firebase project (Spark plan, no
+credit card). Plan about 45 minutes for the first setup. After that,
+running the apps takes one click.</p>
+<hr />
+<h2 id="1-install-the-tools">1. Install the tools</h2>
+<ol type="1">
+<li>Install the latest stable <strong>Android Studio</strong> from <a
+href="https://developer.android.com/studio">https://developer.android.com/studio</a>.
+It already contains Java (JDK 21), so you do not need to install Java
+separately.</li>
+<li>Open Android Studio once and finish the setup wizard (choose
+<em>Standard</em>).</li>
+<li>Open <strong>Tools &gt; SDK Manager</strong>:
+<ul>
+<li><strong>SDK Platforms</strong> tab: tick <strong>Android 16 (API
+36)</strong>.</li>
+<li><strong>SDK Tools</strong> tab: make sure <strong>Android SDK
+Build-Tools</strong>, <strong>Android Emulator</strong> and
+<strong>Android SDK Platform-Tools</strong> are ticked.</li>
+<li>Click <strong>Apply</strong> and wait for the downloads.</li>
+</ul></li>
+</ol>
+<h2 id="2-open-the-project">2. Open the project</h2>
+<ol type="1">
+<li>Unzip <code>DineLink.zip</code> somewhere simple, for example
+<code>C:\Projects\DineLink</code> or <code>~/Projects/DineLink</code>
+(avoid paths with spaces or non-English letters).</li>
+<li>Android Studio: <strong>File &gt; Open</strong> and pick the
+<code>DineLink</code> folder (the one that contains
+<code>settings.gradle</code>).</li>
+<li>Click <strong>Trust Project</strong> if asked.</li>
+<li>Android Studio starts a <strong>Gradle sync</strong> by itself
+(bottom status bar). The first sync downloads libraries and can take 5
+to 10 minutes. Wait until it says <em>Gradle sync finished</em>.
+<ul>
+<li>If it asks to use the <strong>Gradle wrapper</strong>, say yes.</li>
+<li>If the <strong>AGP Upgrade Assistant</strong> pops up, you can click
+<em>Remind me later</em>. The project builds as it is.</li>
+</ul></li>
+</ol>
+<blockquote>
+<p>The project ships with a <code>google-services.json</code> in
+<strong>both</strong> <code>guest/</code> and <code>staff/</code> (the
+same file, because one Firebase project has both apps). Replace it as in
+step 3. The apps will compile, but they cannot talk to Firebase until
+you replace it in step 3.</p>
+</blockquote>
+<h2 id="3-create-your-firebase-project-one-time">3. Create your Firebase
+project (one time)</h2>
+<ol type="1">
+<li>Go to <a
+href="https://console.firebase.google.com">https://console.firebase.google.com</a>
+and click <strong>Create a project</strong>. Name it e.g.
+<code>dinelink-demo</code>. Skip Google Analytics. Stay on the free
+<strong>Spark</strong> plan.</li>
+<li><strong>Add one Android app</strong> (the Android icon on the
+project overview):
+<ul>
+<li>Package name <code>com.dinelink.guest</code>, nickname "DineLink".
+(No second app is needed any more.)</li>
+<li>Add the <strong>SHA-1</strong> of your debug key (needed for Google
+sign-in): in Android Studio open the <strong>Gradle</strong> panel
+(right side) &gt; <code>DineLink</code> &gt; <code>guest</code> &gt;
+<em>Tasks</em> &gt; <em>android</em> &gt; double-click
+<strong>signingReport</strong>, then copy the <code>SHA1:</code> line of
+the <code>debug</code> variant. (If you don't see the task list, enable
+<em>Settings &gt; Experimental &gt; Configure all Gradle tasks during
+sync</em>, or run <code>./gradlew :guest:signingReport</code> in the
+Terminal tab.) The same SHA-1 works for all screens, since it is one
+app.</li>
+</ul></li>
+<li>Download <strong>google-services.json</strong> and
+<strong>replace</strong> <code>guest/google-services.json</code> with
+it. (<code>staff/google-services.json</code> no longer exists.)</li>
+<li><strong>Authentication &gt; Get started &gt; Sign-in
+method</strong>, enable:
+<ul>
+<li><strong>Anonymous</strong> (guests are signed in silently)</li>
+<li><strong>Email/Password</strong> (staff accounts)</li>
+<li><strong>Google</strong> (optional "keep my history" for guests).
+Open the Google provider again and copy the <strong>Web client
+ID</strong> (looks like
+<code>1234-abc.apps.googleusercontent.com</code>). Paste it into
+<code>guest/build.gradle</code> as the value of
+<code>WEB_CLIENT_ID</code>.</li>
+</ul></li>
+<li><strong>Firestore Database &gt; Create database</strong> &gt;
+<em>Start in production mode</em> &gt; choose the region nearest to you
+(it cannot be changed later).</li>
+<li><strong>Firestore rules</strong>: open the <em>Rules</em> tab,
+delete everything, paste the whole content of
+<code>firebase/firestore.rules</code>, click <strong>Publish</strong>.
+<em>(Or with the Firebase CLI, see step 10.)</em></li>
+<li><em>(No AI setup is needed: the AI features are future scope and not
+part of this version.)</em></li>
+<li><strong>Hosting address</strong>: in <code>gradle.properties</code>
+set <code>hostingHost</code> to your project's address, e.g.
+<code>dinelink-demo.web.app</code> (Firebase console &gt; Hosting shows
+it). This one value is used by both apps: it is the address printed
+inside every table QR code (staff) and the App Link the guest app opens
+(guest).</li>
+<li>In Android Studio click <strong>File &gt; Sync Project with Gradle
+Files</strong> after editing a <code>build.gradle</code> or
+<code>gradle.properties</code> file.</li>
+</ol>
+<h2 id="4-create-the-emulator-or-use-your-phone">4. Create the emulator
+(or use your phone)</h2>
+<p><strong>Emulator:</strong> <em>Tools &gt; Device Manager &gt; + &gt;
+Create Virtual Device</em> &gt; pick <strong>Pixel 8</strong> &gt; pick
+a system image <strong>with Google Play</strong> (API 35 or 36) &gt;
+Finish. Google Play images are needed for the QR scanner and Google
+sign-in.</p>
+<p><strong>Real phone (recommended for the QR code):</strong>
+<em>Settings &gt; About phone</em> &gt; tap <em>Build number</em> 7
+times, then <em>Developer options &gt; USB debugging</em> on. Plug it in
+and allow the computer.</p>
+<h2 id="5-make-yourself-the-owner">5. Make yourself the owner</h2>
+<ol type="1">
+<li>In the toolbar, pick the <strong>guest</strong> run configuration
+(the drop-down left of the green button).</li>
+<li>Click the green <strong>Run</strong> button. On the Welcome screen
+tap <strong>Staff sign in</strong>.</li>
+<li>Tap <strong>Create staff account</strong>, enter your name, email
+and a password (8+ characters). You now see "Waiting for the
+owner".</li>
+<li><strong>Owner bootstrap (only once):</strong> in the Firebase
+console open <strong>Firestore Database &gt; Data &gt; users</strong>,
+click your document, and change the field <code>role</code> from
+<code>pending</code> to <code>owner</code>. The app moves to the owner
+screens by itself within a second.</li>
+<li>In the owner app open the menu (three lines, top left) &gt;
+<strong>Settings</strong> &gt; <strong>Load demo data</strong>. This
+creates the "Dera Kitchen" restaurant: 6 categories, 15 dishes with
+photos, 12 tables and 3 deals.</li>
+</ol>
+<h2 id="6-run-the-guest-app">6. Run the guest app</h2>
+<ol type="1">
+<li>In the toolbar, pick the <strong>guest</strong> run configuration
+&gt; <strong>Run</strong>.</li>
+<li>On "Find your table", type <strong>4</strong> and tap
+<em>Continue</em> (or scan a printed QR, step 8).</li>
+<li>The table is still closed. In the <strong>staff</strong> app (keep
+both installed), go to <strong>Waiter view</strong> &gt; tap
+<strong>Table 4</strong> &gt; <em>Open table</em>. Note the 4-digit
+PIN.</li>
+<li>Back in the guest app enter your name and the PIN, tap <strong>Join
+table</strong> and order.</li>
+</ol>
+<p>Tip: install both apps on the same emulator. Switch between them with
+the recent-apps button.</p>
+<h2 id="7-a-full-demo-step-by-step">7. A full demo, step by step</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Where</th>
+<th>What to do</th>
+<th>What you should see</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Staff (owner)</td>
+<td>Settings &gt; Load demo data</td>
+<td>Toast "Demo data loaded"</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Staff &gt; Waiter view</td>
+<td>Tap Table 4 &gt; Open table</td>
+<td>Tile turns green, PIN shown</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Guest</td>
+<td>Type table 4, enter name + PIN, Join</td>
+<td>Menu with categories and deals</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Guest</td>
+<td>Tap Chicken Karahi &gt; Half &gt; Add to cart &gt; Cart &gt; Place
+order</td>
+<td>Order shows <em>Pending</em> in Orders</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Staff &gt; Waiter &gt; Orders</td>
+<td>Accept</td>
+<td>Guest sees <em>Accepted</em> and "~18 min"</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Staff &gt; Kitchen view</td>
+<td>Start cooking, then Mark ready</td>
+<td>Guest gets "ready" notification; waiter gets one too</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Staff &gt; Waiter &gt; Table 4</td>
+<td>Mark served</td>
+<td>Guest stepper reaches <em>Served</em></td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>Guest</td>
+<td>Call waiter &gt; Water</td>
+<td>Waiter Calls tab shows it with a timer (red after 3 min)</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>Guest</td>
+<td>Menu &gt; tap the "Family karahi" deal card</td>
+<td>Deal details: dishes, price, "You save", Add to cart</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>Guest</td>
+<td>Bill &gt; tip 10% &gt; Split equally &gt; Cash &gt; Request
+payment</td>
+<td>Table tile turns amber</td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td>Staff &gt; Waiter &gt; Table 4 &gt; Bill</td>
+<td>Confirm payment</td>
+<td>Guest sees receipt + rating dialog</td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td>Staff (owner) &gt; Dashboard</td>
+<td>Open it</td>
+<td>Orders today, sales, busiest hour, best sellers, rating</td>
+</tr>
+</tbody>
+</table>
+<h2
+id="8-table-qr-codes-optional-for-the-real-scan-at-the-table-flow">8.
+Table QR codes (optional, for the real "scan at the table" flow)</h2>
+<ol type="1">
+<li>Owner &gt; <strong>Tables</strong> &gt; <strong>QR codes</strong>
+&gt; <strong>Print all</strong> (or "Save as PDF" in the print
+screen).</li>
+<li>Each code opens
+<code>https://&lt;your-project&gt;.web.app/t/T04</code>.</li>
+<li>That link must be served by <strong>Firebase Hosting</strong>, see
+step 10. Until the guest app is on Google Play, set
+<code>USE_APK = true</code> in
+<code>firebase/hosting/public/t/index.html</code> and put your APK in
+<code>firebase/hosting/public/apk/dinelink-guest.apk</code> (step
+11).</li>
+<li>Inside the guest app you can always use <strong>Scan table
+QR</strong> or type the number, so QR hosting is not needed for a class
+demo.</li>
+</ol>
+<h2 id="9-run-the-unit-tests">9. Run the unit tests</h2>
+<p>In the Project panel right-click <code>core/src/test/java</code> &gt;
+<strong>Run 'Tests in java'</strong>. 25 tests check the bill maths,
+prep-time estimate, allergen guessing and formatting. The tests live in
+the <code>core</code> module because that is where the logic they test
+lives.</p>
+<h2
+id="10-firebase-cli-optional-rules-indexes-and-hosting-from-the-terminal">10.
+Firebase CLI (optional: rules, indexes and hosting from the
+terminal)</h2>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">npm</span> install <span class="at">-g</span> firebase-tools</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">firebase</span> login</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> firebase</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="ex">firebase</span> use <span class="at">--add</span>            <span class="co"># pick your project</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="ex">firebase</span> deploy <span class="at">--only</span> firestore:rules,firestore:indexes,hosting</span></code></pre></div>
+<p>Rules tests against the local emulator (spec Section 16):</p>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> firebase/rules-test</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">npm</span> install</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="ex">npm</span> test</span></code></pre></div>
+<h2 id="11-build-an-apk-to-hand-out">11. Build an APK to hand out</h2>
+<p><em>Build &gt; Generate App Bundles or APKs &gt; Generate APKs</em>
+and pick the module you want (<code>guest</code> or <code>staff</code>).
+The file appears under <code>guest/build/outputs/apk/</code> or
+<code>staff/build/outputs/apk/</code>. Release builds are signed with
+the debug key so they install anywhere for a demo; use your own key
+before publishing to Google Play. For App Links, put the SHA-256 of the
+signing key into
+<code>firebase/hosting/public/.well-known/assetlinks.json</code>.</p>
+<hr />
+<h2 id="troubleshooting">Troubleshooting</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Problem</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Sync fails with <em>"SDK location not found"</em></td>
+<td><em>File &gt; Project Structure &gt; SDK Location</em>, choose the
+Android SDK folder (Android Studio fills
+<code>local.properties</code>).</td>
+</tr>
+<tr class="even">
+<td>Sync says <em>compileSdk 36 not installed</em></td>
+<td>Step 1.3, install Android 16 (API 36).</td>
+</tr>
+<tr class="odd">
+<td><em>"No matching client found for package name"</em></td>
+<td><code>google-services.json</code> is the placeholder or from another
+project. Download it again (step 3.3) after adding <strong>both</strong>
+package names.</td>
+</tr>
+<tr class="even">
+<td>Guest app stuck on "Opening your table"</td>
+<td>Anonymous sign-in is not enabled (step 3.4), or no internet on the
+emulator.</td>
+</tr>
+<tr class="odd">
+<td>"Wrong PIN" although it is right</td>
+<td>The waiter re-opened the table and got a new PIN. Check Waiter &gt;
+table &gt; Session.</td>
+</tr>
+<tr class="even">
+<td>Lists stay empty, Logcat shows <code>PERMISSION_DENIED</code></td>
+<td>Rules not published (step 3.6), or your user is still
+<code>pending</code>.</td>
+</tr>
+<tr class="odd">
+<td>Staff account stays on "Waiting for the owner"</td>
+<td>Set <code>role</code> to <code>owner</code> (first account) or
+approve it in Owner &gt; Staff.</td>
+</tr>
+<tr class="even">
+<td>Google sign-in: "No credentials available"</td>
+<td>Add the debug SHA-1 (step 3.2), paste the Web client ID (step 3.4),
+use an emulator image <strong>with Google Play</strong> and sign in to a
+Google account on it.</td>
+</tr>
+<tr class="odd">
+<td>Scanner button does nothing</td>
+<td>The emulator image has no Google Play, or Play services are still
+updating. Type the table number instead.</td>
+</tr>
+<tr class="even">
+<td><code>Execution failed for task ':guest:processDebugGoogleServices'</code>
+(or <code>:staff:</code>)</td>
+<td><code>google-services.json</code> must sit directly in the
+<code>guest/</code> and in the <code>staff/</code> folder.</td>
+</tr>
+<tr class="odd">
+<td>Android Studio wants a newer AGP / Gradle</td>
+<td>Optional. The wrapper (Gradle 8.14.3, AGP 8.12) works with current
+Android Studio.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="project-map-where-to-look">Project map (where to look)</h2>
+<pre><code>core/    shared Android library: models, Firebase repositories (core/data), bill/prep logic, theme, icons
+         core/src/test/  unit tests
+guest/   the app (WelcomeActivity -&gt; EntryActivity -&gt; GuestMainActivity, CustomerAuthActivity)
+staff/   library with the staff screens (StaffLaunchActivity -&gt; Waiter / Kitchen / Owner), packaged inside the guest app
+firebase/        firestore.rules, indexes, hosting page, rules tests
+DECISIONS.md     every choice made where the spec left room</code></pre>
+<h2
+id="republish-the-firestore-rules-after-the-one-app-change">Republish
+the Firestore rules after the one-app change</h2>
+<p>The one-app version adds a <code>customer</code> (member) role. Open
+<strong>Firestore Database &gt; Rules</strong>, paste the new contents
+of <code>firebase/firestore.rules</code> and click
+<strong>Publish</strong>. Without this, "Create membership" is refused.
+Uninstall the old DineLink and DineLink Staff apps before installing
+this one.</p>
+</body>
+</html>

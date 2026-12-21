@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>CartLine.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">core</a> &gt; <a href="index.source.html" class="el_package">com.dinelink.core.model</a> &gt; <span class="el_source">CartLine.java</span></div><h1>CartLine.java</h1><pre class="source lang-java linenums">package com.dinelink.core.model;
+
+import java.util.Objects;
+
+/**
+ * One line in the guest's cart (kept on the phone only, saved as JSON in SharedPreferences).
+ * It becomes an {@link OrderItem} when the order is placed.
+ */
+public class CartLine {
+    public String itemId;
+    public String name;
+    public int unitPrice;    // includes size delta
+<span class="fc" id="L13">    public int qty = 1;</span>
+    public String sizeName;
+    public int spiceLevel;
+    public String notes;
+    public String station;
+    public String imageUrl;
+<span class="fc" id="L19">    public String source = &quot;manual&quot;; // how the line was added (always &quot;manual&quot;)</span>
+
+<span class="fc" id="L21">    public CartLine() { }</span>
+
+    /** @return price of this line: unit price times quantity */
+    public int lineTotal() {
+<span class="fc" id="L25">        return unitPrice * qty;</span>
+    }
+
+    /** @return true if {@code other} is the same dish, size and note (so the two lines can merge) */
+    public boolean sameChoiceAs(CartLine other) {
+<span class="fc bfc" id="L30" title="All 4 branches covered.">        return Objects.equals(itemId, other.itemId) &amp;&amp; Objects.equals(sizeName, other.sizeName)</span>
+<span class="fc bfc" id="L31" title="All 2 branches covered.">                &amp;&amp; Objects.equals(notes, other.notes);</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

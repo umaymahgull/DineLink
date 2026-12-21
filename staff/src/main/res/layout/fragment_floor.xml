@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- FloorMapFragment: colour legend, then every table as a tile. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <!-- Legend: Closed / Open / Billing / Call -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="8dp">
+
+        <TextView
+            style="@style/DL.Caption"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:drawablePadding="4dp"
+            android:text="Closed"
+            android:drawableStart="@drawable/bg_dot"
+            android:drawableTint="@color/line_strong" />
+
+        <TextView
+            style="@style/DL.Caption"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="14dp"
+            android:drawablePadding="4dp"
+            android:text="Open"
+            android:drawableStart="@drawable/bg_dot"
+            android:drawableTint="@color/leaf" />
+
+        <TextView
+            style="@style/DL.Caption"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="14dp"
+            android:drawablePadding="4dp"
+            android:text="Billing"
+            android:drawableStart="@drawable/bg_dot"
+            android:drawableTint="@color/saffron" />
+
+        <TextView
+            style="@style/DL.Caption"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="14dp"
+            android:drawablePadding="4dp"
+            android:text="Call"
+            android:drawableStart="@drawable/bg_dot"
+            android:drawableTint="@color/chili" />
+    </LinearLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/tablesGrid"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:paddingStart="10dp"
+            android:paddingEnd="10dp"
+            android:paddingBottom="12dp" />
+
+        <com.dinelink.core.ui.EmptyStateView
+            android:id="@+id/emptyView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:visibility="gone" />
+    </FrameLayout>
+
+    <TextView
+        style="@style/DL.Caption"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:padding="10dp"
+        android:text="Tap a closed table to seat guests. Tap an open table for orders, bill and session." />
+</LinearLayout>

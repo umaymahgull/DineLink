@@ -1,0 +1,23 @@
+// settings.gradle - tells Gradle where to download plugins and libraries from,
+// and which modules belong to this project:
+//   :core   shared Android library (models, Firebase repositories, bill/prep/AI logic, theme, icons)
+//   :guest  THE app (com.dinelink.guest): welcome, diner and customer screens, and it packages :staff
+//   :staff  library with the waiter, kitchen and owner screens (opened from the welcome screen)
+pluginManagement {
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+rootProject.name = "DineLink"
+include ':core'
+include ':guest'
+include ':staff'

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- GuestMainActivity: screens swap inside "container"; bottom tabs Menu, Orders, Bill, Account. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <androidx.fragment.app.FragmentContainerView
+        android:id="@+id/container"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/bottomNav"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/pine_800"
+        app:itemActiveIndicatorStyle="@style/Widget.DineLink.NavIndicator"
+        app:itemIconTint="@color/nav_item_dark"
+        app:itemTextColor="@color/nav_item_dark"
+        app:labelVisibilityMode="labeled"
+        app:menu="@menu/guest_bottom_nav" />
+</LinearLayout>

@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Code smell and refactoring report (Phase C)</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+    /* CSS for syntax highlighting */
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<nav class="top"><a href="index.html">&larr; All documents</a></nav>
+<header id="title-block-header">
+<h1 class="title">Code smell and refactoring report (Phase C)</h1>
+</header>
+<h1 id="code-smell-and-refactoring-report-phase-c">Code smell and
+refactoring report (Phase C)</h1>
+<p>All 25 existing unit tests passed before the refactoring started.
+After every step the full suite was run again and the debug APK was
+rebuilt. At the end: <strong>128 tests, 0 failures</strong>, APK builds.
+Behaviour seen by guests and staff is unchanged, apart from the clearer
+messages listed in <code>docs/defects.md</code>.</p>
+<h2 id="before-and-after-metrics">Before and after metrics</h2>
+<p>Tools and settings are in <code>config/quality/README.md</code>; raw
+reports are in <code>docs/quality/before</code> and
+<code>docs/quality/after</code>.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Metric</th>
+<th style="text-align: right;">Before</th>
+<th style="text-align: right;">After</th>
+<th>Change</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Checkstyle warnings
+(<code>config/quality/checkstyle.xml</code>)</td>
+<td style="text-align: right;">332</td>
+<td style="text-align: right;">269</td>
+<td>−63 (−19 %)</td>
+</tr>
+<tr class="even">
+<td>PMD violations, quickstart rules (all)</td>
+<td style="text-align: right;">541</td>
+<td style="text-align: right;">514</td>
+<td>−27</td>
+</tr>
+<tr class="odd">
+<td>PMD violations, excluding the one-line-<code>if</code> brace style
+rule ¹</td>
+<td style="text-align: right;">101</td>
+<td style="text-align: right;">77</td>
+<td>−24 (−24 %)</td>
+</tr>
+<tr class="even">
+<td>SpotBugs findings (all priorities)</td>
+<td style="text-align: right;">80</td>
+<td style="text-align: right;">76</td>
+<td>−4 (all REC / DE "caught Exception" findings gone)</td>
+</tr>
+<tr class="odd">
+<td>Longest method (lines)</td>
+<td style="text-align: right;">79
+(<code>DemoDataSeeder.seed</code>)</td>
+<td style="text-align: right;">49
+(<code>GuestMainActivity.onCreate</code>)</td>
+<td>−38 %</td>
+</tr>
+<tr class="even">
+<td>Methods longer than 30 lines</td>
+<td style="text-align: right;">35</td>
+<td style="text-align: right;">31</td>
+<td>−4</td>
+</tr>
+<tr class="odd">
+<td>Duplicated code blocks (PMD CPD, ≥ 60 tokens)</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">5</td>
+<td>−3</td>
+</tr>
+<tr class="even">
+<td>Copies of the Firestore listener boilerplate ²</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">0</td>
+<td>replaced by one adapter</td>
+</tr>
+<tr class="odd">
+<td>Checkstyle magic numbers</td>
+<td style="text-align: right;">196</td>
+<td style="text-align: right;">172</td>
+<td>−24</td>
+</tr>
+<tr class="even">
+<td>Checkstyle cyclomatic complexity &gt; 10</td>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">17</td>
+<td>−4</td>
+</tr>
+<tr class="odd">
+<td>Largest logic class (<code>GuestViewModel</code>)</td>
+<td style="text-align: right;">566 lines</td>
+<td style="text-align: right;">494 lines</td>
+<td>cart, file and order-building code moved out</td>
+</tr>
+<tr class="even">
+<td>Line coverage, core logic (JaCoCo)</td>
+<td style="text-align: right;">58.5 %</td>
+<td style="text-align: right;"><strong>93.6 %</strong></td>
+<td>+35 points</td>
+</tr>
+<tr class="odd">
+<td>Unit tests</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">128</td>
+<td>+103</td>
+</tr>
+</tbody>
+</table>
+<p>¹ <code>ControlStatementBraces</code> (437 of the PMD hits) flags
+one-line <code>if (x) return;</code> statements. That style is used on
+purpose throughout the project (see DECISIONS.md) and was left as it is,
+so the second PMD row shows the other rules on their own. ² Each copy
+was 8–12 lines, below CPD's 60-token threshold, so CPD did not count
+them.</p>
+<hr />
+<h2 id="smell-1-duplicated-code-repository-listeners">Smell 1:
+Duplicated code (repository listeners)</h2>
+<ul>
+<li><strong>Where:</strong> <code>MenuRepository</code>,
+<code>OrderRepository</code>, <code>TableRepository</code>,
+<code>UserRepository</code>, <code>ConfigRepository</code>,
+<code>SessionRepository</code>, <code>CallRepository</code>,
+<code>BillRepository</code>, <code>KitchenRepository</code> (19
+methods).</li>
+<li><strong>Problem:</strong> every <code>observe…</code> method
+repeated the same error check, logging, null check, conversion and sort.
+A change to the error handling meant 19 edits.</li>
+<li><strong>Refactoring:</strong> <em>Extract Class</em> into one
+<strong>Adapter</strong>, <code>FirestoreListeners</code>.</li>
+</ul>
+<p>Before (<code>TableRepository.observeTables</code>):</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="op">.</span><span class="fu">addSnapshotListener</span><span class="op">((</span>snapshot<span class="op">,</span> error<span class="op">)</span> <span class="op">-&gt;</span> <span class="op">{</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>error <span class="op">!=</span> <span class="kw">null</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>        Log<span class="op">.</span><span class="fu">w</span><span class="op">(</span><span class="st">&quot;DineLink&quot;</span><span class="op">,</span> <span class="st">&quot;Could not read tables&quot;</span><span class="op">,</span> error<span class="op">);</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span><span class="op">;</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    <span class="bu">List</span><span class="op">&lt;</span>DiningTable<span class="op">&gt;</span> tables <span class="op">=</span> snapshot<span class="op">.</span><span class="fu">toObjects</span><span class="op">(</span>DiningTable<span class="op">.</span><span class="fu">class</span><span class="op">);</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    tables<span class="op">.</span><span class="fu">sort</span><span class="op">((</span>a<span class="op">,</span> b<span class="op">)</span> <span class="op">-&gt;</span> <span class="bu">Integer</span><span class="op">.</span><span class="fu">compare</span><span class="op">(</span>a<span class="op">.</span><span class="fu">number</span><span class="op">,</span> b<span class="op">.</span><span class="fu">number</span><span class="op">));</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    callback<span class="op">.</span><span class="fu">onData</span><span class="op">(</span>tables<span class="op">);</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="op">});</span></span></code></pre></div>
+<p>After:</p>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="op">.</span><span class="fu">addSnapshotListener</span><span class="op">(</span>FirestoreListeners<span class="op">.</span><span class="fu">list</span><span class="op">(</span>DiningTable<span class="op">.</span><span class="fu">class</span><span class="op">,</span> <span class="st">&quot;tables&quot;</span><span class="op">,</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>        <span class="bu">Comparator</span><span class="op">.</span><span class="fu">comparingInt</span><span class="op">((</span>DiningTable t<span class="op">)</span> <span class="op">-&gt;</span> t<span class="op">.</span><span class="fu">number</span><span class="op">),</span> <span class="kw">null</span><span class="op">,</span> callback<span class="op">));</span></span></code></pre></div>
+<p>The same kind of change removed three duplicated UI blocks:
+<code>OrderCardActions</code> (Orders queue and table sheet),
+<code>OwnerListHeader</code> (five owner pages) and
+<code>StaffSession.showAccountMenu</code> (waiter and kitchen screens).
+CPD duplicated blocks went from 8 to 5.</p>
+<h2 id="smell-2-long-method-guestviewmodelplaceorder-59-lines">Smell 2:
+Long method (<code>GuestViewModel.placeOrder</code>, 59 lines)</h2>
+<ul>
+<li><strong>Problem:</strong> one method checked the cart, the table,
+the rate limit and the line limit, checked every dish and deal, built
+the item maps, built the order map, sent it and handled the result.</li>
+<li><strong>Refactoring:</strong> <em>Replace Method with Method
+Object</em>, using a <strong>Builder</strong>
+(<code>OrderBuilder</code>) and <em>Extract Method</em>
+(<code>send</code>, <code>dishAvailable</code>,
+<code>dealActive</code>).</li>
+</ul>
+<p>Before (part):</p>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> <span class="op">(</span>CartLine l <span class="op">:</span> lines<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>l<span class="op">.</span><span class="fu">itemId</span><span class="op">.</span><span class="fu">startsWith</span><span class="op">(</span><span class="st">&quot;deal:&quot;</span><span class="op">))</span> <span class="op">{</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="op">(!</span><span class="fu">dealActive</span><span class="op">(</span>l<span class="op">.</span><span class="fu">itemId</span><span class="op">.</span><span class="fu">substring</span><span class="op">(</span><span class="dv">5</span><span class="op">)))</span> <span class="op">{</span> result<span class="op">.</span><span class="fu">done</span><span class="op">(</span><span class="kw">false</span><span class="op">,</span> l<span class="op">.</span><span class="fu">name</span> <span class="op">+</span> <span class="st">&quot; is no longer available...&quot;</span><span class="op">);</span> <span class="cf">return</span><span class="op">;</span> <span class="op">}</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span> <span class="cf">else</span> <span class="op">{</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>        <span class="bu">MenuItem</span> m <span class="op">=</span> <span class="fu">findItem</span><span class="op">(</span>l<span class="op">.</span><span class="fu">itemId</span><span class="op">);</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="op">(</span>m <span class="op">==</span> <span class="kw">null</span> <span class="op">||</span> <span class="op">!</span>m<span class="op">.</span><span class="fu">isAvailable</span><span class="op">)</span> <span class="op">{</span> result<span class="op">.</span><span class="fu">done</span><span class="op">(</span><span class="kw">false</span><span class="op">,</span> l<span class="op">.</span><span class="fu">name</span> <span class="op">+</span> <span class="st">&quot; is no longer available...&quot;</span><span class="op">);</span> <span class="cf">return</span><span class="op">;</span> <span class="op">}</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    <span class="bu">Map</span><span class="op">&lt;</span><span class="bu">String</span><span class="op">,</span> <span class="bu">Object</span><span class="op">&gt;</span> it <span class="op">=</span> <span class="kw">new</span> <span class="bu">HashMap</span><span class="op">&lt;&gt;();</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>    it<span class="op">.</span><span class="fu">put</span><span class="op">(</span><span class="st">&quot;itemId&quot;</span><span class="op">,</span> l<span class="op">.</span><span class="fu">itemId</span><span class="op">);</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>    <span class="kw">...</span> <span class="dv">7</span> more puts <span class="kw">...</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="bu">Map</span><span class="op">&lt;</span><span class="bu">String</span><span class="op">,</span> <span class="bu">Object</span><span class="op">&gt;</span> order <span class="op">=</span> <span class="kw">new</span> <span class="bu">HashMap</span><span class="op">&lt;&gt;();</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>order<span class="op">.</span><span class="fu">put</span><span class="op">(</span><span class="st">&quot;sessionId&quot;</span><span class="op">,</span> joinedSessionId<span class="op">);</span></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a><span class="kw">...</span> <span class="dv">8</span> more puts <span class="kw">...</span></span></code></pre></div>
+<p>After:</p>
+<div class="sourceCode" id="cb4"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span> <span class="op">{</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    order <span class="op">=</span> <span class="kw">new</span> <span class="fu">OrderBuilder</span><span class="op">().</span><span class="fu">session</span><span class="op">(</span>joinedSessionId<span class="op">).</span><span class="fu">table</span><span class="op">(</span>t<span class="op">.</span><span class="fu">id</span><span class="op">,</span> t<span class="op">.</span><span class="fu">number</span><span class="op">)</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>            <span class="op">.</span><span class="fu">placedBy</span><span class="op">(</span>uid<span class="op">,</span> <span class="fu">myName</span><span class="op">()).</span><span class="fu">lines</span><span class="op">(</span>cartModel<span class="op">.</span><span class="fu">snapshot</span><span class="op">()).</span><span class="fu">note</span><span class="op">(</span>note<span class="op">)</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>            <span class="op">.</span><span class="fu">dishAvailable</span><span class="op">(</span><span class="kw">this</span><span class="op">::</span>dishAvailable<span class="op">).</span><span class="fu">dealActive</span><span class="op">(</span><span class="kw">this</span><span class="op">::</span>dealActive<span class="op">)</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>            <span class="op">.</span><span class="fu">build</span><span class="op">();</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="op">}</span> <span class="cf">catch</span> <span class="op">(</span>OrderValidationException e<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>    result<span class="op">.</span><span class="fu">done</span><span class="op">(</span><span class="kw">false</span><span class="op">,</span> e<span class="op">.</span><span class="fu">getMessage</span><span class="op">());</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span><span class="op">;</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="fu">send</span><span class="op">(</span>order<span class="op">,</span> now<span class="op">,</span> result<span class="op">);</span></span></code></pre></div>
+<p>The same <em>Extract Method</em> treatment was applied to
+<code>DemoDataSeeder.seed</code> (79 lines → five <code>seed…</code>
+steps), <code>DealsFragment.edit</code> (60 → <code>addDishRow</code>,
+<code>changeDishQty</code>, <code>save</code>),
+<code>MenuItemEditFragment.save</code> (56 →
+<code>validationError</code>, <code>negativeSizeError</code>,
+<code>sizeFields</code>, <code>dishFields</code>) and
+<code>DashboardFragment.renderNumbers</code> (54 → three render methods
+plus <code>SalesReport</code>).</p>
+<h2 id="smell-3-large-class-guestviewmodel-566-lines">Smell 3: Large
+class (<code>GuestViewModel</code>, 566 lines)</h2>
+<ul>
+<li><strong>Problem:</strong> one class handled table and session
+listening, membership, notifications, cart rules, JSON saving, deal
+lines and order building.</li>
+<li><strong>Refactoring:</strong> <em>Extract Class</em>. The new
+<code>Cart</code> (model and observable), <code>CartLineFactory</code>,
+<code>CartStore</code> (file I/O) and <code>CartAutoSaver</code>
+(background saving) take the cart work; <code>OrderBuilder</code> takes
+the order building. The ViewModel's public methods are unchanged, so no
+screen had to change.</li>
+</ul>
+<p>Before:</p>
+<div class="sourceCode" id="cb5"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="kw">private</span> <span class="dt">void</span> <span class="fu">saveCart</span><span class="op">(</span><span class="bu">List</span><span class="op">&lt;</span>CartLine<span class="op">&gt;</span> list<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    JSONArray arr <span class="op">=</span> <span class="kw">new</span> <span class="fu">JSONArray</span><span class="op">();</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">try</span> <span class="op">{</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> <span class="op">(</span>CartLine l <span class="op">:</span> list<span class="op">)</span> <span class="op">{</span> JSONObject o <span class="op">=</span> <span class="kw">new</span> <span class="fu">JSONObject</span><span class="op">();</span> o<span class="op">.</span><span class="fu">put</span><span class="op">(</span><span class="st">&quot;itemId&quot;</span><span class="op">,</span> l<span class="op">.</span><span class="fu">itemId</span><span class="op">);</span> <span class="kw">...</span> <span class="op">}</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span> <span class="cf">catch</span> <span class="op">(</span><span class="bu">Exception</span> ignored<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>        <span class="co">// nothing useful to do; the cart simply is not saved</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>    Prefs<span class="op">.</span><span class="fu">putString</span><span class="op">(</span><span class="fu">getApplication</span><span class="op">(),</span> Prefs<span class="op">.</span><span class="fu">CART_JSON</span><span class="op">,</span> arr<span class="op">.</span><span class="fu">toString</span><span class="op">());</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p>After:</p>
+<div class="sourceCode" id="cb6"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="dt">void</span> <span class="fu">addToCart</span><span class="op">(</span>CartLine line<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    cartModel<span class="op">.</span><span class="fu">add</span><span class="op">(</span>line<span class="op">);</span>      <span class="co">// Cart tells its observers; CartAutoSaver writes cart.json in the background</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<h2 id="smell-4-switch--if-else-chains-on-type">Smell 4: Switch /
+if-else chains on type</h2>
+<p><strong>(a) Bill split</strong> in
+<code>BillCalculator.splitShares</code>, replaced by a
+<strong>Strategy</strong> (<em>Replace Conditional with
+Polymorphism</em>).</p>
+<p>Before:</p>
+<div class="sourceCode" id="cb7"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="op">(</span>SplitMode<span class="op">.</span><span class="fu">EQUAL</span><span class="op">.</span><span class="fu">equals</span><span class="op">(</span>mode<span class="op">))</span> <span class="op">{</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    <span class="kw">...</span> equal maths <span class="kw">...</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="op">}</span> <span class="cf">else</span> <span class="cf">if</span> <span class="op">(</span>SplitMode<span class="op">.</span><span class="fu">BY_PERSON</span><span class="op">.</span><span class="fu">equals</span><span class="op">(</span>mode<span class="op">)</span> <span class="op">&amp;&amp;</span> memberSubtotals <span class="op">!=</span> <span class="kw">null</span> <span class="op">&amp;&amp;</span> <span class="op">!</span>memberSubtotals<span class="op">.</span><span class="fu">isEmpty</span><span class="op">())</span> <span class="op">{</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    <span class="kw">...</span> by<span class="op">-</span>person maths <span class="kw">...</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="op">}</span> <span class="cf">else</span> <span class="op">{</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>    shares<span class="op">.</span><span class="fu">add</span><span class="op">(</span>total<span class="op">);</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p>After:</p>
+<div class="sourceCode" id="cb8"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="bu">List</span><span class="op">&lt;</span><span class="bu">Integer</span><span class="op">&gt;</span> shares <span class="op">=</span> <span class="kw">new</span> <span class="bu">ArrayList</span><span class="op">&lt;&gt;(</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>        SplitStrategies<span class="op">.</span><span class="fu">forMode</span><span class="op">(</span>mode<span class="op">).</span><span class="fu">split</span><span class="op">(</span>total<span class="op">,</span> subtotal<span class="op">,</span> count<span class="op">,</span> memberSubtotals<span class="op">));</span></span></code></pre></div>
+<p><strong>(b) Order status</strong> checks in three classes, replaced
+by <strong>State</strong>.</p>
+<p>Before (<code>GuestViewModel.activeOrderCount</code>):</p>
+<div class="sourceCode" id="cb9"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="op">(</span>OrderStatus<span class="op">.</span><span class="fu">PENDING</span><span class="op">.</span><span class="fu">equals</span><span class="op">(</span>o<span class="op">.</span><span class="fu">status</span><span class="op">)</span> <span class="op">||</span> OrderStatus<span class="op">.</span><span class="fu">ACCEPTED</span><span class="op">.</span><span class="fu">equals</span><span class="op">(</span>o<span class="op">.</span><span class="fu">status</span><span class="op">)</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>        <span class="op">||</span> OrderStatus<span class="op">.</span><span class="fu">COOKING</span><span class="op">.</span><span class="fu">equals</span><span class="op">(</span>o<span class="op">.</span><span class="fu">status</span><span class="op">)</span> <span class="op">||</span> OrderStatus<span class="op">.</span><span class="fu">READY</span><span class="op">.</span><span class="fu">equals</span><span class="op">(</span>o<span class="op">.</span><span class="fu">status</span><span class="op">))</span> n<span class="op">++;</span></span></code></pre></div>
+<p>After:</p>
+<div class="sourceCode" id="cb10"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="cf">return</span> list <span class="op">==</span> <span class="kw">null</span> <span class="op">?</span> <span class="dv">0</span> <span class="op">:</span> <span class="op">(</span><span class="dt">int</span><span class="op">)</span> list<span class="op">.</span><span class="fu">stream</span><span class="op">().</span><span class="fu">filter</span><span class="op">(</span>Order<span class="op">::</span>isActive<span class="op">).</span><span class="fu">count</span><span class="op">();</span></span></code></pre></div>
+<h2 id="smell-5-feature-envy-dashboardfragmentrendernumbers">Smell 5:
+Feature envy (<code>DashboardFragment.renderNumbers</code>)</h2>
+<ul>
+<li><strong>Problem:</strong> the view class looped over
+<code>Order</code> fields (time, status, subtotal, items) to work out
+the business numbers, then drew them. It used <code>Order</code>'s data
+far more than its own, and could not be unit-tested.</li>
+<li><strong>Refactoring:</strong> <em>Move Method</em> into
+<code>core/report/SalesReport</code>, rewritten with streams. The
+fragment only displays the result.</li>
+</ul>
+<p>Before:</p>
+<div class="sourceCode" id="cb11"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> <span class="op">(</span>Order o <span class="op">:</span> weekOrders<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>o<span class="op">.</span><span class="fu">createdAt</span> <span class="op">==</span> <span class="kw">null</span> <span class="op">||</span> <span class="op">!</span>o<span class="op">.</span><span class="fu">isBillable</span><span class="op">())</span> <span class="cf">continue</span><span class="op">;</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">long</span> t <span class="op">=</span> o<span class="op">.</span><span class="fu">createdAt</span><span class="op">.</span><span class="fu">toDate</span><span class="op">().</span><span class="fu">getTime</span><span class="op">();</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>t <span class="op">&gt;=</span> today<span class="op">)</span> <span class="op">{</span> ordersToday<span class="op">++;</span> salesToday <span class="op">+=</span> o<span class="op">.</span><span class="fu">subtotal</span><span class="op">;</span> <span class="kw">...</span> perHour<span class="op">[</span><span class="kw">...</span><span class="op">]++;</span> <span class="op">}</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span> <span class="cf">if</span> <span class="op">(</span>t <span class="op">&gt;=</span> yesterday<span class="op">)</span> <span class="op">{</span> ordersYesterday<span class="op">++;</span> <span class="op">}</span></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> <span class="op">(</span>OrderItem it <span class="op">:</span> o<span class="op">.</span><span class="fu">items</span><span class="op">)</span> <span class="op">{</span> <span class="bu">Integer</span> n <span class="op">=</span> dishCounts<span class="op">.</span><span class="fu">get</span><span class="op">(</span>it<span class="op">.</span><span class="fu">name</span><span class="op">);</span> dishCounts<span class="op">.</span><span class="fu">put</span><span class="op">(</span>it<span class="op">.</span><span class="fu">name</span><span class="op">,</span> <span class="op">(</span>n <span class="op">==</span> <span class="kw">null</span> <span class="op">?</span> <span class="dv">0</span> <span class="op">:</span> n<span class="op">)</span> <span class="op">+</span> it<span class="op">.</span><span class="fu">qty</span><span class="op">);</span> <span class="op">}</span></span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p>After:</p>
+<div class="sourceCode" id="cb12"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>SalesReport report <span class="op">=</span> SalesReport<span class="op">.</span><span class="fu">build</span><span class="op">(</span>weekOrders<span class="op">,</span> <span class="fu">startOfDay</span><span class="op">(</span><span class="dv">0</span><span class="op">).</span><span class="fu">getTime</span><span class="op">(),</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>        <span class="fu">startOfDay</span><span class="op">(-</span><span class="dv">1</span><span class="op">).</span><span class="fu">getTime</span><span class="op">(),</span> <span class="bu">TimeZone</span><span class="op">.</span><span class="fu">getDefault</span><span class="op">());</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="fu">renderOrdersAndSales</span><span class="op">(</span>b<span class="op">,</span> report<span class="op">);</span></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="fu">renderBusiestHour</span><span class="op">(</span>b<span class="op">,</span> report<span class="op">);</span></span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a><span class="fu">renderBestSellers</span><span class="op">(</span>b<span class="op">,</span> report<span class="op">);</span></span></code></pre></div>
+<h2 id="smell-6-magic-numbers">Smell 6: Magic numbers</h2>
+<ul>
+<li><strong>Refactoring:</strong> <em>Replace Magic Number with Symbolic
+Constant</em>.</li>
+</ul>
+<table>
+<thead>
+<tr class="header">
+<th>Number</th>
+<th>Meaning</th>
+<th>Constant</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>20</code></td>
+<td>most of one dish in the cart</td>
+<td><code>Cart.MAX_QTY</code></td>
+</tr>
+<tr class="even">
+<td><code>20_000</code></td>
+<td>ms between two orders</td>
+<td><code>GuestViewModel.MIN_ORDER_GAP_MS</code></td>
+</tr>
+<tr class="odd">
+<td><code>30</code></td>
+<td>most lines in one order</td>
+<td><code>OrderBuilder.MAX_LINES</code></td>
+</tr>
+<tr class="even">
+<td><code>50</code></td>
+<td>orders in the history list</td>
+<td><code>OrderRepository.HISTORY_LIMIT</code></td>
+</tr>
+<tr class="odd">
+<td><code>5</code></td>
+<td>best sellers shown</td>
+<td><code>SalesReport.TOP_DISHES</code></td>
+</tr>
+<tr class="even">
+<td><code>10</code>, <code>23</code></td>
+<td>first and last chart hour</td>
+<td><code>DashboardFragment.CHART_FIRST_HOUR / CHART_LAST_HOUR</code></td>
+</tr>
+<tr class="odd">
+<td><code>1</code>, <code>180</code>, <code>10</code>,
+<code>999</code></td>
+<td>prep-time limits, default, sort order of a new dish</td>
+<td><code>MenuItemEditFragment.MIN_PREP / MAX_PREP / DEFAULT_PREP / NEW_ITEM_SORT_ORDER</code></td>
+</tr>
+<tr class="even">
+<td><code>10</code></td>
+<td>most of one dish in a deal</td>
+<td><code>DealsFragment.MAX_DISH_QTY_IN_DEAL</code></td>
+</tr>
+<tr class="odd">
+<td><code>-1</code></td>
+<td>"no custom tip"</td>
+<td><code>BillCalculator.NO_CUSTOM_TIP</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="smells-that-remain-known-left-on-purpose">Smells that remain
+(known, left on purpose)</h2>
+<ul>
+<li><code>DemoDataSeeder.item(...)</code> has a long parameter list
+(15). It is only used to write demo data. A parameter object would add a
+class just to fill it with the same 15 values.</li>
+<li>A few screen set-up methods
+(<code>GuestMainActivity.onCreate</code>,
+<code>CategoryManagementFragment.onViewCreated</code>) are still 45–49
+lines of view wiring.</li>
+<li>One-line <code>if</code> statements without braces (PMD
+<code>ControlStatementBraces</code>): the project's chosen style.</li>
+</ul>
+<h2 id="suggested-commit-sequence-one-refactoring-per-commit">Suggested
+commit sequence (one refactoring per commit)</h2>
+<pre><code>refactor: extract FirestoreListeners adapter from repositories
+refactor: replace bill split if-chain with SplitStrategy
+refactor: introduce OrderState / OrderLifecycle for status rules
+refactor: extract Cart, CartStore and CartAutoSaver from GuestViewModel
+refactor: build orders with OrderBuilder
+refactor: move dashboard numbers into SalesReport
+refactor: extract OrderCardActions, OwnerListHeader and account menu
+refactor: split DemoDataSeeder.seed, DealsFragment.edit, MenuItemEditFragment.save
+refactor: replace magic numbers with constants
+fix: log instead of swallowing exceptions; use java.util.logging</code></pre>
+</body>
+</html>

@@ -1,0 +1,143 @@
+Found a 12 line (83 tokens) duplication in the following files: 
+Starting at line 73 of staff/src/main/java/com/dinelink/staff/OrderQueueFragment.java
+Starting at line 178 of staff/src/main/java/com/dinelink/staff/TableDetailBottomSheet.java
+
+                .setMessage("Table " + o.tableNumber + " sees that the order was not accepted. Tell them why in person.")
+                .setNegativeButton("Keep", null)
+                .setPositiveButton("Reject", (d, w) -> vm.reject(o, (ok, msg) -> Ui.toast(getContext(), msg)))
+                .show();
+    }
+
+    @Override
+    public void served(Order o) {
+        vm.markServed(o, (ok, msg) -> Ui.toast(getContext(), msg));
+    }
+
+    private class OrderAdapter extends RecyclerView.Adapter<OrderAdapter.Holder> {
+
+=====================================================================
+Found a 11 line (82 tokens) duplication in the following files: 
+Starting at line 49 of staff/src/main/java/com/dinelink/staff/CallsFragment.java
+Starting at line 34 of staff/src/main/java/com/dinelink/staff/OrderQueueFragment.java
+
+    @Nullable
+    @Override
+    public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle s) {
+        b = FragmentStaffListBinding.inflate(inflater, container, false);
+        return b.getRoot();
+    }
+
+    @Override
+    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+        vm = new ViewModelProvider(requireActivity()).get(WaiterViewModel.class);
+        b.hint.setText("Calls turn red after 3 minutes without an answer.");
+
+=====================================================================
+Found a 8 line (71 tokens) duplication in the following files: 
+Starting at line 63 of guest/src/main/java/com/dinelink/guest/DealDetailBottomSheet.java
+Starting at line 61 of guest/src/main/java/com/dinelink/guest/ItemDetailBottomSheet.java
+
+            FrameLayout sheet = dialog.findViewById(com.google.android.material.R.id.design_bottom_sheet);
+            if (sheet != null) BottomSheetBehavior.from(sheet).setState(BottomSheetBehavior.STATE_EXPANDED);
+        }
+    }
+
+    @Override
+    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+        vm = new ViewModelProvider(requireActivity()).get(GuestViewModel.class);
+
+=====================================================================
+Found a 14 line (71 tokens) duplication in the following files: 
+Starting at line 186 of staff/src/main/java/com/dinelink/staff/KitchenActivity.java
+Starting at line 93 of staff/src/main/java/com/dinelink/staff/WaiterActivity.java
+
+        PopupMenu menu = new PopupMenu(this, b.menuButton);
+        menu.getMenu().add(0, 1, 0, "Go back");
+        menu.getMenu().add(0, 2, 1, "Sign out");
+        menu.setOnMenuItemClickListener(item -> {
+            if (item.getItemId() == 1) finish();
+            else StaffSession.signOut(this);
+            return true;
+        });
+        menu.show();
+    }
+
+    // ------------------------------------------------------------------ actions
+
+    private void startCooking(Order o) {
+
+=====================================================================
+Found a 10 line (70 tokens) duplication in the following files: 
+Starting at line 42 of guest/src/main/java/com/dinelink/guest/AccountFragment.java
+Starting at line 63 of guest/src/main/java/com/dinelink/guest/BillFragment.java
+Starting at line 51 of guest/src/main/java/com/dinelink/guest/OrdersFragment.java
+
+        b = FragmentAccountBinding.inflate(inflater, container, false);
+        return b.getRoot();
+    }
+
+    @Override
+    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+        // Back arrow: return to the Menu tab
+        b.backButton.setOnClickListener(v -> ((GuestMainActivity) requireActivity()).backToMenuTab());
+
+        vm = new ViewModelProvider(requireActivity()).get(GuestViewModel.class);
+
+=====================================================================
+Found a 13 line (69 tokens) duplication in the following files: 
+Starting at line 61 of staff/src/main/java/com/dinelink/staff/OrderQueueFragment.java
+Starting at line 166 of staff/src/main/java/com/dinelink/staff/TableDetailBottomSheet.java
+
+        if (all.isEmpty()) b.emptyView.set("No orders waiting", "New orders and food ready to serve show up here.");
+    }
+
+    @Override
+    public void accept(Order o) {
+        vm.accept(o, (ok, msg) -> Ui.toast(getContext(), msg));
+    }
+
+    @Override
+    public void reject(Order o) {
+        new MaterialAlertDialogBuilder(requireContext())
+                .setTitle("Reject order " + o.ticket() + "?")
+                .setMessage("Table " + o.tableNumber + " sees that the order was not accepted. Tell them why in person.")
+
+=====================================================================
+Found a 12 line (68 tokens) duplication in the following files: 
+Starting at line 40 of staff/src/main/java/com/dinelink/staff/DealsFragment.java
+Starting at line 32 of staff/src/main/java/com/dinelink/staff/QrCodesFragment.java
+Starting at line 40 of staff/src/main/java/com/dinelink/staff/StaffManagementFragment.java
+Starting at line 36 of staff/src/main/java/com/dinelink/staff/TablesFragment.java
+
+    private final DealAdapter adapter = new DealAdapter();
+
+    @Nullable
+    @Override
+    public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle s) {
+        b = FragmentOwnerListBinding.inflate(inflater, container, false);
+        return b.getRoot();
+    }
+
+    @Override
+    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+        b.title.setText("Deals");
+
+=====================================================================
+Found a 10 line (66 tokens) duplication in the following files: 
+Starting at line 40 of staff/src/main/java/com/dinelink/staff/CategoryManagementFragment.java
+Starting at line 42 of staff/src/main/java/com/dinelink/staff/DealsFragment.java
+Starting at line 34 of staff/src/main/java/com/dinelink/staff/QrCodesFragment.java
+Starting at line 42 of staff/src/main/java/com/dinelink/staff/StaffManagementFragment.java
+Starting at line 38 of staff/src/main/java/com/dinelink/staff/TablesFragment.java
+
+    @Nullable
+    @Override
+    public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle s) {
+        b = FragmentOwnerListBinding.inflate(inflater, container, false);
+        return b.getRoot();
+    }
+
+    @Override
+    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+        b.title.setText("Categories");
+

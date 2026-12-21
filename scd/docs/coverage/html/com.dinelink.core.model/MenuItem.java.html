@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>MenuItem.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">core</a> &gt; <a href="index.source.html" class="el_package">com.dinelink.core.model</a> &gt; <span class="el_source">MenuItem.java</span></div><h1>MenuItem.java</h1><pre class="source lang-java linenums">package com.dinelink.core.model;
+
+import com.google.firebase.Timestamp;
+import com.google.firebase.firestore.DocumentId;
+import com.google.firebase.firestore.Exclude;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/** menuItems/{itemId} - one dish. Prices are whole rupees (int). */
+public class MenuItem {
+    @DocumentId public String id;
+    public String name;
+    public String description;
+    public String categoryId;
+    public int price;                       // base price in PKR
+    public String imageUrl;                 // https link, or a bundled drawable name like &quot;dish_karahi&quot;
+<span class="fc" id="L18">    public List&lt;String&gt; allergens = new ArrayList&lt;&gt;();</span>
+    public int spiceLevel;                  // 0 (not spicy) .. 4
+<span class="fc" id="L20">    public List&lt;ItemSize&gt; sizes = new ArrayList&lt;&gt;(); // empty = one size only</span>
+<span class="fc" id="L21">    public List&lt;String&gt; tags = new ArrayList&lt;&gt;();    // vegetarian, vegan, halal</span>
+<span class="fc" id="L22">    public String station = Station.OTHER;</span>
+<span class="fc" id="L23">    public int prepMinutes = 10;</span>
+<span class="fc" id="L24">    public boolean isAvailable = true;</span>
+    public int sortOrder;
+<span class="fc" id="L26">    public String source = &quot;manual&quot;;        // &quot;manual&quot; or &quot;mealdb&quot;</span>
+    public String mealDbId;
+    public Timestamp createdAt;
+    public Timestamp updatedAt;
+
+<span class="fc" id="L31">    public MenuItem() { }</span>
+
+    @Exclude
+    public boolean isVegetarian() {
+<span class="pc bpc" id="L35" title="2 of 6 branches missed.">        return tags != null &amp;&amp; (tags.contains(&quot;vegetarian&quot;) || tags.contains(&quot;vegan&quot;));</span>
+    }
+
+    /** Cheapest price over all sizes (for &quot;from Rs 950&quot;). */
+    public int minPrice() {
+<span class="fc" id="L40">        int min = price;</span>
+<span class="pc bpc" id="L41" title="1 of 2 branches missed.">        if (sizes != null) {</span>
+<span class="fc bfc" id="L42" title="All 2 branches covered.">            for (ItemSize s : sizes) min = Math.min(min, price + s.priceDelta);</span>
+        }
+<span class="fc" id="L44">        return min;</span>
+    }
+
+    /** True if this dish contains any allergen in the given avoid-list. */
+    public boolean containsAny(List&lt;String&gt; avoid) {
+<span class="pc bpc" id="L49" title="1 of 4 branches missed.">        if (avoid == null || allergens == null) return false;</span>
+<span class="fc bfc" id="L50" title="All 4 branches covered.">        for (String a : allergens) if (avoid.contains(a)) return true;</span>
+<span class="fc" id="L51">        return false;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

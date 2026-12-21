@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="brand">#141414</color>
+    <color name="on_brand">#FFFFFF</color>
+    <color name="on_brand_2">#E6C08A</color>
+    <color name="page">#101010</color>
+    <color name="surface">#1A1A1A</color>
+    <color name="surface_2">#242424</color>
+    <color name="line">#333333</color>
+    <color name="line_strong">#4A4A4A</color>
+    <color name="ink">#F2EEEA</color>
+    <color name="ink_2">#BDB3AB</color>
+    <color name="ink_3">#8C827B</color>
+    <color name="nav_on">#3A2D18</color>
+    <color name="cta">#D4B06A</color>
+    <color name="on_cta">#1A1A1A</color>
+    <color name="saffron_soft">#3A2D18</color>
+    <color name="saffron_dark">#E6C08A</color>
+    <color name="chili">#E2674C</color>
+    <color name="chili_soft">#3E1B14</color>
+    <color name="leaf">#5BBE85</color>
+    <color name="leaf_soft">#173A29</color>
+    <color name="slate">#86B2CC</color>
+    <color name="slate_soft">#1D3342</color>
+    <color name="tag_bg">#2A2522</color>
+    <color name="cta_top">#E2C17E</color>
+    <color name="cta_bottom">#B8914A</color>
+    <color name="cta_edge">#F0D9A6</color>
+    <color name="saffron_top">#F1D3A4</color>
+    <color name="saffron_bottom">#D7AA66</color>
+    <color name="saffron_edge">#F8E4C2</color>
+</resources>

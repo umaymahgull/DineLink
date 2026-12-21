@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Files added and changed in the SE321 refactor</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<nav class="top"><a href="index.html">&larr; All documents</a></nav>
+<header id="title-block-header">
+<h1 class="title">Files added and changed in the SE321 refactor</h1>
+</header>
+<h1 id="files-added-and-changed-in-the-se321-refactor">Files added and
+changed in the SE321 refactor</h1>
+<h2 id="new-files">New files</h2>
+<ul>
+<li><code>.github/workflows/build.yml</code></li>
+<li><code>.gitignore</code></li>
+<li><code>CHANGELOG.md</code></li>
+<li><code>config/quality/README.md</code></li>
+<li><code>config/quality/checkstyle.xml</code></li>
+<li><code>core/src/main/java/com/dinelink/core/bill/ByPersonSplit.java</code></li>
+<li><code>core/src/main/java/com/dinelink/core/bill/EqualSplit.java</code></li>
+<li><code>core/src/main/java/com/dinelink/core/bill/SplitStrategies.java</code></li>
+<li><code>core/src/main/java/com/dinelink/core/bill/SplitStrategy.java</code></li>
+<li><code>core/src/main/java/com/dinelink/core/bill/WholeSplit.java</code></li>
+<li><code>core/src/main/java/com/dinelink/core/cart/Cart.java</code></li>
+<li><code>core/src/main/java/com/dinelink/core/cart/CartAutoSaver.java</code></li>
+<li><code>core/src/main/java/com/dinelink/core/cart/CartLineFactory.java</code></li>
+<li><code>core/src/main/java/com/dinelink/core/cart/CartListener.java</code></li>
+<li><code>core/src/main/java/com/dinelink/core/cart/CartStore.java</code></li>
+<li><code>core/src/main/java/com/dinelink/core/data/FirestoreListeners.java</code></li>
+<li><code>core/src/main/java/com/dinelink/core/exception/CartStorageException.java</code></li>
+<li><code>core/src/main/java/com/dinelink/core/exception/IllegalOrderTransitionException.java</code></li>
+<li><code>core/src/main/java/com/dinelink/core/exception/OrderValidationException.java</code></li>
+<li><code>core/src/main/java/com/dinelink/core/order/AbstractOrderState.java</code></li>
+<li><code>core/src/main/java/com/dinelink/core/order/AcceptedState.java</code></li>
+<li><code>core/src/main/java/com/dinelink/core/order/CookingState.java</code></li>
+<li><code>core/src/main/java/com/dinelink/core/order/FinalState.java</code></li>
+<li><code>core/src/main/java/com/dinelink/core/order/OrderBuilder.java</code></li>
+<li><code>core/src/main/java/com/dinelink/core/order/OrderLifecycle.java</code></li>
+<li><code>core/src/main/java/com/dinelink/core/order/OrderState.java</code></li>
+<li><code>core/src/main/java/com/dinelink/core/order/PendingState.java</code></li>
+<li><code>core/src/main/java/com/dinelink/core/order/ReadyState.java</code></li>
+<li><code>core/src/main/java/com/dinelink/core/report/SalesReport.java</code></li>
+<li><code>core/src/main/java/com/dinelink/core/util/Contract.java</code></li>
+<li><code>core/src/test/java/com/dinelink/core/bill/SplitStrategyTest.java</code></li>
+<li><code>core/src/test/java/com/dinelink/core/cart/CartAutoSaverTest.java</code></li>
+<li><code>core/src/test/java/com/dinelink/core/cart/CartLineFactoryTest.java</code></li>
+<li><code>core/src/test/java/com/dinelink/core/cart/CartStoreTest.java</code></li>
+<li><code>core/src/test/java/com/dinelink/core/cart/CartTest.java</code></li>
+<li><code>core/src/test/java/com/dinelink/core/model/ModelTest.java</code></li>
+<li><code>core/src/test/java/com/dinelink/core/order/OrderBuilderTest.java</code></li>
+<li><code>core/src/test/java/com/dinelink/core/order/OrderLifecycleTest.java</code></li>
+<li><code>core/src/test/java/com/dinelink/core/report/SalesReportTest.java</code></li>
+<li><code>core/src/test/java/com/dinelink/core/util/ContractTest.java</code></li>
+<li><code>core/src/test/java/com/dinelink/core/util/SpecificationTest.java</code></li>
+<li><code>docs/changed-files.md</code></li>
+<li><code>docs/concurrency.md</code></li>
+<li><code>docs/defects.md</code></li>
+<li><code>docs/error-handling.md</code></li>
+<li><code>docs/patterns.md</code></li>
+<li><code>docs/refactoring-report.md</code></li>
+<li><code>docs/specifications.md</code></li>
+<li><code>docs/test-plan.md</code></li>
+<li><code>docs/user-guide.md</code></li>
+<li><code>staff/src/main/java/com/dinelink/staff/OrderCardActions.java</code></li>
+<li><code>staff/src/main/java/com/dinelink/staff/OwnerListHeader.java</code></li>
+</ul>
+<h2 id="changed-files">Changed files</h2>
+<ul>
+<li><code>DECISIONS.md</code></li>
+<li><code>README.md</code></li>
+<li><code>core/build.gradle</code></li>
+<li><code>core/src/main/java/com/dinelink/core/data/BillRepository.java</code></li>
+<li><code>core/src/main/java/com/dinelink/core/data/CallRepository.java</code></li>
+<li><code>core/src/main/java/com/dinelink/core/data/ConfigRepository.java</code></li>
+<li><code>core/src/main/java/com/dinelink/core/data/DemoDataSeeder.java</code></li>
+<li><code>core/src/main/java/com/dinelink/core/data/KitchenRepository.java</code></li>
+<li><code>core/src/main/java/com/dinelink/core/data/MealDbImporter.java</code></li>
+<li><code>core/src/main/java/com/dinelink/core/data/MenuRepository.java</code></li>
+<li><code>core/src/main/java/com/dinelink/core/data/OrderRepository.java</code></li>
+<li><code>core/src/main/java/com/dinelink/core/data/SessionRepository.java</code></li>
+<li><code>core/src/main/java/com/dinelink/core/data/TableRepository.java</code></li>
+<li><code>core/src/main/java/com/dinelink/core/data/UserRepository.java</code></li>
+<li><code>core/src/main/java/com/dinelink/core/model/CartLine.java</code></li>
+<li><code>core/src/main/java/com/dinelink/core/model/Order.java</code></li>
+<li><code>core/src/main/java/com/dinelink/core/util/BillCalculator.java</code></li>
+<li><code>core/src/main/java/com/dinelink/core/util/PrepEstimator.java</code></li>
+<li><code>guest/build.gradle</code></li>
+<li><code>guest/src/main/java/com/dinelink/guest/AccountFragment.java</code></li>
+<li><code>guest/src/main/java/com/dinelink/guest/BillFragment.java</code></li>
+<li><code>guest/src/main/java/com/dinelink/guest/CartFragment.java</code></li>
+<li><code>guest/src/main/java/com/dinelink/guest/EntryActivity.java</code></li>
+<li><code>guest/src/main/java/com/dinelink/guest/GoogleSignInHelper.java</code></li>
+<li><code>guest/src/main/java/com/dinelink/guest/GuestMainActivity.java</code></li>
+<li><code>guest/src/main/java/com/dinelink/guest/GuestViewModel.java</code></li>
+<li><code>guest/src/main/java/com/dinelink/guest/MenuAdapter.java</code></li>
+<li><code>guest/src/main/java/com/dinelink/guest/MenuFragment.java</code></li>
+<li><code>guest/src/main/java/com/dinelink/guest/OrdersFragment.java</code></li>
+<li><code>guest/src/main/java/com/dinelink/guest/ReferrerHelper.java</code></li>
+<li><code>staff/src/main/java/com/dinelink/staff/BarChartView.java</code></li>
+<li><code>staff/src/main/java/com/dinelink/staff/CallsFragment.java</code></li>
+<li><code>staff/src/main/java/com/dinelink/staff/CategoryManagementFragment.java</code></li>
+<li><code>staff/src/main/java/com/dinelink/staff/DashboardFragment.java</code></li>
+<li><code>staff/src/main/java/com/dinelink/staff/DealsFragment.java</code></li>
+<li><code>staff/src/main/java/com/dinelink/staff/FloorMapFragment.java</code></li>
+<li><code>staff/src/main/java/com/dinelink/staff/KitchenActivity.java</code></li>
+<li><code>staff/src/main/java/com/dinelink/staff/MenuItemEditFragment.java</code></li>
+<li><code>staff/src/main/java/com/dinelink/staff/MenuManagementFragment.java</code></li>
+<li><code>staff/src/main/java/com/dinelink/staff/OrderQueueFragment.java</code></li>
+<li><code>staff/src/main/java/com/dinelink/staff/OwnerActivity.java</code></li>
+<li><code>staff/src/main/java/com/dinelink/staff/QrCodesFragment.java</code></li>
+<li><code>staff/src/main/java/com/dinelink/staff/QrHelper.java</code></li>
+<li><code>staff/src/main/java/com/dinelink/staff/QrPrintAdapter.java</code></li>
+<li><code>staff/src/main/java/com/dinelink/staff/StaffLaunchActivity.java</code></li>
+<li><code>staff/src/main/java/com/dinelink/staff/StaffManagementFragment.java</code></li>
+<li><code>staff/src/main/java/com/dinelink/staff/StaffOrderCard.java</code></li>
+<li><code>staff/src/main/java/com/dinelink/staff/StaffSession.java</code></li>
+<li><code>staff/src/main/java/com/dinelink/staff/TableDetailBottomSheet.java</code></li>
+<li><code>staff/src/main/java/com/dinelink/staff/TablesFragment.java</code></li>
+<li><code>staff/src/main/java/com/dinelink/staff/WaiterActivity.java</code></li>
+<li><code>staff/src/main/java/com/dinelink/staff/WaiterViewModel.java</code></li>
+</ul>
+</body>
+</html>

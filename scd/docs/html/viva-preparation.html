@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Viva preparation: where to find each answer</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<nav class="top"><a href="index.html">&larr; All documents</a></nav>
+<header id="title-block-header">
+<h1 class="title">Viva preparation: where to find each answer</h1>
+</header>
+<h1 id="viva-preparation-where-to-find-each-answer">Viva preparation:
+where to find each answer</h1>
+<p>The brief says each student answers individual questions. Be ready to
+explain <strong>your own</strong> classes, tests and pull requests. This
+page maps each likely question to the file that holds the answer. Read
+the code before the viva; the notes are a map, not a script.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Question in the brief</th>
+<th>Where to look</th>
+<th>One-line answer to be able to give</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Explain the classes and methods you wrote</td>
+<td><code>core/src/main/java/com/dinelink/core/...</code>,
+<code>docs/javadoc/index.html</code></td>
+<td>Start from the package map in <code>README.md</code>: model, data,
+order, bill, cart, report, exception, util.</td>
+</tr>
+<tr class="even">
+<td>The pattern you used and why</td>
+<td><code>docs/patterns.md</code></td>
+<td>Name the problem first (19 copies of the same listener code), then
+the pattern that removed it (Adapter).</td>
+</tr>
+<tr class="odd">
+<td>One of your tests and what it proves</td>
+<td><code>docs/test-plan.md</code>,
+<code>core/src/test/java/...</code></td>
+<td>e.g. <code>CartTest.add_fromManyThreads_noLostUpdates</code>: 8
+threads add 100 times, no update is lost, quantities stay capped at
+20.</td>
+</tr>
+<tr class="even">
+<td>One of your pull requests</td>
+<td>GitHub pull requests;
+<code>docs/contribution-evidence.md</code></td>
+<td>What changed, why, who reviewed it, what the tests showed.</td>
+</tr>
+<tr class="odd">
+<td>How a precondition or invariant is checked</td>
+<td><code>docs/specifications.md</code>,
+<code>core/util/Contract.java</code></td>
+<td>Preconditions throw <code>IllegalArgumentException</code>;
+postconditions and invariants call <code>Contract.ensure</code>, which
+throws <code>IllegalStateException</code> and, unlike
+<code>assert</code>, also runs on a phone.</td>
+</tr>
+<tr class="even">
+<td>How the concurrent feature is thread-safe</td>
+<td><code>docs/concurrency.md</code>, <code>cart/Cart.java</code>,
+<code>cart/CartAutoSaver.java</code></td>
+<td><code>synchronized</code> cart, deep read-only snapshots, one writer
+thread, <code>AtomicReference.getAndSet(null)</code> so the latest cart
+always wins, temp file then rename.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="other-questions-to-expect">Other questions to expect</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Question</th>
+<th>Answer and file</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Why Android instead of Swing?</td>
+<td>The design was approved as an Android app; MVC with Observer is met
+by Fragment = view, ViewModel = controller, Cart and repositories =
+model, LiveData and <code>CartListener</code> = observer. See the note
+in <code>docs/patterns.md</code>.</td>
+</tr>
+<tr class="even">
+<td>Why <code>Contract.ensure</code> and not <code>assert</code>?</td>
+<td>Android does not enable assertions in an installed app (defect D-08
+in <code>docs/defects.md</code>).</td>
+</tr>
+<tr class="odd">
+<td>Which pattern is creational, structural, behavioral?</td>
+<td>Builder and Factory (creational), Adapter (structural), Strategy,
+State and Observer (behavioral).</td>
+</tr>
+<tr class="even">
+<td>Why is coverage 93.6 % and not 100 %?</td>
+<td>GUI classes and Firebase repositories are excluded (the brief allows
+excluding GUI); the 39 uncovered lines are listed in
+<code>docs/coverage/html/index.html</code>. Coverage only shows what is
+untested, not that the tests are good.</td>
+</tr>
+<tr class="odd">
+<td>What did refactoring change, and how do you know?</td>
+<td><code>docs/refactoring-report.md</code>: before and after metrics
+(longest method 79 → 49 lines, duplicate blocks 8 → 5, 19 listener
+copies → 0), tests green after every step.</td>
+</tr>
+<tr class="even">
+<td>Name a smell that is still left.</td>
+<td>A 15-parameter demo-data helper and two 45 to 49 line screen set-up
+methods; listed with reasons in the refactoring report.</td>
+</tr>
+<tr class="odd">
+<td>What does the CI pipeline do?</td>
+<td><code>.github/workflows/build.yml</code>: tests, the 70 % coverage
+gate and the APK build on every push and pull request.</td>
+</tr>
+<tr class="even">
+<td>How do the phone and the server agree on order statuses?</td>
+<td><code>OrderLifecycle.requireTransition</code> on the phone and the
+same arrows in <code>firebase/firestore.rules</code>.</td>
+</tr>
+<tr class="odd">
+<td>What is in the data file?</td>
+<td><code>cart.json</code>: a JSON array, one object per cart line
+(format in <code>README.md</code>).</td>
+</tr>
+<tr class="even">
+<td>How do Firestore listeners work?</td>
+<td><code>VIVA_NOTES.md</code> section 3: live listeners, one-time reads
+and writes.</td>
+</tr>
+</tbody>
+</table>
+<p>The longer study notes on the Firebase side are in
+<code>VIVA_NOTES.md</code>.</p>
+</body>
+</html>

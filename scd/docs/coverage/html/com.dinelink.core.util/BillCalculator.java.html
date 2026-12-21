@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>BillCalculator.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">core</a> &gt; <a href="index.source.html" class="el_package">com.dinelink.core.util</a> &gt; <span class="el_source">BillCalculator.java</span></div><h1>BillCalculator.java</h1><pre class="source lang-java linenums">package com.dinelink.core.util;
+
+import com.dinelink.core.bill.SplitStrategies;
+import com.dinelink.core.model.Bill;
+import com.dinelink.core.model.Order;
+import com.dinelink.core.model.Restaurant;
+import com.dinelink.core.model.SplitMode;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+
+/**
+ * Works out the bill (Section 10.1). Plain Java, so it is easy to unit-test.
+ *
+ * &lt;pre&gt;
+ *   serviceCharge = subtotal * service%
+ *   tax           = (subtotal + serviceCharge) * tax%
+ *   tip           = subtotal * tip%   (or a custom amount)
+ *   total         = subtotal + serviceCharge + tax + tip
+ * &lt;/pre&gt;
+ *
+ * &lt;p&gt;The split between people is delegated to a {@link com.dinelink.core.bill.SplitStrategy}.&lt;/p&gt;
+ */
+public final class BillCalculator {
+
+    /** Passed as {@code customTipAmount} to mean &quot;use the tip percentage instead&quot;. */
+    public static final int NO_CUSTOM_TIP = -1;
+    private static final double PERCENT = 100.0;
+
+    private BillCalculator() { }
+
+    /**
+     * Same as the spec's signature: tip given as a percentage.
+     *
+     * @see #computeBill(List, Restaurant, int, int, String, int, Map)
+     */
+    public static Bill computeBill(List&lt;Order&gt; orders, Restaurant config, int tipPercent,
+                                   String splitMode, int splitCount,
+                                   Map&lt;String, Integer&gt; memberSubtotals) {
+<span class="fc" id="L41">        return computeBill(orders, config, tipPercent, NO_CUSTOM_TIP, splitMode, splitCount, memberSubtotals);</span>
+    }
+
+    /**
+     * Builds the bill for a table visit.
+     *
+     * &lt;p&gt;&lt;b&gt;Preconditions:&lt;/b&gt; {@code orders != null}, {@code tipPercent &gt;= 0},
+     * {@code customTipAmount &gt;= -1}.&lt;br&gt;
+     * &lt;b&gt;Postconditions:&lt;/b&gt; {@code total == subtotal + serviceCharge + tax + tipAmount};
+     * the shares add up to {@code total}; every amount is 0 or more.&lt;/p&gt;
+     *
+     * @param orders          every order of the visit (rejected / cancelled ones are skipped)
+     * @param config          restaurant settings (tax and service %); null means 0 %
+     * @param tipPercent      tip as a percentage of the subtotal
+     * @param customTipAmount a fixed tip in rupees, or {@link #NO_CUSTOM_TIP} to use tipPercent
+     * @param splitMode       one of the {@link SplitMode} values
+     * @param splitCount      number of people for an equal split
+     * @param memberSubtotals each person's own subtotal for a by-person split (may be null)
+     * @return the filled-in bill (not yet saved)
+     * @throws IllegalArgumentException if a precondition is broken
+     */
+    public static Bill computeBill(List&lt;Order&gt; orders, Restaurant config, int tipPercent,
+                                   int customTipAmount, String splitMode, int splitCount,
+                                   Map&lt;String, Integer&gt; memberSubtotals) {
+        // preconditions
+<span class="fc bfc" id="L66" title="All 2 branches covered.">        if (orders == null) throw new IllegalArgumentException(&quot;orders must not be null&quot;);</span>
+<span class="fc bfc" id="L67" title="All 2 branches covered.">        if (tipPercent &lt; 0) throw new IllegalArgumentException(&quot;tipPercent must be 0 or more&quot;);</span>
+<span class="fc bfc" id="L68" title="All 2 branches covered.">        if (customTipAmount &lt; NO_CUSTOM_TIP) throw new IllegalArgumentException(&quot;customTipAmount must be -1 or more&quot;);</span>
+
+<span class="fc" id="L70">        Bill bill = new Bill();</span>
+<span class="fc" id="L71">        bill.subtotal = billableSubtotal(orders);</span>
+<span class="fc bfc" id="L72" title="All 2 branches covered.">        bill.serviceCharge = percentOf(bill.subtotal, config == null ? 0 : config.serviceChargePercent);</span>
+<span class="fc bfc" id="L73" title="All 2 branches covered.">        bill.tax = percentOf(bill.subtotal + bill.serviceCharge, config == null ? 0 : config.taxPercent);</span>
+<span class="fc bfc" id="L74" title="All 2 branches covered.">        boolean customTip = customTipAmount &gt;= 0;</span>
+<span class="fc bfc" id="L75" title="All 2 branches covered.">        bill.tipPercent = customTip ? 0 : tipPercent;</span>
+<span class="fc bfc" id="L76" title="All 2 branches covered.">        bill.tipAmount = customTip ? customTipAmount : percentOf(bill.subtotal, tipPercent);</span>
+<span class="fc" id="L77">        bill.total = bill.subtotal + bill.serviceCharge + bill.tax + bill.tipAmount;</span>
+
+<span class="fc" id="L79">        applySplit(bill, splitMode, splitCount, memberSubtotals);</span>
+
+        // postconditions and invariant
+<span class="pc bpc" id="L82" title="1 of 2 branches missed.">        Contract.ensure(bill.total == bill.subtotal + bill.serviceCharge + bill.tax + bill.tipAmount,</span>
+                &quot;total = subtotal + service + tax + tip&quot;);
+<span class="pc bpc" id="L84" title="1 of 2 branches missed.">        Contract.ensure(sum(bill.shares) == bill.total, &quot;shares add up to the total&quot;);</span>
+<span class="fc" id="L85">        return bill;</span>
+    }
+
+    /** Subtotal of every order that is still charged (not rejected or cancelled). */
+    private static int billableSubtotal(List&lt;Order&gt; orders) {
+<span class="fc" id="L90">        return orders.stream().filter(Order::isBillable).mapToInt(o -&gt; o.subtotal).sum();</span>
+    }
+
+    private static int percentOf(int amount, int percent) {
+<span class="fc" id="L94">        return (int) Math.round(amount * percent / PERCENT);</span>
+    }
+
+    /** Fills splitMode, splitCount and the display-only shares (one payment is still recorded). */
+    private static void applySplit(Bill bill, String splitMode, int splitCount, Map&lt;String, Integer&gt; memberSubtotals) {
+<span class="pc bpc" id="L99" title="1 of 2 branches missed.">        bill.splitMode = splitMode == null ? SplitMode.WHOLE : splitMode;</span>
+<span class="fc" id="L100">        bill.shares = splitShares(bill.total, bill.subtotal, bill.splitMode, splitCount, memberSubtotals);</span>
+<span class="fc bfc" id="L101" title="All 2 branches covered.">        if (SplitMode.WHOLE.equals(bill.splitMode)) {</span>
+<span class="fc" id="L102">            bill.splitCount = 1;</span>
+<span class="pc bpc" id="L103" title="1 of 2 branches missed.">        } else if (SplitMode.BY_PERSON.equals(bill.splitMode)) {</span>
+<span class="nc" id="L104">            bill.splitCount = Math.max(1, bill.shares.size());</span>
+        } else {
+<span class="fc" id="L106">            bill.splitCount = Math.max(1, splitCount);</span>
+        }
+<span class="fc" id="L108">    }</span>
+
+    /**
+     * Divides the total between people. Shares always add up exactly to total.
+     *
+     * @return a new, modifiable list of shares
+     */
+    public static List&lt;Integer&gt; splitShares(int total, int subtotal, String mode, int count,
+                                            Map&lt;String, Integer&gt; memberSubtotals) {
+<span class="fc" id="L117">        List&lt;Integer&gt; shares = new ArrayList&lt;&gt;(</span>
+<span class="fc" id="L118">                SplitStrategies.forMode(mode).split(total, subtotal, count, memberSubtotals));</span>
+<span class="pc bpc" id="L119" title="2 of 4 branches missed.">        Contract.ensure(!shares.isEmpty() &amp;&amp; sum(shares) == total, &quot;split shares add up to the total&quot;);</span>
+<span class="fc" id="L120">        return shares;</span>
+    }
+
+    private static int sum(List&lt;Integer&gt; values) {
+<span class="fc" id="L124">        return values.stream().mapToInt(Integer::intValue).sum();</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

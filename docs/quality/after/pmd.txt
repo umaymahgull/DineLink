@@ -1,0 +1,514 @@
+core/src/main/java/com/dinelink/core/DineLinkApp.java:18:	ControlStatementBraces:	This statement should have braces
+core/src/main/java/com/dinelink/core/DineLinkApp.java:19:	ControlStatementBraces:	This statement should have braces
+core/src/main/java/com/dinelink/core/cart/Cart.java:35:	ControlStatementBraces:	This statement should have braces
+core/src/main/java/com/dinelink/core/cart/Cart.java:85:	ControlStatementBraces:	This statement should have braces
+core/src/main/java/com/dinelink/core/cart/Cart.java:88:	ControlStatementBraces:	This statement should have braces
+core/src/main/java/com/dinelink/core/cart/Cart.java:89:	ControlStatementBraces:	This statement should have braces
+core/src/main/java/com/dinelink/core/cart/Cart.java:100:	ControlStatementBraces:	This statement should have braces
+core/src/main/java/com/dinelink/core/cart/Cart.java:140:	ControlStatementBraces:	This statement should have braces
+core/src/main/java/com/dinelink/core/cart/Cart.java:161:	ControlStatementBraces:	This statement should have braces
+core/src/main/java/com/dinelink/core/cart/Cart.java:171:	ControlStatementBraces:	This statement should have braces
+core/src/main/java/com/dinelink/core/cart/CartAutoSaver.java:69:	ControlStatementBraces:	This statement should have braces
+core/src/main/java/com/dinelink/core/cart/CartAutoSaver.java:73:	ControlStatementBraces:	This statement should have braces
+core/src/main/java/com/dinelink/core/cart/CartAutoSaver.java:92:	ControlStatementBraces:	This statement should have braces
+core/src/main/java/com/dinelink/core/cart/CartLineFactory.java:64:	ControlStatementBraces:	This statement should have braces
+core/src/main/java/com/dinelink/core/cart/CartStore.java:83:	ControlStatementBraces:	This statement should have braces
+core/src/main/java/com/dinelink/core/cart/CartStore.java:89:	ControlStatementBraces:	This statement should have braces
+core/src/main/java/com/dinelink/core/data/AuthRepository.java:30:	UseUtilityClass:	This utility class has a non-private constructor
+core/src/main/java/com/dinelink/core/data/AuthRepository.java:50:	ControlStatementBraces:	This statement should have braces
+core/src/main/java/com/dinelink/core/data/AuthRepository.java:67:	ControlStatementBraces:	This statement should have braces
+core/src/main/java/com/dinelink/core/data/AuthRepository.java:78:	ControlStatementBraces:	This statement should have braces
+core/src/main/java/com/dinelink/core/data/AuthRepository.java:98:	ControlStatementBraces:	This statement should have braces
+core/src/main/java/com/dinelink/core/data/AuthRepository.java:102:	ControlStatementBraces:	This statement should have braces
+core/src/main/java/com/dinelink/core/data/AuthRepository.java:107:	ControlStatementBraces:	This statement should have braces
+core/src/main/java/com/dinelink/core/data/AuthRepository.java:113:	ControlStatementBraces:	This statement should have braces
+core/src/main/java/com/dinelink/core/data/AuthRepository.java:115:	ControlStatementBraces:	This statement should have braces
+core/src/main/java/com/dinelink/core/data/AuthRepository.java:137:	ControlStatementBraces:	This statement should have braces
+core/src/main/java/com/dinelink/core/data/BillRepository.java:26:	UseUtilityClass:	This utility class has a non-private constructor
+core/src/main/java/com/dinelink/core/data/BillRepository.java:54:	ControlStatementBraces:	This statement should have braces
+core/src/main/java/com/dinelink/core/data/BillRepository.java:55:	ControlStatementBraces:	This statement should have braces
+core/src/main/java/com/dinelink/core/data/BillRepository.java:65:	ControlStatementBraces:	This statement should have braces
+core/src/main/java/com/dinelink/core/data/CallRepository.java:20:	UseUtilityClass:	This utility class has a non-private constructor
+core/src/main/java/com/dinelink/core/data/ConfigRepository.java:17:	UseUtilityClass:	This utility class has a non-private constructor
+core/src/main/java/com/dinelink/core/data/DemoDataSeeder.java:41:	ControlStatementBraces:	This statement should have braces
+core/src/main/java/com/dinelink/core/data/FirestoreListeners.java:34:	ControlStatementBraces:	This statement should have braces
+core/src/main/java/com/dinelink/core/data/FirestoreListeners.java:55:	ControlStatementBraces:	This statement should have braces
+core/src/main/java/com/dinelink/core/data/FirestoreListeners.java:71:	ControlStatementBraces:	This statement should have braces
+core/src/main/java/com/dinelink/core/data/FirestoreListeners.java:97:	ControlStatementBraces:	This statement should have braces
+core/src/main/java/com/dinelink/core/data/KitchenRepository.java:26:	UseUtilityClass:	This utility class has a non-private constructor
+core/src/main/java/com/dinelink/core/data/KitchenRepository.java:57:	ControlStatementBraces:	This statement should have braces
+core/src/main/java/com/dinelink/core/data/KitchenRepository.java:60:	ControlStatementBraces:	This statement should have braces
+core/src/main/java/com/dinelink/core/data/KitchenRepository.java:64:	ControlStatementBraces:	This statement should have braces
+core/src/main/java/com/dinelink/core/data/MealDbImporter.java:86:	ControlStatementBraces:	This statement should have braces
+core/src/main/java/com/dinelink/core/data/MealDbImporter.java:97:	ControlStatementBraces:	This statement should have braces
+core/src/main/java/com/dinelink/core/data/MealDbImporter.java:117:	ControlStatementBraces:	This statement should have braces
+core/src/main/java/com/dinelink/core/data/MenuRepository.java:29:	UseUtilityClass:	This utility class has a non-private constructor
+core/src/main/java/com/dinelink/core/data/OrderRepository.java:28:	UseUtilityClass:	This utility class has a non-private constructor
+core/src/main/java/com/dinelink/core/data/SessionRepository.java:20:	UseUtilityClass:	This utility class has a non-private constructor
+core/src/main/java/com/dinelink/core/data/SessionRepository.java:30:	ControlStatementBraces:	This statement should have braces
+core/src/main/java/com/dinelink/core/data/TableRepository.java:29:	UseUtilityClass:	This utility class has a non-private constructor
+core/src/main/java/com/dinelink/core/data/UserRepository.java:27:	UseUtilityClass:	This utility class has a non-private constructor
+core/src/main/java/com/dinelink/core/model/AppUser.java:20:	UnnecessaryConstructor:	Avoid unnecessary constructors - the compiler will generate these for you
+core/src/main/java/com/dinelink/core/model/AppUser.java:20:	UncommentedEmptyConstructor:	Document empty constructor
+core/src/main/java/com/dinelink/core/model/AppUser.java:25:	UselessParentheses:	Useless parentheses.
+core/src/main/java/com/dinelink/core/model/AppUser.java:28:	ControlStatementBraces:	This statement should have braces
+core/src/main/java/com/dinelink/core/model/AppUser.java:29:	UseLocaleWithCaseConversions:	When doing a String.toLowerCase()/toUpperCase() call, use a Locale
+core/src/main/java/com/dinelink/core/model/Bill.java:34:	UnnecessaryConstructor:	Avoid unnecessary constructors - the compiler will generate these for you
+core/src/main/java/com/dinelink/core/model/Bill.java:34:	UncommentedEmptyConstructor:	Document empty constructor
+core/src/main/java/com/dinelink/core/model/CartLine.java:21:	UnnecessaryConstructor:	Avoid unnecessary constructors - the compiler will generate these for you
+core/src/main/java/com/dinelink/core/model/CartLine.java:21:	UncommentedEmptyConstructor:	Document empty constructor
+core/src/main/java/com/dinelink/core/model/Category.java:12:	UnnecessaryConstructor:	Avoid unnecessary constructors - the compiler will generate these for you
+core/src/main/java/com/dinelink/core/model/Category.java:12:	UncommentedEmptyConstructor:	Document empty constructor
+core/src/main/java/com/dinelink/core/model/Deal.java:18:	UnnecessaryConstructor:	Avoid unnecessary constructors - the compiler will generate these for you
+core/src/main/java/com/dinelink/core/model/Deal.java:18:	UncommentedEmptyConstructor:	Document empty constructor
+core/src/main/java/com/dinelink/core/model/DealItem.java:8:	UncommentedEmptyConstructor:	Document empty constructor
+core/src/main/java/com/dinelink/core/model/DiningTable.java:18:	UnnecessaryConstructor:	Avoid unnecessary constructors - the compiler will generate these for you
+core/src/main/java/com/dinelink/core/model/DiningTable.java:18:	UncommentedEmptyConstructor:	Document empty constructor
+core/src/main/java/com/dinelink/core/model/DishStat.java:9:	UncommentedEmptyConstructor:	Document empty constructor
+core/src/main/java/com/dinelink/core/model/ItemSize.java:8:	UncommentedEmptyConstructor:	Document empty constructor
+core/src/main/java/com/dinelink/core/model/Member.java:12:	UnnecessaryConstructor:	Avoid unnecessary constructors - the compiler will generate these for you
+core/src/main/java/com/dinelink/core/model/Member.java:12:	UncommentedEmptyConstructor:	Document empty constructor
+core/src/main/java/com/dinelink/core/model/MenuItem.java:31:	UnnecessaryConstructor:	Avoid unnecessary constructors - the compiler will generate these for you
+core/src/main/java/com/dinelink/core/model/MenuItem.java:31:	UncommentedEmptyConstructor:	Document empty constructor
+core/src/main/java/com/dinelink/core/model/MenuItem.java:42:	ControlStatementBraces:	This statement should have braces
+core/src/main/java/com/dinelink/core/model/MenuItem.java:49:	ControlStatementBraces:	This statement should have braces
+core/src/main/java/com/dinelink/core/model/MenuItem.java:50:	ControlStatementBraces:	This statement should have braces
+core/src/main/java/com/dinelink/core/model/MenuItem.java:50:	ControlStatementBraces:	This statement should have braces
+core/src/main/java/com/dinelink/core/model/Order.java:34:	UnnecessaryConstructor:	Avoid unnecessary constructors - the compiler will generate these for you
+core/src/main/java/com/dinelink/core/model/Order.java:34:	UncommentedEmptyConstructor:	Document empty constructor
+core/src/main/java/com/dinelink/core/model/Order.java:38:	ControlStatementBraces:	This statement should have braces
+core/src/main/java/com/dinelink/core/model/Order.java:64:	ControlStatementBraces:	This statement should have braces
+core/src/main/java/com/dinelink/core/model/OrderItem.java:14:	UnnecessaryConstructor:	Avoid unnecessary constructors - the compiler will generate these for you
+core/src/main/java/com/dinelink/core/model/OrderItem.java:14:	UncommentedEmptyConstructor:	Document empty constructor
+core/src/main/java/com/dinelink/core/model/PrivateConfig.java:9:	UnnecessaryConstructor:	Avoid unnecessary constructors - the compiler will generate these for you
+core/src/main/java/com/dinelink/core/model/PrivateConfig.java:9:	UncommentedEmptyConstructor:	Document empty constructor
+core/src/main/java/com/dinelink/core/model/Restaurant.java:20:	UnnecessaryConstructor:	Avoid unnecessary constructors - the compiler will generate these for you
+core/src/main/java/com/dinelink/core/model/Restaurant.java:20:	UncommentedEmptyConstructor:	Document empty constructor
+core/src/main/java/com/dinelink/core/model/Review.java:16:	UnnecessaryConstructor:	Avoid unnecessary constructors - the compiler will generate these for you
+core/src/main/java/com/dinelink/core/model/Review.java:16:	UncommentedEmptyConstructor:	Document empty constructor
+core/src/main/java/com/dinelink/core/model/ServiceCall.java:18:	UnnecessaryConstructor:	Avoid unnecessary constructors - the compiler will generate these for you
+core/src/main/java/com/dinelink/core/model/ServiceCall.java:18:	UncommentedEmptyConstructor:	Document empty constructor
+core/src/main/java/com/dinelink/core/model/Session.java:23:	UnnecessaryConstructor:	Avoid unnecessary constructors - the compiler will generate these for you
+core/src/main/java/com/dinelink/core/model/Session.java:23:	UncommentedEmptyConstructor:	Document empty constructor
+core/src/main/java/com/dinelink/core/order/OrderBuilder.java:78:	ControlStatementBraces:	This statement should have braces
+core/src/main/java/com/dinelink/core/order/OrderBuilder.java:115:	ControlStatementBraces:	This statement should have braces
+core/src/main/java/com/dinelink/core/order/OrderBuilder.java:116:	ControlStatementBraces:	This statement should have braces
+core/src/main/java/com/dinelink/core/order/OrderBuilder.java:145:	ControlStatementBraces:	This statement should have braces
+core/src/main/java/com/dinelink/core/report/SalesReport.java:144:	ControlStatementBraces:	This statement should have braces
+core/src/main/java/com/dinelink/core/ui/BaseFragment.java:20:	ControlStatementBraces:	This statement should have braces
+core/src/main/java/com/dinelink/core/ui/BaseFragment.java:24:	ControlStatementBraces:	This statement should have braces
+core/src/main/java/com/dinelink/core/ui/LineViews.java:33:	ControlStatementBraces:	This statement should have braces
+core/src/main/java/com/dinelink/core/ui/LineViews.java:35:	ControlStatementBraces:	This statement should have braces
+core/src/main/java/com/dinelink/core/ui/Ui.java:25:	ControlStatementBraces:	This statement should have braces
+core/src/main/java/com/dinelink/core/ui/Ui.java:38:	ControlStatementBraces:	This statement should have braces
+core/src/main/java/com/dinelink/core/ui/Ui.java:72:	ControlStatementBraces:	This statement should have braces
+core/src/main/java/com/dinelink/core/ui/Ui.java:86:	ControlStatementBraces:	This statement should have braces
+core/src/main/java/com/dinelink/core/util/AllergenMapper.java:40:	ControlStatementBraces:	This statement should have braces
+core/src/main/java/com/dinelink/core/util/AllergenMapper.java:46:	ControlStatementBraces:	This statement should have braces
+core/src/main/java/com/dinelink/core/util/AllergenMapper.java:48:	ControlStatementBraces:	This statement should have braces
+core/src/main/java/com/dinelink/core/util/AllergenMapper.java:56:	ControlStatementBraces:	This statement should have braces
+core/src/main/java/com/dinelink/core/util/AllergenMapper.java:60:	ControlStatementBraces:	This statement should have braces
+core/src/main/java/com/dinelink/core/util/AllergenMapper.java:60:	ControlStatementBraces:	This statement should have braces
+core/src/main/java/com/dinelink/core/util/BillCalculator.java:66:	ControlStatementBraces:	This statement should have braces
+core/src/main/java/com/dinelink/core/util/BillCalculator.java:67:	ControlStatementBraces:	This statement should have braces
+core/src/main/java/com/dinelink/core/util/BillCalculator.java:68:	ControlStatementBraces:	This statement should have braces
+core/src/main/java/com/dinelink/core/util/NotificationHelper.java:32:	ControlStatementBraces:	This statement should have braces
+core/src/main/java/com/dinelink/core/util/PrepEstimator.java:51:	ControlStatementBraces:	This statement should have braces
+core/src/main/java/com/dinelink/core/util/PrepEstimator.java:61:	ControlStatementBraces:	This statement should have braces
+core/src/main/java/com/dinelink/core/util/TimeFmt.java:31:	ControlStatementBraces:	This statement should have braces
+core/src/main/java/com/dinelink/core/util/TimeFmt.java:32:	ControlStatementBraces:	This statement should have braces
+core/src/main/java/com/dinelink/core/util/TimeFmt.java:34:	ControlStatementBraces:	This statement should have braces
+core/src/main/java/com/dinelink/core/util/TimeFmt.java:50:	ControlStatementBraces:	This statement should have braces
+core/src/main/java/com/dinelink/core/util/TimeFmt.java:56:	ControlStatementBraces:	This statement should have braces
+core/src/main/java/com/dinelink/core/util/TimeFmt.java:67:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/AccountFragment.java:75:	UseLocaleWithCaseConversions:	When doing a String.toLowerCase()/toUpperCase() call, use a Locale
+guest/src/main/java/com/dinelink/guest/AccountFragment.java:99:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/AccountFragment.java:110:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/AccountFragment.java:111:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/AccountFragment.java:116:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/AccountFragment.java:128:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/AccountFragment.java:161:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/BillFragment.java:76:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/BillFragment.java:77:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/BillFragment.java:78:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/BillFragment.java:79:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/BillFragment.java:102:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/BillFragment.java:102:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/BillFragment.java:102:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/BillFragment.java:110:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/BillFragment.java:110:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/BillFragment.java:110:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/BillFragment.java:127:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/BillFragment.java:137:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/BillFragment.java:138:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/BillFragment.java:143:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/BillFragment.java:144:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/BillFragment.java:145:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/BillFragment.java:233:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/BillFragment.java:234:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/BillFragment.java:235:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/BillFragment.java:240:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/BillFragment.java:241:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/BillFragment.java:242:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/BillFragment.java:247:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/BillFragment.java:248:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/BillFragment.java:253:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/BillFragment.java:258:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/BillFragment.java:260:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/BillFragment.java:282:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/BillFragment.java:312:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/BillFragment.java:317:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/BillFragment.java:332:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/CallWaiterBottomSheet.java:55:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/CallWaiterBottomSheet.java:55:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/CallWaiterBottomSheet.java:55:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/CallWaiterBottomSheet.java:64:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/CallWaiterBottomSheet.java:65:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/CallWaiterBottomSheet.java:66:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/CartFragment.java:76:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/CartFragment.java:80:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/CartFragment.java:91:	ClassWithOnlyPrivateConstructorsShouldBeFinal:	This class has only private constructors and may be final
+guest/src/main/java/com/dinelink/guest/CartFragment.java:110:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/CartFragment.java:112:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/CustomerAuthActivity.java:49:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/CustomerAuthActivity.java:185:	UselessParentheses:	Useless parentheses.
+guest/src/main/java/com/dinelink/guest/CustomerAuthActivity.java:186:	UselessParentheses:	Useless parentheses.
+guest/src/main/java/com/dinelink/guest/CustomerAuthActivity.java:224:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/CustomerAuthActivity.java:228:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/CustomerAuthActivity.java:229:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/CustomerAuthActivity.java:232:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/CustomerAuthActivity.java:233:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/CustomerAuthActivity.java:236:	UseLocaleWithCaseConversions:	When doing a String.toLowerCase()/toUpperCase() call, use a Locale
+guest/src/main/java/com/dinelink/guest/CustomerAuthActivity.java:236:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/DealDetailBottomSheet.java:64:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/DealDetailBottomSheet.java:127:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/EntryActivity.java:83:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/EntryActivity.java:105:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/EntryActivity.java:106:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/EntryActivity.java:132:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/EntryActivity.java:133:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/EntryActivity.java:142:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/EntryActivity.java:143:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/EntryActivity.java:149:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/EntryActivity.java:151:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/EntryActivity.java:179:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/EntryActivity.java:222:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/EntryActivity.java:228:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/EntryActivity.java:230:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/EntryActivity.java:233:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/EntryActivity.java:234:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/GoogleSignInHelper.java:98:	UseLocaleWithCaseConversions:	When doing a String.toLowerCase()/toUpperCase() call, use a Locale
+guest/src/main/java/com/dinelink/guest/GoogleSignInHelper.java:118:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/GoogleSignInHelper.java:119:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/GuestMainActivity.java:85:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/GuestMainActivity.java:87:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/GuestMainActivity.java:88:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/GuestMainActivity.java:112:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/GuestMainActivity.java:113:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/GuestMainActivity.java:118:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/GuestMainActivity.java:119:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/GuestMainActivity.java:120:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/GuestMainActivity.java:121:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/GuestViewModel.java:127:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/GuestViewModel.java:147:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/GuestViewModel.java:156:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/GuestViewModel.java:165:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/GuestViewModel.java:172:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/GuestViewModel.java:189:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/GuestViewModel.java:190:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/GuestViewModel.java:235:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/GuestViewModel.java:236:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/GuestViewModel.java:237:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/GuestViewModel.java:251:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/GuestViewModel.java:276:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/GuestViewModel.java:276:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/GuestViewModel.java:276:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/GuestViewModel.java:278:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/GuestViewModel.java:285:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/GuestViewModel.java:292:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/GuestViewModel.java:352:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/GuestViewModel.java:363:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/GuestViewModel.java:365:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/GuestViewModel.java:378:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/GuestViewModel.java:379:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/GuestViewModel.java:451:	GuardLogStatement:	Logger calls should be surrounded by log level guards.
+guest/src/main/java/com/dinelink/guest/GuestViewModel.java:492:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/HistoryFragment.java:70:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/HistoryFragment.java:71:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/HistoryFragment.java:83:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/HistoryFragment.java:91:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/HistoryFragment.java:96:	ClassWithOnlyPrivateConstructorsShouldBeFinal:	This class has only private constructors and may be final
+guest/src/main/java/com/dinelink/guest/HistoryFragment.java:158:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/HistoryFragment.java:164:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/HistoryFragment.java:169:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/ItemDetailBottomSheet.java:62:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/ItemDetailBottomSheet.java:86:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/ItemDetailBottomSheet.java:102:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/ItemDetailBottomSheet.java:113:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/ItemDetailBottomSheet.java:143:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/JoinTableFragment.java:97:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/JoinTableFragment.java:105:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/MenuAdapter.java:60:	UnusedPrivateField:	Avoid unused private fields such as 'avoid'.
+guest/src/main/java/com/dinelink/guest/MenuAdapter.java:94:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/MenuAdapter.java:95:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/MenuAdapter.java:128:	UselessParentheses:	Useless parentheses.
+guest/src/main/java/com/dinelink/guest/MenuAdapter.java:147:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/MenuAdapter.java:147:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/MenuAdapter.java:149:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/MenuAdapter.java:150:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/MenuAdapter.java:188:	OneDeclarationPerLine:	Use one line for each declaration, it enhances code readability.
+guest/src/main/java/com/dinelink/guest/MenuAdapter.java:189:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/MenuAdapter.java:190:	OneDeclarationPerLine:	Use one line for each declaration, it enhances code readability.
+guest/src/main/java/com/dinelink/guest/MenuAdapter.java:191:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/MenuFragment.java:73:	UncommentedEmptyMethodBody:	Document empty method body
+guest/src/main/java/com/dinelink/guest/MenuFragment.java:75:	UncommentedEmptyMethodBody:	Document empty method body
+guest/src/main/java/com/dinelink/guest/MenuFragment.java:103:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/MenuFragment.java:123:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/MenuFragment.java:123:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/MenuFragment.java:141:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/MenuFragment.java:153:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/MenuFragment.java:153:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/MenuFragment.java:153:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/MenuFragment.java:156:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/MenuFragment.java:162:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/MenuFragment.java:163:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/MenuFragment.java:166:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/MenuFragment.java:167:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/MenuFragment.java:168:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/MenuFragment.java:169:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/MenuFragment.java:170:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/MenuFragment.java:183:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/MenuFragment.java:184:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/OrdersFragment.java:72:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/OrdersFragment.java:73:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/OrdersFragment.java:87:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/OrdersFragment.java:114:	ClassWithOnlyPrivateConstructorsShouldBeFinal:	This class has only private constructors and may be final
+guest/src/main/java/com/dinelink/guest/OrdersFragment.java:136:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/ReferrerHelper.java:76:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/ReviewDialogFragment.java:53:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/ReviewDialogFragment.java:62:	ControlStatementBraces:	This statement should have braces
+guest/src/main/java/com/dinelink/guest/WelcomeActivity.java:51:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/AdminImportFragment.java:65:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/AdminImportFragment.java:69:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/AdminImportFragment.java:78:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/AdminImportFragment.java:85:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/AdminImportFragment.java:85:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/AdminImportFragment.java:98:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/AdminImportFragment.java:104:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/AdminImportFragment.java:107:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/AdminImportFragment.java:114:	ClassWithOnlyPrivateConstructorsShouldBeFinal:	This class has only private constructors and may be final
+staff/src/main/java/com/dinelink/staff/AdminImportFragment.java:137:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/AuthFragment.java:97:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/AuthFragment.java:98:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/AuthFragment.java:99:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/AuthFragment.java:102:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/AuthFragment.java:118:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/AuthFragment.java:119:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/AuthFragment.java:120:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/AuthFragment.java:121:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/AuthFragment.java:122:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/AuthFragment.java:134:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/BarChartView.java:51:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/BarChartView.java:53:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/BarChartView.java:68:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/BarChartView.java:69:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/CallsFragment.java:43:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/CallsFragment.java:65:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/CallsFragment.java:82:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/CallsFragment.java:83:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/CallsFragment.java:88:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/CallsFragment.java:89:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/CallsFragment.java:93:	ClassWithOnlyPrivateConstructorsShouldBeFinal:	This class has only private constructors and may be final
+staff/src/main/java/com/dinelink/staff/CallsFragment.java:135:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/CallsFragment.java:136:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/CategoryManagementFragment.java:72:	UncommentedEmptyMethodBody:	Document empty method body
+staff/src/main/java/com/dinelink/staff/CategoryManagementFragment.java:91:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/CategoryManagementFragment.java:95:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/CategoryManagementFragment.java:105:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/CategoryManagementFragment.java:105:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/CategoryManagementFragment.java:113:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/CategoryManagementFragment.java:120:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/CategoryManagementFragment.java:143:	ClassWithOnlyPrivateConstructorsShouldBeFinal:	This class has only private constructors and may be final
+staff/src/main/java/com/dinelink/staff/CategoryManagementFragment.java:173:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/DashboardFragment.java:81:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/DashboardFragment.java:120:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/DashboardFragment.java:124:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/DashboardFragment.java:125:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/DashboardFragment.java:126:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/DashboardFragment.java:131:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/DealsFragment.java:65:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/DealsFragment.java:70:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/DealsFragment.java:70:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/DealsFragment.java:79:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/DealsFragment.java:88:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/DealsFragment.java:102:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/DealsFragment.java:105:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/DealsFragment.java:134:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/DealsFragment.java:134:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/DealsFragment.java:163:	ClassWithOnlyPrivateConstructorsShouldBeFinal:	This class has only private constructors and may be final
+staff/src/main/java/com/dinelink/staff/DealsFragment.java:180:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/FloorMapFragment.java:45:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/FloorMapFragment.java:127:	ClassWithOnlyPrivateConstructorsShouldBeFinal:	This class has only private constructors and may be final
+staff/src/main/java/com/dinelink/staff/KitchenActivity.java:76:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/KitchenActivity.java:90:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/KitchenActivity.java:135:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/KitchenActivity.java:136:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/KitchenActivity.java:137:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/KitchenActivity.java:138:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/KitchenActivity.java:163:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/KitchenActivity.java:163:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/KitchenActivity.java:173:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/KitchenActivity.java:173:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/KitchenActivity.java:193:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/KitchenActivity.java:198:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/KitchenActivity.java:221:	ClassWithOnlyPrivateConstructorsShouldBeFinal:	This class has only private constructors and may be final
+staff/src/main/java/com/dinelink/staff/KitchenActivity.java:273:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/KitchenActivity.java:287:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/KitchenActivity.java:288:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/KitchenActivity.java:319:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/KitchenActivity.java:320:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/MenuItemEditFragment.java:75:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/MenuItemEditFragment.java:81:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/MenuItemEditFragment.java:116:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/MenuItemEditFragment.java:116:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/MenuItemEditFragment.java:136:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/MenuItemEditFragment.java:138:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/MenuItemEditFragment.java:160:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/MenuItemEditFragment.java:197:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/MenuItemEditFragment.java:207:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/MenuItemEditFragment.java:210:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/MenuItemEditFragment.java:217:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/MenuItemEditFragment.java:218:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/MenuItemEditFragment.java:219:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/MenuItemEditFragment.java:220:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/MenuItemEditFragment.java:229:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/MenuItemEditFragment.java:282:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/MenuManagementFragment.java:57:	UncommentedEmptyMethodBody:	Document empty method body
+staff/src/main/java/com/dinelink/staff/MenuManagementFragment.java:59:	UncommentedEmptyMethodBody:	Document empty method body
+staff/src/main/java/com/dinelink/staff/MenuManagementFragment.java:77:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/MenuManagementFragment.java:92:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/MenuManagementFragment.java:92:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/MenuManagementFragment.java:97:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/MenuManagementFragment.java:101:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/MenuManagementFragment.java:102:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/MenuManagementFragment.java:108:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/MenuManagementFragment.java:109:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/MenuManagementFragment.java:113:	ClassWithOnlyPrivateConstructorsShouldBeFinal:	This class has only private constructors and may be final
+staff/src/main/java/com/dinelink/staff/OrderQueueFragment.java:57:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/OrderQueueFragment.java:59:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/OrderQueueFragment.java:60:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/OrderQueueFragment.java:63:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/OrderQueueFragment.java:66:	ClassWithOnlyPrivateConstructorsShouldBeFinal:	This class has only private constructors and may be final
+staff/src/main/java/com/dinelink/staff/OwnerActivity.java:28:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/OwnerActivity.java:39:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/OwnerActivity.java:40:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/OwnerActivity.java:83:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/OwnerActivity.java:84:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/OwnerActivity.java:85:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/OwnerActivity.java:86:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/OwnerActivity.java:87:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/OwnerActivity.java:88:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/QrCodesFragment.java:64:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/QrCodesFragment.java:68:	ClassWithOnlyPrivateConstructorsShouldBeFinal:	This class has only private constructors and may be final
+staff/src/main/java/com/dinelink/staff/QrPrintAdapter.java:29:	ClassWithOnlyPrivateConstructorsShouldBeFinal:	This class has only private constructors and may be final
+staff/src/main/java/com/dinelink/staff/ReadyOrderNotifier.java:31:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/ReadyOrderNotifier.java:40:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/ReadyOrderNotifier.java:52:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/SettingsFragment.java:53:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/SettingsFragment.java:59:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/SettingsFragment.java:78:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/SettingsFragment.java:101:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/SettingsFragment.java:125:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/StaffHomeActivity.java:29:	SingularField:	Perhaps 'b' could be replaced by a local variable.
+staff/src/main/java/com/dinelink/staff/StaffHomeActivity.java:34:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/StaffHomeActivity.java:71:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/StaffHomeActivity.java:72:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/StaffLaunchActivity.java:52:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/StaffLaunchActivity.java:56:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/StaffLaunchActivity.java:68:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/StaffLaunchActivity.java:84:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/StaffLaunchActivity.java:105:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/StaffLaunchActivity.java:111:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/StaffLaunchActivity.java:119:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/StaffLaunchActivity.java:132:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/StaffLaunchActivity.java:139:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/StaffManagementFragment.java:65:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/StaffManagementFragment.java:65:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/StaffManagementFragment.java:91:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/StaffManagementFragment.java:91:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/StaffManagementFragment.java:92:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/StaffManagementFragment.java:92:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/StaffManagementFragment.java:95:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/StaffManagementFragment.java:103:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/StaffManagementFragment.java:103:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/StaffManagementFragment.java:115:	ClassWithOnlyPrivateConstructorsShouldBeFinal:	This class has only private constructors and may be final
+staff/src/main/java/com/dinelink/staff/StaffOrderCard.java:51:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/StaffOrderCard.java:55:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/StaffSession.java:35:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/StaffSession.java:48:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/StaffSession.java:69:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/StaffSession.java:70:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/StaffSession.java:82:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/TableDetailBottomSheet.java:84:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/TableDetailBottomSheet.java:108:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/TableDetailBottomSheet.java:127:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/TableDetailBottomSheet.java:134:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/TableDetailBottomSheet.java:137:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/TableDetailBottomSheet.java:144:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/TableDetailBottomSheet.java:151:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/TableDetailBottomSheet.java:151:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/TableDetailBottomSheet.java:158:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/TableDetailBottomSheet.java:172:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/TableDetailBottomSheet.java:180:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/TableDetailBottomSheet.java:223:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/TableDetailBottomSheet.java:224:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/TableDetailBottomSheet.java:225:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/TableDetailBottomSheet.java:230:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/TableDetailBottomSheet.java:231:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/TableDetailBottomSheet.java:236:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/TableDetailBottomSheet.java:243:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/TableDetailBottomSheet.java:251:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/TableDetailBottomSheet.java:276:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/TableDetailBottomSheet.java:279:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/TableDetailBottomSheet.java:280:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/TableDetailBottomSheet.java:281:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/TableDetailBottomSheet.java:283:	LiteralsFirstInComparisons:	Position literals first in String comparisons
+staff/src/main/java/com/dinelink/staff/TableDetailBottomSheet.java:294:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/TablesFragment.java:59:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/TablesFragment.java:73:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/TablesFragment.java:93:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/TablesFragment.java:141:	ClassWithOnlyPrivateConstructorsShouldBeFinal:	This class has only private constructors and may be final
+staff/src/main/java/com/dinelink/staff/WaiterActivity.java:25:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/WaiterActivity.java:42:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/WaiterActivity.java:43:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/WaiterActivity.java:51:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/WaiterActivity.java:62:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/WaiterActivity.java:63:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/WaiterActivity.java:64:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/WaiterActivity.java:70:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/WaiterActivity.java:71:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/WaiterActivity.java:72:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/WaiterActivity.java:93:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/WaiterActivity.java:94:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/WaiterViewModel.java:92:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/WaiterViewModel.java:97:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/WaiterViewModel.java:119:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/WaiterViewModel.java:137:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/WaiterViewModel.java:137:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/WaiterViewModel.java:137:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/WaiterViewModel.java:143:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/WaiterViewModel.java:143:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/WaiterViewModel.java:143:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/WaiterViewModel.java:148:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/WaiterViewModel.java:150:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/WaiterViewModel.java:150:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/WaiterViewModel.java:150:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/WaiterViewModel.java:158:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/WaiterViewModel.java:158:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/WaiterViewModel.java:158:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/WaiterViewModel.java:174:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/WaiterViewModel.java:189:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/WaiterViewModel.java:191:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/WaiterViewModel.java:200:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/WaiterViewModel.java:206:	ControlStatementBraces:	This statement should have braces
+staff/src/main/java/com/dinelink/staff/WaiterViewModel.java:253:	ControlStatementBraces:	This statement should have braces

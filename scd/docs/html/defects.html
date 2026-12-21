@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Defect log</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<nav class="top"><a href="index.html">&larr; All documents</a></nav>
+<header id="title-block-header">
+<h1 class="title">Defect log</h1>
+</header>
+<h1 id="defect-log">Defect log</h1>
+<p>Defects found while testing and analysing the code during
+construction and refactoring. Severity: <strong>High</strong> = wrong
+money or data loss, <strong>Medium</strong> = a feature fails silently
+or behaves wrongly, <strong>Low</strong> = code-quality risk with no
+visible effect yet.</p>
+<table>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>Severity</th>
+<th>Where</th>
+<th>Problem</th>
+<th>How found</th>
+<th>Fix</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>D-01</td>
+<td>Medium</td>
+<td><code>GuestViewModel.saveCart</code> / <code>loadCart</code></td>
+<td>Empty <code>catch (Exception ignored)</code>: a cart that failed to
+save or load was dropped with no trace, so the cause could never be
+found</td>
+<td>code review, SpotBugs REC</td>
+<td><code>CartStore</code> throws <code>CartStorageException</code>; the
+caller logs it at WARNING</td>
+<td>Fixed</td>
+</tr>
+<tr class="even">
+<td>D-02</td>
+<td>Low</td>
+<td><code>GuestViewModel.addToCart</code> / <code>changeQty</code></td>
+<td>The cart changed <code>CartLine</code> objects in place while the
+previous <code>LiveData</code> value still pointed to the same objects
+(shared mutable state)</td>
+<td>code review while writing <code>CartTest</code></td>
+<td><code>Cart</code> hands out deep, read-only snapshots</td>
+<td>Fixed</td>
+</tr>
+<tr class="odd">
+<td>D-03</td>
+<td>Low</td>
+<td><code>WaiterViewModel</code>, <code>KitchenActivity</code></td>
+<td>The phone sent any status change; when another phone had already
+moved the order on, the user only saw a generic "That did not work"
+after a refused write</td>
+<td>review against <code>firestore.rules</code></td>
+<td>State pattern: <code>OrderLifecycle.requireTransition</code> refuses
+before writing and shows "already moved on"</td>
+<td>Fixed</td>
+</tr>
+<tr class="even">
+<td>D-04</td>
+<td>Medium</td>
+<td><code>MealDbImporter.parse</code></td>
+<td>A malformed TheMealDB answer was swallowed by
+<code>catch (Exception ignored)</code>, so the owner saw "no results"
+with nothing in the log</td>
+<td>SpotBugs REC</td>
+<td><code>catch (JSONException)</code> with a WARNING log</td>
+<td>Fixed</td>
+</tr>
+<tr class="odd">
+<td>D-05</td>
+<td>Low</td>
+<td><code>ReferrerHelper</code></td>
+<td>One empty catch and two silent catches when reading the install
+referrer</td>
+<td>Checkstyle EmptyCatchBlock, SpotBugs DE</td>
+<td>each logs at INFO / WARNING</td>
+<td>Fixed</td>
+</tr>
+<tr class="even">
+<td>D-06</td>
+<td>Low</td>
+<td><code>QrHelper.qr</code></td>
+<td>Caught every <code>Exception</code> though only
+<code>WriterException</code> can happen</td>
+<td>SpotBugs REC</td>
+<td>narrowed catch + log</td>
+<td>Fixed</td>
+</tr>
+<tr class="odd">
+<td>D-07</td>
+<td>Low</td>
+<td>19 repository listeners</td>
+<td><code>snapshot.toObjects(...)</code> would throw
+<code>NullPointerException</code> if Firestore ever sent
+<code>error == null</code> and <code>snapshot == null</code></td>
+<td>review while writing the adapter</td>
+<td><code>FirestoreListeners</code> checks for a null snapshot once for
+all of them</td>
+<td>Fixed</td>
+</tr>
+<tr class="even">
+<td>D-08</td>
+<td>Low</td>
+<td><code>BillCalculator</code>, <code>PrepEstimator</code></td>
+<td>First version of the postconditions used <code>assert</code>, which
+Android never runs, so they would only be checked in tests</td>
+<td>SpotBugs AA</td>
+<td><code>Contract.ensure(...)</code> runs everywhere</td>
+<td>Fixed</td>
+</tr>
+<tr class="odd">
+<td>D-09</td>
+<td>Low</td>
+<td><code>CartStore.save</code></td>
+<td><code>File.renameTo</code> does not replace an existing file on
+Windows, so unit tests run in Android Studio on Windows would fail</td>
+<td>review</td>
+<td>falls back to delete-then-rename</td>
+<td>Fixed</td>
+</tr>
+<tr class="even">
+<td>D-10</td>
+<td>Low</td>
+<td><code>DashboardFragment</code></td>
+<td>Best-seller ties were ordered by <code>HashMap</code> order, so the
+list could change between refreshes</td>
+<td>writing <code>SalesReportTest</code></td>
+<td>ties are sorted by dish name</td>
+<td>Fixed</td>
+</tr>
+<tr class="odd">
+<td>D-11</td>
+<td>Low</td>
+<td><code>GoogleSignInHelper</code></td>
+<td>Called <code>GetCredentialException.getType()</code>, a restricted
+androidx API; Android Lint reported 2 errors, so <code>lintDebug</code>
+failed</td>
+<td>Android Lint (RestrictedApi)</td>
+<td>logs the exception itself; the user message falls back to the
+exception's class name</td>
+<td>Fixed</td>
+</tr>
+</tbody>
+</table>
+<p>To log new bugs, open a GitHub Issue labelled <code>bug</code> with a
+severity label (<code>sev:high</code>, <code>sev:medium</code>,
+<code>sev:low</code>) and copy it into this table.</p>
+</body>
+</html>

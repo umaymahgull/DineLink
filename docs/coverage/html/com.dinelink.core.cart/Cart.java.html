@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Cart.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">core</a> &gt; <a href="index.source.html" class="el_package">com.dinelink.core.cart</a> &gt; <span class="el_source">Cart.java</span></div><h1>Cart.java</h1><pre class="source lang-java linenums">package com.dinelink.core.cart;
+
+import com.dinelink.core.model.CartLine;
+import com.dinelink.core.util.Contract;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.concurrent.CopyOnWriteArrayList;
+
+/**
+ * The guest's cart (the MODEL in MVC, and the SUBJECT in the OBSERVER pattern).
+ * Screens never change the cart directly; they go through the ViewModel, which calls this class,
+ * and every change is announced to the registered {@link CartListener}s.
+ *
+ * &lt;p&gt;&lt;b&gt;Class invariant:&lt;/b&gt; every line has a quantity from {@link #MIN_QTY} to {@link #MAX_QTY},
+ * and no two lines are the same dish + size + note (they are merged instead).&lt;/p&gt;
+ *
+ * &lt;p&gt;&lt;b&gt;Thread safety:&lt;/b&gt; all methods that read or change {@code lines} are {@code synchronized}
+ * on this object, and listeners only ever receive deep copies. The background autosave thread
+ * therefore never sees a line half-way through a change.&lt;/p&gt;
+ */
+<span class="fc" id="L23">public class Cart {</span>
+
+    /** Smallest quantity a line can have. */
+    public static final int MIN_QTY = 1;
+    /** Largest quantity of one line (the +/- buttons stop here). */
+    public static final int MAX_QTY = 20;
+
+<span class="fc" id="L30">    private final List&lt;CartLine&gt; lines = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L31">    private final List&lt;CartListener&gt; listeners = new CopyOnWriteArrayList&lt;&gt;();</span>
+
+    /** @param listener called after every change (the same listener is not added twice) */
+    public void addListener(CartListener listener) {
+<span class="fc bfc" id="L35" title="All 2 branches covered.">        if (!listeners.contains(listener)) listeners.add(listener);</span>
+<span class="fc" id="L36">    }</span>
+
+    /** @param listener a listener added before; it will not be called any more */
+    public void removeListener(CartListener listener) {
+<span class="fc" id="L40">        listeners.remove(listener);</span>
+<span class="fc" id="L41">    }</span>
+
+    /**
+     * Adds a line, or raises the quantity if the same dish / size / note is already in the cart.
+     *
+     * &lt;p&gt;&lt;b&gt;Precondition:&lt;/b&gt; {@code line != null} and {@code 1 &lt;= line.qty &lt;= 20}.&lt;br&gt;
+     * &lt;b&gt;Postcondition:&lt;/b&gt; the item count grows by {@code line.qty} unless the merged line hit
+     * {@link #MAX_QTY}; the class invariant still holds.&lt;/p&gt;
+     *
+     * @param line the line to add (it is copied, the caller may keep changing its own object)
+     * @throws IllegalArgumentException if the precondition is broken
+     */
+    public void add(CartLine line) {
+<span class="fc bfc" id="L54" title="All 6 branches covered.">        if (line == null || line.qty &lt; MIN_QTY || line.qty &gt; MAX_QTY) {</span>
+<span class="fc" id="L55">            throw new IllegalArgumentException(&quot;A cart line needs a quantity from 1 to &quot; + MAX_QTY);</span>
+        }
+        List&lt;CartLine&gt; snapshot;
+<span class="fc" id="L58">        synchronized (this) {</span>
+<span class="fc" id="L59">            int before = count();</span>
+<span class="fc" id="L60">            CartLine existing = findSame(line);</span>
+<span class="fc bfc" id="L61" title="All 2 branches covered.">            if (existing != null) {</span>
+<span class="fc" id="L62">                existing.qty = Math.min(MAX_QTY, existing.qty + line.qty);</span>
+            } else {
+<span class="fc" id="L64">                lines.add(CartLineFactory.copy(line));</span>
+            }
+<span class="pc bpc" id="L66" title="1 of 4 branches missed.">            Contract.ensure(count() &gt; before || existing != null, &quot;a new line adds items&quot;);</span>
+<span class="pc bpc" id="L67" title="1 of 2 branches missed.">            Contract.ensure(count() &lt;= before + line.qty, &quot;count grows by at most line.qty&quot;);</span>
+<span class="fc" id="L68">            Contract.ensure(invariantHolds(), &quot;every quantity is from 1 to 20&quot;);</span>
+<span class="fc" id="L69">            snapshot = snapshot();</span>
+<span class="fc" id="L70">        }</span>
+<span class="fc" id="L71">        notifyListeners(snapshot);</span>
+<span class="fc" id="L72">    }</span>
+
+    /**
+     * Changes the quantity of one line by {@code delta} (+1 or -1 from the buttons).
+     * A quantity of 0 or less removes the line; the quantity never goes above {@link #MAX_QTY}.
+     * An index outside the list is ignored (the row may have just been removed).
+     *
+     * @param index position of the line in the cart
+     * @param delta how much to add (negative to take away)
+     */
+    public void changeQty(int index, int delta) {
+        List&lt;CartLine&gt; snapshot;
+<span class="fc" id="L84">        synchronized (this) {</span>
+<span class="fc bfc" id="L85" title="All 4 branches covered.">            if (index &lt; 0 || index &gt;= lines.size()) return;</span>
+<span class="fc" id="L86">            CartLine line = lines.get(index);</span>
+<span class="fc" id="L87">            int wanted = line.qty + delta;</span>
+<span class="fc bfc" id="L88" title="All 2 branches covered.">            if (wanted &lt; MIN_QTY) lines.remove(index);</span>
+<span class="fc" id="L89">            else line.qty = Math.min(MAX_QTY, wanted);</span>
+<span class="fc" id="L90">            Contract.ensure(invariantHolds(), &quot;every quantity is from 1 to 20&quot;);</span>
+<span class="fc" id="L91">            snapshot = snapshot();</span>
+<span class="fc" id="L92">        }</span>
+<span class="fc" id="L93">        notifyListeners(snapshot);</span>
+<span class="fc" id="L94">    }</span>
+
+    /** @param index position of the line to remove; outside the list it is ignored */
+    public void remove(int index) {
+        List&lt;CartLine&gt; snapshot;
+<span class="fc" id="L99">        synchronized (this) {</span>
+<span class="pc bpc" id="L100" title="1 of 4 branches missed.">            if (index &lt; 0 || index &gt;= lines.size()) return;</span>
+<span class="fc" id="L101">            lines.remove(index);</span>
+<span class="fc" id="L102">            snapshot = snapshot();</span>
+<span class="fc" id="L103">        }</span>
+<span class="fc" id="L104">        notifyListeners(snapshot);</span>
+<span class="fc" id="L105">    }</span>
+
+    /** Empties the cart (after an order is sent). */
+    public void clear() {
+<span class="fc" id="L109">        synchronized (this) {</span>
+<span class="fc" id="L110">            lines.clear();</span>
+<span class="fc" id="L111">        }</span>
+<span class="fc" id="L112">        notifyListeners(Collections.emptyList());</span>
+<span class="fc" id="L113">    }</span>
+
+    /**
+     * Replaces the whole cart, for example with the cart loaded from the file at start-up.
+     * Lines that would break the invariant are fixed: quantities are kept within 1..20.
+     *
+     * @param loaded the lines to use (null means empty)
+     */
+    public void replaceAll(List&lt;CartLine&gt; loaded) {
+        List&lt;CartLine&gt; snapshot;
+<span class="fc" id="L123">        synchronized (this) {</span>
+<span class="fc" id="L124">            lines.clear();</span>
+<span class="fc bfc" id="L125" title="All 2 branches covered.">            if (loaded != null) {</span>
+<span class="fc bfc" id="L126" title="All 2 branches covered.">                for (CartLine l : loaded) {</span>
+<span class="fc" id="L127">                    CartLine copy = CartLineFactory.copy(l);</span>
+<span class="fc" id="L128">                    copy.qty = Math.max(MIN_QTY, Math.min(MAX_QTY, copy.qty));</span>
+<span class="fc" id="L129">                    lines.add(copy);</span>
+<span class="fc" id="L130">                }</span>
+            }
+<span class="fc" id="L132">            snapshot = snapshot();</span>
+<span class="fc" id="L133">        }</span>
+<span class="fc" id="L134">        notifyListeners(snapshot);</span>
+<span class="fc" id="L135">    }</span>
+
+    /** @return a read-only deep copy of the lines, in cart order */
+    public synchronized List&lt;CartLine&gt; snapshot() {
+<span class="fc" id="L139">        List&lt;CartLine&gt; copy = new ArrayList&lt;&gt;(lines.size());</span>
+<span class="fc bfc" id="L140" title="All 2 branches covered.">        for (CartLine l : lines) copy.add(CartLineFactory.copy(l));</span>
+<span class="fc" id="L141">        return Collections.unmodifiableList(copy);</span>
+    }
+
+    /** @return number of dishes (sum of quantities), shown on the &quot;View cart&quot; bar */
+    public synchronized int count() {
+<span class="fc" id="L146">        return lines.stream().mapToInt(l -&gt; l.qty).sum();</span>
+    }
+
+    /** @return total price of the cart in rupees */
+    public synchronized int subtotal() {
+<span class="fc" id="L151">        return lines.stream().mapToInt(CartLine::lineTotal).sum();</span>
+    }
+
+    /** @return true when the cart has no lines */
+    public synchronized boolean isEmpty() {
+<span class="fc" id="L156">        return lines.isEmpty();</span>
+    }
+
+    private CartLine findSame(CartLine line) {
+<span class="fc bfc" id="L160" title="All 2 branches covered.">        for (CartLine l : lines) {</span>
+<span class="fc bfc" id="L161" title="All 2 branches covered.">            if (l.sameChoiceAs(line)) return l;</span>
+<span class="fc" id="L162">        }</span>
+<span class="fc" id="L163">        return null;</span>
+    }
+
+    private boolean invariantHolds() {
+<span class="pc bpc" id="L167" title="2 of 4 branches missed.">        return lines.stream().allMatch(l -&gt; l.qty &gt;= MIN_QTY &amp;&amp; l.qty &lt;= MAX_QTY);</span>
+    }
+
+    private void notifyListeners(List&lt;CartLine&gt; snapshot) {
+<span class="fc bfc" id="L171" title="All 2 branches covered.">        for (CartListener l : listeners) l.onCartChanged(snapshot);</span>
+<span class="fc" id="L172">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

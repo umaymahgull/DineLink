@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>DineLink v1.0.0</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<nav class="top"><a href="index.html">&larr; All documents</a></nav>
+<header id="title-block-header">
+<h1 class="title">DineLink v1.0.0</h1>
+</header>
+<h1 id="dinelink-v100">DineLink v1.0.0</h1>
+<p>First stable release for SE 321. Paste this text into the GitHub
+Release page and attach <code>DineLink-1.0.0.apk</code>.</p>
+<h2 id="new-features">New features</h2>
+<ul>
+<li>Six design patterns: Builder (<code>OrderBuilder</code>), Factory
+(<code>CartLineFactory</code>, <code>SplitStrategies</code>), Adapter
+(<code>FirestoreListeners</code>), Strategy (bill split), State (order
+lifecycle), Observer (<code>Cart</code> to ViewModel and
+autosaver).</li>
+<li>Background cart autosave on its own thread
+(<code>CartAutoSaver</code>); the cart is kept in <code>cart.json</code>
+and survives a restart. Carts saved by older versions are moved over
+once.</li>
+<li>Custom exceptions <code>OrderValidationException</code>,
+<code>IllegalOrderTransitionException</code> and
+<code>CartStorageException</code>.</li>
+<li>Preconditions, postconditions and invariants in
+<code>BillCalculator</code>, <code>PrepEstimator</code>,
+<code>Cart</code> and <code>OrderBuilder</code>.</li>
+<li><code>SalesReport</code>: owner dashboard numbers worked out with
+Java streams.</li>
+<li>128 unit tests, JaCoCo core-logic coverage of 93.6 % and a 70 %
+coverage gate in CI.</li>
+</ul>
+<h2 id="changes">Changes</h2>
+<ul>
+<li>Logging uses <code>java.util.logging</code> everywhere.</li>
+<li>Waiter and kitchen buttons check the order state first; a stale tap
+shows "This order has already moved on".</li>
+<li>Long methods split up, duplicated UI code moved into shared classes,
+magic numbers replaced by constants.</li>
+<li>Best-seller ties on the dashboard are sorted by name, so the list no
+longer jumps between refreshes.</li>
+</ul>
+<h2 id="fixed-bugs">Fixed bugs</h2>
+<ul>
+<li>Exceptions that were silently swallowed (cart save and load,
+TheMealDB parsing, install referrer, QR drawing) are now handled and
+logged.</li>
+<li>A restricted API call in Google sign-in that made Android Lint fail
+(D-11).</li>
+<li>Full list: <code>docs/defects.md</code> (D-01 to D-11).</li>
+</ul>
+<h2 id="known-issues">Known issues</h2>
+<ul>
+<li>Notifications only arrive while the app is open (server push needs a
+paid Firebase plan).</li>
+<li>Payments are recorded only; no real money is taken.</li>
+<li>AI menu assistant, voice ordering, AI review insights and menu
+translation are future scope.</li>
+</ul>
+<h2 id="how-to-run">How to run</h2>
+<ol type="1">
+<li>On an Android 7.0 or newer phone: copy
+<code>DineLink-1.0.0.apk</code> to the phone, open it and allow
+installing from this source. Or run
+<code>adb install DineLink-1.0.0.apk</code>.</li>
+<li>Open <strong>DineLink</strong>. The welcome screen offers
+<strong>Guest</strong>, <strong>Customer sign in</strong> and
+<strong>Staff sign in</strong>.</li>
+<li>To build it yourself or set up your own Firebase project, follow
+<code>HOW_TO_RUN.md</code>.</li>
+<li>To run the tests: <code>./gradlew :core:testDebugUnitTest</code> and
+<code>./gradlew :core:jacocoCoreLogicCheck</code>.</li>
+</ol>
+</body>
+</html>

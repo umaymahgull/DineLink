@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>PrepEstimator.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">core</a> &gt; <a href="index.source.html" class="el_package">com.dinelink.core.util</a> &gt; <span class="el_source">PrepEstimator.java</span></div><h1>PrepEstimator.java</h1><pre class="source lang-java linenums">package com.dinelink.core.util;
+
+import com.dinelink.core.model.DishStat;
+import com.dinelink.core.model.Order;
+import com.dinelink.core.model.OrderItem;
+import com.google.firebase.Timestamp;
+
+import java.util.List;
+import java.util.Map;
+
+/**
+ * &quot;Ready in about N min&quot; (Section 10.2). A simple formula over Firestore data.
+ *
+ *   cookTime   = slowest dish in the order (dishes cook in parallel)
+ *   queueDelay = (activeTicketsAtStation / KITCHEN_PARALLELISM) * cookTime
+ *   readyAt    = acceptedAt + cookTime + queueDelay
+ */
+public final class PrepEstimator {
+    private PrepEstimator() { }
+
+    /** How many tickets one station can cook at the same time. */
+    public static final int KITCHEN_PARALLELISM = 3;
+    /** Used when a dish has no stats and no prepMinutes. */
+    public static final int DEFAULT_PREP_SECONDS = 10 * 60;
+
+    public static Timestamp estimateReadyAt(Order order, Map&lt;String, DishStat&gt; stats,
+                                            Map&lt;String, Integer&gt; prepMinutesByItem,
+                                            int activeTicketsAtStation) {
+<span class="nc bnc" id="L29" title="All 2 branches missed.">        long acceptedSeconds = order.acceptedAt != null</span>
+<span class="nc" id="L30">                ? order.acceptedAt.getSeconds()</span>
+<span class="nc" id="L31">                : System.currentTimeMillis() / 1000;</span>
+<span class="nc" id="L32">        long ready = estimateReadySeconds(acceptedSeconds, order.items, stats,</span>
+                prepMinutesByItem, activeTicketsAtStation);
+<span class="nc" id="L34">        return new Timestamp(ready, 0);</span>
+    }
+
+    /** Pure maths version, used by the unit tests. */
+    public static long estimateReadySeconds(long acceptedAtSeconds, List&lt;OrderItem&gt; items,
+                                            Map&lt;String, DishStat&gt; stats,
+                                            Map&lt;String, Integer&gt; prepMinutesByItem,
+                                            int activeTicketsAtStation) {
+<span class="fc" id="L42">        long cookTime = cookTimeSeconds(items, stats, prepMinutesByItem);</span>
+<span class="fc" id="L43">        long queueDelay = (long) (activeTicketsAtStation / KITCHEN_PARALLELISM) * cookTime;</span>
+<span class="fc" id="L44">        return acceptedAtSeconds + cookTime + queueDelay;</span>
+    }
+
+    /** The slowest dish decides (max, not sum). */
+    public static long cookTimeSeconds(List&lt;OrderItem&gt; items, Map&lt;String, DishStat&gt; stats,
+                                       Map&lt;String, Integer&gt; prepMinutesByItem) {
+<span class="fc" id="L50">        long max = 0;</span>
+<span class="pc bpc" id="L51" title="1 of 2 branches missed.">        if (items == null) return DEFAULT_PREP_SECONDS;</span>
+<span class="fc bfc" id="L52" title="All 2 branches covered.">        for (OrderItem it : items) {</span>
+<span class="fc" id="L53">            max = Math.max(max, dishSeconds(it.itemId, stats, prepMinutesByItem));</span>
+<span class="fc" id="L54">        }</span>
+<span class="pc bpc" id="L55" title="1 of 2 branches missed.">        return max == 0 ? DEFAULT_PREP_SECONDS : max;</span>
+    }
+
+    static long dishSeconds(String itemId, Map&lt;String, DishStat&gt; stats,
+                            Map&lt;String, Integer&gt; prepMinutesByItem) {
+<span class="fc bfc" id="L60" title="All 2 branches covered.">        DishStat s = stats == null ? null : stats.get(itemId);</span>
+<span class="fc bfc" id="L61" title="All 4 branches covered.">        if (s != null &amp;&amp; s.samples &gt; 0) return s.avgPrepSeconds;</span>
+<span class="fc bfc" id="L62" title="All 2 branches covered.">        Integer m = prepMinutesByItem == null ? null : prepMinutesByItem.get(itemId);</span>
+<span class="pc bpc" id="L63" title="1 of 4 branches missed.">        return m != null &amp;&amp; m &gt; 0 ? m * 60L : DEFAULT_PREP_SECONDS;</span>
+    }
+
+    /**
+     * newAvg = (avg * samples + actual) / (samples + 1); samples + 1 (Section 10.3).
+     *
+     * &lt;p&gt;&lt;b&gt;Precondition:&lt;/b&gt; {@code actualSeconds &gt; 0} (a dish cannot take zero or negative time).&lt;br&gt;
+     * &lt;b&gt;Postconditions:&lt;/b&gt; {@code samples} goes up by exactly one, and the new average lies between
+     * the old average and {@code actualSeconds}.&lt;/p&gt;
+     *
+     * @param existing      the dish's current statistics, or null for its first sample
+     * @param itemId        the dish id
+     * @param actualSeconds how long this ticket really took
+     * @return new statistics (the old object is not changed)
+     * @throws IllegalArgumentException if {@code actualSeconds &lt;= 0}
+     */
+    public static DishStat computeRunningAverage(DishStat existing, String itemId, long actualSeconds) {
+<span class="fc bfc" id="L80" title="All 2 branches covered.">        if (actualSeconds &lt;= 0) {</span>
+<span class="fc" id="L81">            throw new IllegalArgumentException(&quot;actualSeconds must be positive, was &quot; + actualSeconds);</span>
+        }
+<span class="pc bpc" id="L83" title="1 of 4 branches missed.">        if (existing == null || existing.samples &lt;= 0) {</span>
+<span class="fc" id="L84">            return new DishStat(itemId, (int) actualSeconds, 1);</span>
+        }
+<span class="fc" id="L86">        long total = (long) existing.avgPrepSeconds * existing.samples + actualSeconds;</span>
+<span class="fc" id="L87">        int samples = existing.samples + 1;</span>
+<span class="fc" id="L88">        DishStat updated = new DishStat(itemId, (int) Math.round(total / (double) samples), samples);</span>
+
+<span class="fc" id="L90">        long low = Math.min(existing.avgPrepSeconds, actualSeconds);</span>
+<span class="fc" id="L91">        long high = Math.max(existing.avgPrepSeconds, actualSeconds);</span>
+<span class="pc bpc" id="L92" title="1 of 2 branches missed.">        Contract.ensure(updated.samples == samples, &quot;one more sample&quot;);</span>
+<span class="pc bpc" id="L93" title="2 of 4 branches missed.">        Contract.ensure(updated.avgPrepSeconds &gt;= low &amp;&amp; updated.avgPrepSeconds &lt;= high,</span>
+                &quot;new average lies between the old average and the new time&quot;);
+<span class="fc" id="L95">        return updated;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

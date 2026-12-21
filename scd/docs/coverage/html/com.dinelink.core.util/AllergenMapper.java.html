@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>AllergenMapper.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">core</a> &gt; <a href="index.source.html" class="el_package">com.dinelink.core.util</a> &gt; <span class="el_source">AllergenMapper.java</span></div><h1>AllergenMapper.java</h1><pre class="source lang-java linenums">package com.dinelink.core.util;
+
+import com.dinelink.core.model.Allergen;
+
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+
+/**
+ * A starting GUESS at allergens from ingredient names, used only when importing
+ * from TheMealDB (Section 12). The owner must review it. Never authoritative.
+ */
+public final class AllergenMapper {
+    private AllergenMapper() { }
+
+<span class="fc" id="L18">    private static final Map&lt;String, String&gt; KEYWORDS = new LinkedHashMap&lt;&gt;();</span>
+
+    static {
+<span class="fc" id="L21">        String[][] table = {</span>
+                {&quot;milk&quot;, Allergen.DAIRY}, {&quot;butter&quot;, Allergen.DAIRY}, {&quot;cream&quot;, Allergen.DAIRY},
+                {&quot;cheese&quot;, Allergen.DAIRY}, {&quot;yogurt&quot;, Allergen.DAIRY}, {&quot;yoghurt&quot;, Allergen.DAIRY},
+                {&quot;ghee&quot;, Allergen.DAIRY}, {&quot;parmesan&quot;, Allergen.DAIRY}, {&quot;mozzarella&quot;, Allergen.DAIRY},
+                {&quot;paneer&quot;, Allergen.DAIRY},
+                {&quot;peanut&quot;, Allergen.NUTS}, {&quot;almond&quot;, Allergen.NUTS}, {&quot;cashew&quot;, Allergen.NUTS},
+                {&quot;walnut&quot;, Allergen.NUTS}, {&quot;pistachio&quot;, Allergen.NUTS}, {&quot;hazelnut&quot;, Allergen.NUTS},
+                {&quot;pecan&quot;, Allergen.NUTS}, {&quot;nut&quot;, Allergen.NUTS},
+                {&quot;flour&quot;, Allergen.GLUTEN}, {&quot;bread&quot;, Allergen.GLUTEN}, {&quot;pasta&quot;, Allergen.GLUTEN},
+                {&quot;spaghetti&quot;, Allergen.GLUTEN}, {&quot;noodle&quot;, Allergen.GLUTEN}, {&quot;wheat&quot;, Allergen.GLUTEN},
+                {&quot;breadcrumbs&quot;, Allergen.GLUTEN}, {&quot;barley&quot;, Allergen.GLUTEN}, {&quot;couscous&quot;, Allergen.GLUTEN},
+                {&quot;egg&quot;, Allergen.EGG}, {&quot;mayonnaise&quot;, Allergen.EGG},
+                {&quot;soy&quot;, Allergen.SOY}, {&quot;tofu&quot;, Allergen.SOY}, {&quot;miso&quot;, Allergen.SOY}, {&quot;edamame&quot;, Allergen.SOY},
+                {&quot;shrimp&quot;, Allergen.SEAFOOD}, {&quot;prawn&quot;, Allergen.SEAFOOD}, {&quot;fish&quot;, Allergen.SEAFOOD},
+                {&quot;salmon&quot;, Allergen.SEAFOOD}, {&quot;tuna&quot;, Allergen.SEAFOOD}, {&quot;crab&quot;, Allergen.SEAFOOD},
+                {&quot;lobster&quot;, Allergen.SEAFOOD}, {&quot;mussel&quot;, Allergen.SEAFOOD}, {&quot;clam&quot;, Allergen.SEAFOOD},
+                {&quot;anchov&quot;, Allergen.SEAFOOD}, {&quot;squid&quot;, Allergen.SEAFOOD}, {&quot;oyster&quot;, Allergen.SEAFOOD},
+                {&quot;sesame&quot;, Allergen.SESAME}, {&quot;tahini&quot;, Allergen.SESAME},
+        };
+<span class="fc bfc" id="L40" title="All 2 branches covered.">        for (String[] row : table) KEYWORDS.put(row[0], row[1]);</span>
+<span class="fc" id="L41">    }</span>
+
+    /** Returns allergens (no duplicates, in the standard order) found in the ingredient names. */
+    public static List&lt;String&gt; guess(List&lt;String&gt; ingredients) {
+<span class="fc" id="L45">        List&lt;String&gt; found = new ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L46" title="All 2 branches covered.">        if (ingredients == null) return found;</span>
+<span class="fc bfc" id="L47" title="All 2 branches covered.">        for (String ing : ingredients) {</span>
+<span class="fc bfc" id="L48" title="All 2 branches covered.">            if (ing == null) continue;</span>
+<span class="fc" id="L49">            String lower = ing.toLowerCase(Locale.US);</span>
+            // Remove &quot;false friends&quot; first: eggplant has no egg, nutmeg and coconut are not nuts,
+            // and coconut milk is not dairy.
+<span class="fc" id="L52">            lower = lower.replace(&quot;eggplant&quot;, &quot;&quot;).replace(&quot;nutmeg&quot;, &quot;&quot;)</span>
+<span class="fc" id="L53">                    .replace(&quot;coconut milk&quot;, &quot;&quot;).replace(&quot;coconut cream&quot;, &quot;&quot;)</span>
+<span class="fc" id="L54">                    .replace(&quot;coconut&quot;, &quot;&quot;).replace(&quot;butternut&quot;, &quot;&quot;);</span>
+<span class="fc bfc" id="L55" title="All 2 branches covered.">            for (Map.Entry&lt;String, String&gt; e : KEYWORDS.entrySet()) {</span>
+<span class="fc bfc" id="L56" title="All 4 branches covered.">                if (lower.contains(e.getKey()) &amp;&amp; !found.contains(e.getValue())) found.add(e.getValue());</span>
+<span class="fc" id="L57">            }</span>
+<span class="fc" id="L58">        }</span>
+<span class="fc" id="L59">        List&lt;String&gt; ordered = new ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L60" title="All 4 branches covered.">        for (String a : Allergen.ALL) if (found.contains(a)) ordered.add(a);</span>
+<span class="fc" id="L61">        return ordered;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

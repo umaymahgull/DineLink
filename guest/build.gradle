@@ -1,0 +1,58 @@
+// guest/build.gradle - THE DineLink app (com.dinelink.guest): welcome screen, diner screens and,
+// through :staff, the waiter / kitchen / owner screens. Shared code comes from :core.
+plugins {
+    alias(libs.plugins.android.application)
+    alias(libs.plugins.google.services)
+}
+
+android {
+    namespace 'com.dinelink.guest'
+    compileSdk 36
+    buildToolsVersion '35.0.0'
+
+    defaultConfig {
+        applicationId 'com.dinelink.guest'
+        minSdk 24
+        targetSdk 36
+        versionCode 1
+        versionName '1.0.0'
+
+        // Firebase console > Authentication > Sign-in method > Google > Web client ID
+        buildConfigField 'String', 'WEB_CLIENT_ID', '"652019388603-vpjell3ica7at9ri6k341durjledecp8.apps.googleusercontent.com"'
+        // Host of the table QR links (set once in gradle.properties); used by the App Link in the manifest.
+        manifestPlaceholders = [hostingHost: project.property('hostingHost')]
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            // Signs release with the debug key so "Build > Build APK" works for a class demo.
+            // Replace with your own release key before publishing to Google Play.
+            signingConfig signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    buildFeatures {
+        viewBinding true
+        buildConfig true
+    }
+}
+
+dependencies {
+    implementation project(':core')
+    implementation project(':staff')   // staff screens live inside this one app
+
+    // Guest app only
+    implementation libs.code.scanner
+    implementation libs.install.referrer
+    implementation libs.credentials
+    implementation libs.credentials.play
+    implementation libs.googleid
+}

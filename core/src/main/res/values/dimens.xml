@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="gutter">16dp</dimen>
+    <dimen name="radius_tag">3dp</dimen>
+    <dimen name="radius_button">4dp</dimen>
+    <dimen name="radius_card">8dp</dimen>
+    <dimen name="radius_sheet">16dp</dimen>
+    <integer name="menu_columns">3</integer>
+    <integer name="floor_columns">3</integer>
+    <!-- Kitchen board: true shows all three columns side by side -->
+    <bool name="kitchen_wide">false</bool>
+</resources>

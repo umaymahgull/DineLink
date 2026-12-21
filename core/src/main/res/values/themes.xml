@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- App theme: Material 3 DayNight with DineLink colours. -->
+<resources>
+
+    <style name="Theme.DineLink" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/cta</item>
+        <item name="colorOnPrimary">@color/on_cta</item>
+        <item name="colorPrimaryContainer">@color/nav_on</item>
+        <item name="colorOnPrimaryContainer">@color/ink</item>
+        <item name="colorSecondary">@color/saffron</item>
+        <item name="colorOnSecondary">#2A1A00</item>
+        <item name="colorSecondaryContainer">@color/nav_on</item>
+        <item name="colorOnSecondaryContainer">@color/ink</item>
+        <item name="colorTertiary">@color/leaf</item>
+        <item name="colorError">@color/chili</item>
+        <item name="colorSurface">@color/surface</item>
+        <item name="colorOnSurface">@color/ink</item>
+        <item name="colorSurfaceVariant">@color/surface_2</item>
+        <item name="colorOnSurfaceVariant">@color/ink_2</item>
+        <item name="colorSurfaceContainer">@color/surface</item>
+        <item name="colorSurfaceContainerLow">@color/surface</item>
+        <item name="colorSurfaceContainerHigh">@color/surface</item>
+        <item name="colorOutline">@color/line_strong</item>
+        <item name="colorOutlineVariant">@color/line</item>
+        <item name="android:colorBackground">@color/page</item>
+        <item name="android:windowBackground">@color/page</item>
+        <item name="android:textColorPrimary">@color/ink</item>
+        <item name="android:textColorSecondary">@color/ink_2</item>
+        <item name="materialButtonStyle">@style/Widget.DineLink.Button</item>
+        <item name="materialButtonOutlinedStyle">@style/Widget.DineLink.Button.Outlined</item>
+        <item name="textInputStyle">@style/Widget.DineLink.TextInput</item>
+        <item name="materialCardViewStyle">@style/Widget.DineLink.Card</item>
+        <item name="bottomSheetDialogTheme">@style/ThemeOverlay.DineLink.BottomSheet</item>
+    </style>
+
+    <!-- Entry screen: dark green background while the table opens -->
+    <style name="Theme.DineLink.Brand">
+        <item name="android:windowBackground">@color/pine_800</item>
+    </style>
+
+    <!-- Kitchen board is always dark, even in light mode -->
+    <style name="Theme.DineLink.Kitchen" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/saffron</item>
+        <item name="colorOnPrimary">#2A1A00</item>
+        <item name="colorSurface">@color/k_surface</item>
+        <item name="colorOnSurface">@color/k_ink</item>
+        <item name="android:colorBackground">@color/k_bg</item>
+        <item name="android:windowBackground">@color/k_bg</item>
+        <item name="materialButtonStyle">@style/Widget.DineLink.Button.Accent</item>
+    </style>
+
+    <style name="ThemeOverlay.DineLink.BottomSheet" parent="ThemeOverlay.Material3.BottomSheetDialog">
+        <item name="bottomSheetStyle">@style/Widget.DineLink.BottomSheet</item>
+        <item name="android:windowSoftInputMode">adjustResize</item>
+    </style>
+
+    <style name="Widget.DineLink.BottomSheet" parent="Widget.Material3.BottomSheet.Modal">
+        <item name="backgroundTint">@color/surface</item>
+    </style>
+</resources>

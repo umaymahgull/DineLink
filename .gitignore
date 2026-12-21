@@ -1,0 +1,19 @@
+# Gradle and Android build output
+.gradle/
+build/
+*/build/
+captures/
+*.apk
+*.aab
+
+# Machine-specific settings (each computer has its own SDK path)
+local.properties
+
+# Android Studio
+.idea/
+*.iml
+.DS_Store
+
+# Firebase emulator / rules tests
+firebase/rules-test/node_modules/
+firebase-debug.log

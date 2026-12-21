@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>SalesReport.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">core</a> &gt; <a href="index.source.html" class="el_package">com.dinelink.core.report</a> &gt; <span class="el_source">SalesReport.java</span></div><h1>SalesReport.java</h1><pre class="source lang-java linenums">package com.dinelink.core.report;
+
+import com.dinelink.core.model.Order;
+import com.dinelink.core.model.OrderItem;
+import com.dinelink.core.model.Review;
+
+import java.util.AbstractMap;
+import java.util.Calendar;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.List;
+import java.util.Map;
+import java.util.OptionalDouble;
+import java.util.TimeZone;
+import java.util.stream.Collectors;
+
+/**
+ * The numbers on the owner dashboard, worked out with Java streams from a week of orders.
+ * Kept out of {@code DashboardFragment} so the maths can be unit-tested without a phone, and so the
+ * fragment only has to show the results (the VIEW does not do business logic).
+ */
+public final class SalesReport {
+
+    /** Hours in a day, the size of {@link #perHour()}. */
+    public static final int HOURS_PER_DAY = 24;
+    /** How many dishes the &quot;Best sellers&quot; list shows. */
+    public static final int TOP_DISHES = 5;
+
+    private final int ordersToday;
+    private final int ordersYesterday;
+    private final int salesToday;
+    private final int[] perHour;
+    private final List&lt;Map.Entry&lt;String, Integer&gt;&gt; bestSellers;
+
+    private SalesReport(int ordersToday, int ordersYesterday, int salesToday, int[] perHour,
+<span class="fc" id="L36">                        List&lt;Map.Entry&lt;String, Integer&gt;&gt; bestSellers) {</span>
+<span class="fc" id="L37">        this.ordersToday = ordersToday;</span>
+<span class="fc" id="L38">        this.ordersYesterday = ordersYesterday;</span>
+<span class="fc" id="L39">        this.salesToday = salesToday;</span>
+<span class="fc" id="L40">        this.perHour = perHour;</span>
+<span class="fc" id="L41">        this.bestSellers = bestSellers;</span>
+<span class="fc" id="L42">    }</span>
+
+    /**
+     * Builds the report. Rejected / cancelled orders and orders still being saved (no time yet)
+     * are left out.
+     *
+     * @param weekOrders     orders of the last 7 days
+     * @param todayStart     midnight today, in millis
+     * @param yesterdayStart midnight yesterday, in millis
+     * @param zone           time zone used to find the hour of an order
+     * @return the dashboard numbers
+     */
+    public static SalesReport build(List&lt;Order&gt; weekOrders, long todayStart, long yesterdayStart, TimeZone zone) {
+<span class="fc" id="L55">        List&lt;Order&gt; counted = weekOrders.stream()</span>
+<span class="fc bfc" id="L56" title="All 4 branches covered.">                .filter(o -&gt; o.createdAt != null &amp;&amp; o.isBillable())</span>
+<span class="fc" id="L57">                .collect(Collectors.toList());</span>
+<span class="fc" id="L58">        List&lt;Order&gt; today = counted.stream()</span>
+<span class="fc bfc" id="L59" title="All 2 branches covered.">                .filter(o -&gt; millis(o) &gt;= todayStart)</span>
+<span class="fc" id="L60">                .collect(Collectors.toList());</span>
+<span class="fc" id="L61">        int yesterday = (int) counted.stream()</span>
+<span class="fc bfc" id="L62" title="All 4 branches covered.">                .filter(o -&gt; millis(o) &gt;= yesterdayStart &amp;&amp; millis(o) &lt; todayStart)</span>
+<span class="fc" id="L63">                .count();</span>
+<span class="fc" id="L64">        int sales = today.stream().mapToInt(o -&gt; o.subtotal).sum();</span>
+
+<span class="fc" id="L66">        int[] hours = new int[HOURS_PER_DAY];</span>
+<span class="fc" id="L67">        today.forEach(o -&gt; hours[hourOf(o, zone)]++);</span>
+
+<span class="fc" id="L69">        return new SalesReport(today.size(), yesterday, sales, hours, rankDishes(counted));</span>
+    }
+
+    /** Dish name -&gt; total quantity over the week, highest first (ties by name), at most 5. */
+    private static List&lt;Map.Entry&lt;String, Integer&gt;&gt; rankDishes(List&lt;Order&gt; orders) {
+<span class="fc" id="L74">        Map&lt;String, Integer&gt; counts = orders.stream()</span>
+<span class="fc" id="L75">                .flatMap(o -&gt; o.items.stream())</span>
+<span class="fc" id="L76">                .collect(Collectors.groupingBy(it -&gt; it.name, Collectors.summingInt((OrderItem it) -&gt; it.qty)));</span>
+<span class="fc" id="L77">        return counts.entrySet().stream()</span>
+<span class="fc" id="L78">                .sorted(Map.Entry.&lt;String, Integer&gt;comparingByValue(Comparator.reverseOrder())</span>
+<span class="fc" id="L79">                        .thenComparing(Map.Entry.comparingByKey()))</span>
+<span class="fc" id="L80">                .limit(TOP_DISHES)</span>
+<span class="fc" id="L81">                .map(e -&gt; new AbstractMap.SimpleImmutableEntry&lt;&gt;(e.getKey(), e.getValue()))</span>
+<span class="fc" id="L82">                .collect(Collectors.toList());</span>
+    }
+
+    /**
+     * Average star rating of the reviews written since a moment.
+     *
+     * @param reviews the latest reviews
+     * @param since   only reviews from this time (millis) count
+     * @return the average, or empty if there are none
+     */
+    public static OptionalDouble averageRating(List&lt;Review&gt; reviews, long since) {
+<span class="fc" id="L93">        return reviews.stream()</span>
+<span class="pc bpc" id="L94" title="1 of 4 branches missed.">                .filter(r -&gt; r.createdAt != null &amp;&amp; r.createdAt.toDate().getTime() &gt;= since)</span>
+<span class="fc" id="L95">                .mapToInt(r -&gt; r.rating)</span>
+<span class="fc" id="L96">                .average();</span>
+    }
+
+    /**
+     * @param reviews the latest reviews
+     * @param since   only reviews from this time (millis) count
+     * @return how many reviews were written since then
+     */
+    public static int reviewCount(List&lt;Review&gt; reviews, long since) {
+<span class="fc" id="L105">        return (int) reviews.stream()</span>
+<span class="pc bpc" id="L106" title="1 of 4 branches missed.">                .filter(r -&gt; r.createdAt != null &amp;&amp; r.createdAt.toDate().getTime() &gt;= since)</span>
+<span class="fc" id="L107">                .count();</span>
+    }
+
+    private static long millis(Order o) {
+<span class="fc" id="L111">        return o.createdAt.toDate().getTime();</span>
+    }
+
+    private static int hourOf(Order o, TimeZone zone) {
+<span class="fc" id="L115">        Calendar c = Calendar.getInstance(zone);</span>
+<span class="fc" id="L116">        c.setTime(o.createdAt.toDate());</span>
+<span class="fc" id="L117">        return c.get(Calendar.HOUR_OF_DAY);</span>
+    }
+
+    /** @return orders placed today */
+    public int ordersToday() {
+<span class="fc" id="L122">        return ordersToday;</span>
+    }
+
+    /** @return orders placed yesterday */
+    public int ordersYesterday() {
+<span class="fc" id="L127">        return ordersYesterday;</span>
+    }
+
+    /** @return today's food sales in rupees (before tax and service) */
+    public int salesToday() {
+<span class="fc" id="L132">        return salesToday;</span>
+    }
+
+    /** @return a copy of today's order count for each hour 0..23 */
+    public int[] perHour() {
+<span class="fc" id="L137">        return perHour.clone();</span>
+    }
+
+    /** @return the earliest hour with the most orders today, or -1 if there were none */
+    public int busiestHour() {
+<span class="fc" id="L142">        int busiest = -1;</span>
+<span class="fc bfc" id="L143" title="All 2 branches covered.">        for (int h = 0; h &lt; HOURS_PER_DAY; h++) {</span>
+<span class="pc bpc" id="L144" title="1 of 6 branches missed.">            if (perHour[h] &gt; 0 &amp;&amp; (busiest &lt; 0 || perHour[h] &gt; perHour[busiest])) busiest = h;</span>
+        }
+<span class="fc" id="L146">        return busiest;</span>
+    }
+
+    /** @return top dishes of the week as (name, quantity), best first */
+    public List&lt;Map.Entry&lt;String, Integer&gt;&gt; bestSellers() {
+<span class="fc" id="L151">        return Collections.unmodifiableList(bestSellers);</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

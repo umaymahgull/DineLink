@@ -1,0 +1,76 @@
+M V EI2: com.dinelink.staff.BarChartView.setData(int[], String[], int) may expose internal representation by storing an externally mutable object into BarChartView.labels  At BarChartView.java:[line 42]
+M V EI2: com.dinelink.staff.BarChartView.setData(int[], String[], int) may expose internal representation by storing an externally mutable object into BarChartView.values  At BarChartView.java:[line 41]
+L V MC: Overridable method getResources is called from constructor new com.dinelink.staff.BarChartView(Context, AttributeSet).  At BarChartView.java:[line 36]
+L I Dm: Use of non-localized String.toUpperCase() or String.toLowerCase() in com.dinelink.core.model.AppUser.initials()  At AppUser.java:[line 29]
+H B DMI: Random object created and used only once in com.dinelink.core.data.TableRepository.newPin()  At TableRepository.java:[line 85]
+M V EI2: com.dinelink.staff.QrPrintAdapter.onLayout(PrintAttributes, PrintAttributes, CancellationSignal, PrintDocumentAdapter$LayoutResultCallback, Bundle) may expose internal representation by storing an externally mutable object into QrPrintAdapter.attributes  At QrPrintAdapter.java:[line 56]
+L D REC: Exception is caught when Exception is not thrown in com.dinelink.staff.QrPrintAdapter.onWrite(PageRange[], ParcelFileDescriptor, CancellationSignal, PrintDocumentAdapter$WriteResultCallback)  At QrPrintAdapter.java:[line 95]
+L M LI: Incorrect lazy initialization of static field com.dinelink.staff.ReadyOrderNotifier.listener in com.dinelink.staff.ReadyOrderNotifier.start(Context)  At ReadyOrderNotifier.java:[lines 31-34]
+M B PA: Primitive field com.dinelink.staff.StaffSession.me is public and set from inside the class, which makes it too exposed. Consider making it private to limit external accessibility.  At StaffSession.java:[line 27]
+M V EI2: com.dinelink.guest.MenuAdapter.setRows(List, Set, List, boolean) may expose internal representation by storing an externally mutable object into MenuAdapter.rows  At MenuAdapter.java:[line 68]
+L I Dm: Use of non-localized String.toUpperCase() or String.toLowerCase() in com.dinelink.staff.StaffOrderCard.bind(ItemStaffOrderBinding, Order, boolean, StaffOrderCard$Actions)  At StaffOrderCard.java:[line 41]
+L I Dm: Use of non-localized String.toUpperCase() or String.toLowerCase() in com.dinelink.guest.GoogleSignInHelper.explain(GetCredentialException)  At GoogleSignInHelper.java:[line 98]
+L I Dm: Use of non-localized String.toUpperCase() or String.toLowerCase() in com.dinelink.guest.AccountFragment.render(AppUser)  At AccountFragment.java:[line 75]
+L I Dm: Use of non-localized String.toUpperCase() or String.toLowerCase() in com.dinelink.guest.CustomerAuthActivity.friendly(Throwable)  At CustomerAuthActivity.java:[line 236]
+L D UwF: Unwritten public or protected field: com.dinelink.core.model.AppUser.displayName  At AppUser.java:[line 24]
+L D UwF: Unwritten public or protected field: com.dinelink.core.model.AppUser.email  At AppUser.java:[line 25]
+L D UwF: Unwritten public or protected field: com.dinelink.core.model.AppUser.role  At StaffSession.java:[line 27]
+L D UwF: Unwritten public or protected field: com.dinelink.core.model.Bill.paidAt  At BillFragment.java:[line 277]
+L D UwF: Unwritten public or protected field: com.dinelink.core.model.Bill.paymentMethod  At BillFragment.java:[line 266]
+L D UwF: Unwritten public or protected field: com.dinelink.core.model.Bill.paymentReference  At TableDetailBottomSheet.java:[line 192]
+L D UwF: Unwritten public or protected field: com.dinelink.core.model.Bill.requestedBy  At TableDetailBottomSheet.java:[line 190]
+L D UwF: Unwritten public or protected field: com.dinelink.core.model.Category.name  At MealDbImporter.java:[line 117]
+L D UwF: Unwritten public or protected field: com.dinelink.core.model.Deal.description  At DealDetailBottomSheet.java:[line 80]
+L D UwF: Unwritten public or protected field: com.dinelink.core.model.Deal.imageUrl  At CartLineFactory.java:[line 74]
+L D UwF: Unwritten public or protected field: com.dinelink.core.model.Deal.title  At CartLineFactory.java:[line 69]
+L D UwF: Unwritten public or protected field: com.dinelink.core.model.Member.displayName  At GuestViewModel.java:[line 276]
+L D UwF: Unwritten public or protected field: com.dinelink.core.model.PrivateConfig.wifiPassword  At TableRepository.java:[line 102]
+L D UwF: Unwritten public or protected field: com.dinelink.core.model.PrivateConfig.wifiSsid  At TableRepository.java:[line 101]
+L D UwF: Unwritten public or protected field: com.dinelink.core.model.Restaurant.address  At SettingsFragment.java:[line 73]
+L D UwF: Unwritten public or protected field: com.dinelink.core.model.Restaurant.bankDetails  At SettingsFragment.java:[line 82]
+L D UwF: Unwritten public or protected field: com.dinelink.core.model.Review.createdAt  At SalesReport.java:[line 106]
+L D UwF: Unwritten public or protected field: com.dinelink.core.model.Session.openedByName  At TableDetailBottomSheet.java:[line 257]
+L D UwF: Unwritten public or protected field: com.dinelink.core.model.Session.wifi  At OrdersFragment.java:[line 83]
+L D UuF: Unused public or protected field: com.dinelink.core.model.Session.requirePin  In Session.java
+L D UuF: Unused public or protected field: com.dinelink.core.model.Session.tableId  In Session.java
+L D UuF: Unused public or protected field: com.dinelink.core.model.Order.cookingAt  In Order.java
+L D UuF: Unused public or protected field: com.dinelink.core.model.Bill.sessionId  In Bill.java
+L D UuF: Unused public or protected field: com.dinelink.core.model.Bill.confirmedBy  In Bill.java
+L D UuF: Unused public or protected field: com.dinelink.core.model.Session.closeReason  In Session.java
+L D UuF: Unused public or protected field: com.dinelink.core.model.Review.comment  In Review.java
+L D UuF: Unused public or protected field: com.dinelink.core.model.Bill.tableId  In Bill.java
+L D UrF: Unread public/protected field: com.dinelink.core.model.Restaurant.currency  At Restaurant.java:[line 14]
+L D UuF: Unused public or protected field: com.dinelink.core.model.Session.tableNumber  In Session.java
+M P UrF: Unread field: com.dinelink.guest.MenuAdapter.avoid  At MenuAdapter.java:[line 60]
+L D UuF: Unused public or protected field: com.dinelink.core.model.AppUser.lastTableId  In AppUser.java
+L D UuF: Unused public or protected field: com.dinelink.core.model.MenuItem.mealDbId  In MenuItem.java
+L D UuF: Unused public or protected field: com.dinelink.core.model.Bill.requestedAt  In Bill.java
+L D UuF: Unused public or protected field: com.dinelink.core.model.Review.uid  In Review.java
+L D UuF: Unused public or protected field: com.dinelink.core.model.MenuItem.updatedAt  In MenuItem.java
+L D UuF: Unused public or protected field: com.dinelink.core.model.ServiceCall.sessionId  In ServiceCall.java
+L D UuF: Unused public or protected field: com.dinelink.core.model.Member.joinedAt  In Member.java
+L D UuF: Unused public or protected field: com.dinelink.core.model.Session.openedAt  In Session.java
+L D UuF: Unused public or protected field: com.dinelink.core.model.Order.servedAt  In Order.java
+L D UuF: Unused public or protected field: com.dinelink.core.model.Order.acceptedBy  In Order.java
+L D UuF: Unused public or protected field: com.dinelink.core.model.Review.sessionId  In Review.java
+L D UuF: Unused public or protected field: com.dinelink.core.model.Review.tableNumber  In Review.java
+L D UuF: Unused public or protected field: com.dinelink.core.model.Session.openedBy  In Session.java
+L D UuF: Unused public or protected field: com.dinelink.core.model.MenuItem.createdAt  In MenuItem.java
+L D UuF: Unused public or protected field: com.dinelink.core.model.Session.closedAt  In Session.java
+L D UrF: Unread public/protected field: com.dinelink.core.model.Order.source  At Order.java:[line 25]
+M D UuF: Unused public or protected field: com.dinelink.core.model.OrderItem.spiceLevel  In OrderItem.java
+L D UwF: OrderQueueFragment.vm not initialized in constructor and dereferenced in com.dinelink.staff.OrderQueueFragment.showOrders(OrderQueueFragment$OrderAdapter)  At OrderQueueFragment.java:[line 59]
+L D UwF: DealDetailBottomSheet.vm not initialized in constructor and dereferenced in com.dinelink.guest.DealDetailBottomSheet.lambda$onViewCreated$0(View)  At DealDetailBottomSheet.java:[line 114]
+L D UwF: MealDbImporter$Meal.category not initialized in constructor and dereferenced in com.dinelink.core.data.MealDbImporter.importMeals(List, List)  At MealDbImporter.java:[line 122]
+L D UwF: CategoryManagementFragment.touchHelper not initialized in constructor and dereferenced in com.dinelink.staff.CategoryManagementFragment$CategoryAdapter.lambda$onBindViewHolder$3(CategoryManagementFragment$CategoryAdapter$Holder, View, MotionEvent)  At CategoryManagementFragment.java:[line 173]
+L D UwF: CallWaiterBottomSheet.vm not initialized in constructor and dereferenced in com.dinelink.guest.CallWaiterBottomSheet.call(String)  At CallWaiterBottomSheet.java:[line 45]
+L D UwF: DealDetailBottomSheet.deal not initialized in constructor and dereferenced in com.dinelink.guest.DealDetailBottomSheet.lambda$onViewCreated$0(View)  At DealDetailBottomSheet.java:[line 115]
+L D UwF: GuestViewModel.tableId not initialized in constructor and dereferenced in com.dinelink.guest.GuestViewModel.tableNumber()  At GuestViewModel.java:[line 253]
+L D UwF: CallsFragment.adapter not initialized in constructor and dereferenced in com.dinelink.staff.CallsFragment.lambda$onViewCreated$0(List)  At CallsFragment.java:[line 63]
+L D UwF: DealDetailBottomSheet.b not initialized in constructor and dereferenced in com.dinelink.guest.DealDetailBottomSheet.onViewCreated(View, Bundle)  At DealDetailBottomSheet.java:[line 78]
+L D UwF: CallsFragment.vm not initialized in constructor and dereferenced in com.dinelink.staff.CallsFragment$CallAdapter.lambda$onBindViewHolder$3(ServiceCall, View)  At CallsFragment.java:[line 136]
+L D UwF: OrderQueueFragment.b not initialized in constructor and dereferenced in com.dinelink.staff.OrderQueueFragment.onViewCreated(View, Bundle)  At OrderQueueFragment.java:[line 46]
+L D UwF: CallsFragment.vm not initialized in constructor and dereferenced in com.dinelink.staff.CallsFragment$CallAdapter.lambda$onBindViewHolder$1(ServiceCall, View)  At CallsFragment.java:[line 135]
+H V MS: com.dinelink.core.model.Station.ALL is a mutable collection  At Station.java:[line 16]
+H V MS: com.dinelink.core.model.Allergen.ALL is a mutable collection  At Allergen.java:[line 18]
+M V MS: com.dinelink.staff.StaffSession.me should be package protected  In StaffSession.java

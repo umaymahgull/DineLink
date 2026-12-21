@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Concurrent feature: background cart autosave</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<nav class="top"><a href="index.html">&larr; All documents</a></nav>
+<header id="title-block-header">
+<h1 class="title">Concurrent feature: background cart autosave</h1>
+</header>
+<h1 id="concurrent-feature-background-cart-autosave">Concurrent feature:
+background cart autosave</h1>
+<p><strong>What it does.</strong> Each time the guest adds a dish or
+taps + / − in the cart, the cart is saved to <code>cart.json</code> in
+the app's private files folder. The saving happens on a background
+thread, <code>CartAutoSaver</code>, so the UI thread never waits for the
+disk. The cart survives the app being closed or the phone restarting.
+Carts saved by the old version in SharedPreferences are moved into the
+file once.</p>
+<p><strong>Threads involved</strong></p>
+<ul>
+<li><strong>Main (UI) thread:</strong> changes the cart
+(<code>Cart.add</code>, <code>changeQty</code>, <code>remove</code>,
+<code>clear</code>) and gets the observer callbacks.</li>
+<li><strong><code>cart-autosave</code> worker:</strong> one thread from
+<code>Executors.newSingleThreadExecutor()</code>. It writes the
+file.</li>
+</ul>
+<p><strong>Shared data and how races are avoided</strong></p>
+<ol type="1">
+<li><strong>The cart list.</strong> Every method of <code>Cart</code>
+that reads or changes the list is <code>synchronized</code> on the cart,
+so a change and a read can never overlap. The listener list is a
+<code>CopyOnWriteArrayList</code>, so it can be walked while a listener
+is being added.</li>
+<li><strong>What the worker reads.</strong> Listeners never get the live
+list. They get a <strong>deep, read-only copy</strong> made inside the
+lock (<code>snapshot()</code> copies every <code>CartLine</code> and
+wraps the list with <code>Collections.unmodifiableList</code>). The
+worker therefore cannot see a line half-way through a change. The old
+version handed the screens the same mutable <code>CartLine</code>
+objects that it kept changing.</li>
+<li><strong>Which snapshot gets written.</strong> The newest snapshot is
+kept in an <code>AtomicReference</code>. The worker takes it with
+<code>getAndSet(null)</code>, which is atomic. When the guest taps
+quickly, several save tasks are queued, but the first one writes the
+newest cart and the rest find <code>null</code> and do nothing. An older
+cart can never overwrite a newer one.</li>
+<li><strong>The file itself.</strong> Only the single worker thread ever
+writes it, so two writes cannot interleave. Each write goes to
+<code>cart.json.tmp</code> first and is then renamed, so a crash never
+leaves a half-written file.</li>
+<li><strong>Shutdown.</strong> <code>GuestViewModel.onCleared()</code>
+calls <code>autoSaver.shutdown()</code>. Queued saves finish (waiting at
+most 2 s), then the thread stops. A change after shutdown is ignored
+safely: the <code>RejectedExecutionException</code> is caught and
+logged.</li>
+<li><strong>Updating the screen.</strong> If a listener is ever called
+off the main thread, <code>publishCart</code> uses
+<code>LiveData.postValue</code> instead of <code>setValue</code>, so the
+UI is only touched on the main thread.</li>
+</ol>
+<p><strong>Tests</strong></p>
+<ul>
+<li><code>CartTest.add_fromManyThreads_noLostUpdates</code>: 8 threads
+add to the same cart 100 times each. No update is lost and every line
+ends capped at 20.</li>
+<li><code>CartAutoSaverTest</code>: background save works; after a burst
+of 50 changes the file holds the <em>latest</em> cart; shutdown finishes
+pending work; a failing disk is logged and the cart keeps working.</li>
+</ul>
+<p>The app already had other background work, but that was managed by
+libraries: Firestore listeners and OkHttp calls deliver their results
+back on the main thread. The autosaver is the concurrency written for
+this project.</p>
+</body>
+</html>

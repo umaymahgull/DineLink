@@ -1,0 +1,12 @@
+com.dinelink.core
+com.dinelink.core.bill
+com.dinelink.core.cart
+com.dinelink.core.data
+com.dinelink.core.exception
+com.dinelink.core.model
+com.dinelink.core.order
+com.dinelink.core.report
+com.dinelink.core.ui
+com.dinelink.core.util
+com.dinelink.guest
+com.dinelink.staff

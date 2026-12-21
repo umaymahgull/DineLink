@@ -1,0 +1,178 @@
+rules_version = '2';
+
+// DineLink security rules (Section 6 of the spec).
+// These rules are the real security layer; the apps only mirror them.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ---------- helpers ----------
+    function signedIn() { return request.auth != null; }
+
+    function hasUserDoc() {
+      return exists(/databases/$(database)/documents/users/$(request.auth.uid));
+    }
+
+    function role() {
+      return signedIn() && hasUserDoc()
+        ? get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role
+        : 'none';
+    }
+
+    function isOwner()   { return role() == 'owner'; }
+    function isWaiter()  { return role() in ['waiter', 'owner']; }
+    function isKitchen() { return role() in ['kitchen', 'owner']; }
+    function isStaff()   { return role() in ['waiter', 'kitchen', 'owner']; }
+
+    function isMember(sid) {
+      return signedIn()
+        && exists(/databases/$(database)/documents/sessions/$(sid)/members/$(request.auth.uid));
+    }
+
+    function tableData(tid)   { return get(/databases/$(database)/documents/tables/$(tid)).data; }
+    function sessionData(sid) { return get(/databases/$(database)/documents/sessions/$(sid)).data; }
+
+    function tableOpenFor(tid, sid) {
+      return tableData(tid).status == 'open' && tableData(tid).sessionId == sid;
+    }
+
+    function changedOnly(keys) {
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly(keys);
+    }
+
+    // ---------- config ----------
+    match /config/restaurant { allow read: if signedIn(); allow write: if isOwner(); }
+    match /config/private    { allow read: if isStaff();  allow write: if isOwner(); }
+
+    // ---------- users ----------
+    match /users/{uid} {
+      allow read: if signedIn() && (request.auth.uid == uid || isOwner());
+      allow create: if signedIn() && request.auth.uid == uid
+        && request.resource.data.role in ['guest', 'pending', 'customer'];
+      // A person may keep their role, or move from guest to customer (joining as a member). Only the owner changes staff roles.
+      allow update: if signedIn() && ((request.auth.uid == uid
+        && (request.resource.data.role == resource.data.role
+            || (resource.data.role == 'guest' && request.resource.data.role == 'customer'))) || isOwner());
+
+      match /favourites/{itemId} {
+        allow read, write: if signedIn() && request.auth.uid == uid;
+      }
+    }
+
+    // ---------- menu ----------
+    match /categories/{id} { allow read: if signedIn(); allow write: if isOwner(); }
+    match /deals/{id}      { allow read: if signedIn(); allow write: if isOwner(); }
+
+    match /menuItems/{id} {
+      allow read: if signedIn();
+      allow create, delete: if isOwner();
+      allow update: if isOwner() || (isStaff() && changedOnly(['isAvailable', 'updatedAt']));
+    }
+
+    // ---------- tables and sessions ----------
+    match /tables/{tid} {
+      allow read: if signedIn();
+      allow create, delete: if isOwner();
+      allow update: if isWaiter();
+
+      match /private/{doc} { allow read, write: if isWaiter(); }
+    }
+
+    match /sessions/{sid} {
+      allow read: if isStaff() || isMember(sid);
+      allow create: if isWaiter();
+      // Only waiters change a session (open / close it).
+      allow update: if isWaiter();
+
+      match /members/{uid} {
+        allow read: if isStaff() || isMember(sid);
+        allow create: if signedIn() && request.auth.uid == uid
+          && sessionData(sid).status == 'active'
+          && (sessionData(sid).requirePin == false
+              || request.resource.data.pin ==
+                 get(/databases/$(database)/documents/tables/$(sessionData(sid).tableId)/private/session).data.pin);
+        allow update: if signedIn() && request.auth.uid == uid && changedOnly(['displayName']);
+        allow delete: if isWaiter();
+      }
+    }
+
+    // ---------- orders ----------
+    match /orders/{oid} {
+      allow read: if isStaff()
+        || (signedIn() && resource.data.placedByUid == request.auth.uid)
+        || isMember(resource.data.sessionId);
+
+      allow create: if signedIn()
+        && request.resource.data.placedByUid == request.auth.uid
+        && request.resource.data.status == 'pending'
+        && isMember(request.resource.data.sessionId)
+        && tableOpenFor(request.resource.data.tableId, request.resource.data.sessionId)
+        && request.resource.data.items.size() > 0
+        && request.resource.data.items.size() <= 30;
+
+      allow update: if
+        (isWaiter() && changedOnly(['status', 'acceptedAt', 'acceptedBy', 'servedAt', 'estimatedReadyAt'])
+          && ((resource.data.status == 'pending' && request.resource.data.status in ['accepted', 'rejected'])
+            || (resource.data.status == 'ready' && request.resource.data.status == 'served')
+            || (resource.data.status in ['pending', 'accepted'] && request.resource.data.status == 'cancelled')))
+        || (isKitchen() && changedOnly(['status', 'cookingAt', 'readyAt'])
+          && ((resource.data.status == 'accepted' && request.resource.data.status == 'cooking')
+            || (resource.data.status == 'cooking' && request.resource.data.status == 'ready')))
+        || (signedIn() && resource.data.placedByUid == request.auth.uid
+          && resource.data.status == 'pending' && request.resource.data.status == 'cancelled'
+          && changedOnly(['status']));
+
+      allow delete: if false;
+    }
+
+    // ---------- service calls ----------
+    match /serviceCalls/{cid} {
+      allow read: if isStaff() || isMember(resource.data.sessionId);
+
+      allow create: if signedIn()
+        && isMember(request.resource.data.sessionId)
+        && tableOpenFor(request.resource.data.tableId, request.resource.data.sessionId)
+        && request.resource.data.status == 'open'
+        && request.resource.data.type in ['water', 'bill', 'help']
+        && cid == request.resource.data.sessionId + '_' + request.resource.data.type;
+
+      allow update: if
+        (signedIn() && isMember(request.resource.data.sessionId)
+          && tableOpenFor(request.resource.data.tableId, request.resource.data.sessionId)
+          && request.resource.data.status == 'open'
+          && cid == request.resource.data.sessionId + '_' + request.resource.data.type)
+        || (isWaiter() && changedOnly(['status', 'acknowledgedBy', 'updatedAt'])
+          && request.resource.data.status in ['acknowledged', 'resolved']);
+    }
+
+    // ---------- bills ----------
+    match /bills/{sid} {
+      allow read: if isStaff() || isMember(sid);
+      allow create: if isWaiter() || (isMember(sid) && request.resource.data.status == 'open');
+      allow update: if
+        (isMember(sid) && resource.data.status != 'paid'
+          && request.resource.data.status in ['open', 'payment_requested']
+          && changedOnly(['subtotal', 'serviceCharge', 'tax', 'tipPercent', 'tipAmount', 'total',
+                          'splitMode', 'splitCount', 'status', 'paymentMethod', 'paymentReference',
+                          'requestedBy', 'requestedAt']))
+        || (isWaiter() && changedOnly(['status', 'paidAt', 'confirmedBy', 'paymentMethod', 'paymentReference'])
+          && request.resource.data.status in ['open', 'paid']);
+    }
+
+    // ---------- reviews, stats ----------
+    match /reviews/{rid} {
+      allow read: if isOwner();
+      allow create: if signedIn()
+        && request.resource.data.uid == request.auth.uid
+        && rid == request.resource.data.sessionId + '_' + request.auth.uid
+        && isMember(request.resource.data.sessionId)
+        && request.resource.data.rating is int
+        && request.resource.data.rating >= 1 && request.resource.data.rating <= 5
+        && request.resource.data.comment.size() <= 500
+        && get(/databases/$(database)/documents/bills/$(request.resource.data.sessionId)).data.status == 'paid';
+      allow update, delete: if false;
+    }
+
+    match /stats/{id} { allow read: if isStaff(); allow write: if isKitchen(); }
+  }
+}

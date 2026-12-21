@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Order.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">core</a> &gt; <a href="index.source.html" class="el_package">com.dinelink.core.model</a> &gt; <span class="el_source">Order.java</span></div><h1>Order.java</h1><pre class="source lang-java linenums">package com.dinelink.core.model;
+
+import com.dinelink.core.order.OrderLifecycle;
+import com.dinelink.core.order.OrderState;
+import com.google.firebase.Timestamp;
+import com.google.firebase.firestore.DocumentId;
+import com.google.firebase.firestore.Exclude;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+
+/** orders/{orderId} - one submitted cart. */
+public class Order {
+    @DocumentId public String id;
+    public String sessionId;
+    public String tableId;
+    public int tableNumber;
+    public String placedByUid;
+    public String placedByName;
+<span class="fc" id="L21">    public String status = OrderStatus.PENDING;</span>
+<span class="fc" id="L22">    public List&lt;OrderItem&gt; items = new ArrayList&lt;&gt;();</span>
+    public int subtotal;
+    public String note;
+<span class="fc" id="L25">    public String source = &quot;manual&quot;;</span>
+    public Timestamp createdAt;
+    public Timestamp acceptedAt;
+    public Timestamp cookingAt;
+    public Timestamp readyAt;
+    public Timestamp servedAt;
+    public String acceptedBy;
+    public Timestamp estimatedReadyAt;
+
+<span class="fc" id="L34">    public Order() { }</span>
+
+    /** Short ticket number shown on screens (never stored): first 4 characters of the id. */
+    public String ticket() {
+<span class="fc bfc" id="L38" title="All 4 branches covered.">        if (id == null || id.length() &lt; 4) return &quot;----&quot;;</span>
+<span class="fc" id="L39">        return id.substring(0, 4).toUpperCase(Locale.US);</span>
+    }
+
+    /** The STATE object for the current status (see {@link OrderLifecycle}). */
+    @Exclude
+    public OrderState state() {
+<span class="fc" id="L45">        return OrderLifecycle.of(status);</span>
+    }
+
+    /** Rejected and cancelled orders are not charged. */
+    @Exclude
+    public boolean isBillable() {
+<span class="fc" id="L51">        return state().isBillable();</span>
+    }
+
+    /** Still moving through the kitchen: pending, accepted, cooking or ready. */
+    @Exclude
+    public boolean isActive() {
+<span class="fc" id="L57">        return state().isActive();</span>
+    }
+
+    /** &quot;2x Mango Lassi, 1x Masala Fries&quot; */
+    public String summary() {
+<span class="fc" id="L62">        StringBuilder sb = new StringBuilder();</span>
+<span class="fc bfc" id="L63" title="All 2 branches covered.">        for (OrderItem it : items) {</span>
+<span class="fc bfc" id="L64" title="All 2 branches covered.">            if (sb.length() &gt; 0) sb.append(&quot;, &quot;);</span>
+<span class="fc" id="L65">            sb.append(it.qty).append(&quot;x &quot;).append(it.name);</span>
+<span class="fc" id="L66">        }</span>
+<span class="fc" id="L67">        return sb.toString();</span>
+    }
+
+    /** Millis for sorting; a just-written order has no server time yet, so it sorts last (newest). */
+    public long createdMillis() {
+<span class="pc bpc" id="L72" title="1 of 2 branches missed.">        return createdAt == null ? Long.MAX_VALUE : createdAt.toDate().getTime();</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

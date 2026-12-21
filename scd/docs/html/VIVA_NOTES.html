@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>DineLink ��� Viva Notes</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+    /* CSS for syntax highlighting */
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<nav class="top"><a href="index.html">&larr; All documents</a></nav>
+<header id="title-block-header">
+<h1 class="title">DineLink ��� Viva Notes</h1>
+</header>
+<h1 id="dinelink--viva-notes">DineLink – Viva Notes</h1>
+<p>Plain-language notes to study before the viva: what changed in this
+version, and how the app talks to Firebase.</p>
+<hr />
+<h2 id="1-what-changed-in-this-version-14-dec-2026">1. What changed in
+this version (14 Dec 2026)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Change</th>
+<th>What was done</th>
+<th>Where to look</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>AI removed (future scope)</strong></td>
+<td>The AI menu assistant ("Ask AI" button), voice/chat ordering and the
+owner's "Generate insights" card are gone. The <code>firebase-ai</code>,
+<code>guava</code> and <code>reactive-streams</code> libraries were
+removed from Gradle, plus the <code>insights</code> collection and the
+<code>aiCalls</code> counter (also removed from
+<code>firestore.rules</code>). README lists them under <em>Future
+scope</em>.</td>
+<td><code>README.md</code> → Future scope</td>
+</tr>
+<tr class="even">
+<td><strong>Simpler Firebase code</strong></td>
+<td>The <code>ServiceLocator</code> and <code>Fs</code> helper classes
+were deleted. Every repository is now a plain class with
+<strong>static</strong> methods that call
+<code>FirebaseFirestore.getInstance()</code> directly, with a comment on
+every method. Screens call them like
+<code>OrderRepository.placeOrder(order)</code>.</td>
+<td><code>core/src/main/java/com/dinelink/core/data/</code></td>
+</tr>
+<tr class="odd">
+<td><strong>Wi-Fi card</strong></td>
+<td>Only the <strong>Copy</strong> password button is left. The
+"Connect" button, its code and the <code>CHANGE_NETWORK_STATE</code>
+permission were removed.</td>
+<td><code>OrdersFragment</code>, <code>WifiHelper</code>,
+<code>fragment_orders.xml</code></td>
+</tr>
+<tr class="even">
+<td><strong>Deal details</strong></td>
+<td>Tapping a deal card now opens a bottom sheet with the photo,
+description, every dish in the deal with quantity and price, "Bought
+separately" vs "Deal price", <strong>You save Rs …</strong>, and <em>Add
+to cart</em>.</td>
+<td><code>DealDetailBottomSheet.java</code>,
+<code>sheet_deal_detail.xml</code></td>
+</tr>
+<tr class="odd">
+<td><strong>Back buttons</strong></td>
+<td>Every screen has a back arrow: guest Menu/Orders/Bill/Account tabs,
+Find your table, staff sign-in, Waiter, Kitchen. The owner toolbar shows
+the <strong>hamburger</strong> (opens the drawer) on main pages and a
+<strong>back arrow</strong> on sub-pages (edit dish, categories, import,
+QR codes).</td>
+<td><code>GuestMainActivity</code>, <code>OwnerActivity</code>,
+<code>WaiterActivity</code>, <code>KitchenActivity</code>,
+<code>StaffLaunchActivity</code>, <code>EntryActivity</code></td>
+</tr>
+</tbody>
+</table>
+<p>Nothing else was removed: ordering, kitchen, waiter, bill, reviews,
+favourites, QR codes, deals, TheMealDB import and the dashboard all
+still work. The debug APK builds and the 25 unit tests pass.</p>
+<h3 id="round-2-changes-after-the-first-test-run">Round 2 changes (after
+the first test run)</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Change</th>
+<th>What was done</th>
+<th>Where to look</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Deal card</strong></td>
+<td>The gold <strong>+ Add</strong> button now sits in the bottom-right
+corner of each deal card. Tapping anywhere else on the card opens the
+deal details.</td>
+<td><code>item_deal_card.xml</code></td>
+</tr>
+<tr class="even">
+<td><strong>Add to cart</strong></td>
+<td>In the dish sheet and the deal sheet "Add to cart" is a real filled
+gold button with a bag icon.</td>
+<td><code>sheet_item_detail.xml</code>,
+<code>sheet_deal_detail.xml</code></td>
+</tr>
+<tr class="odd">
+<td><strong>Gold buttons</strong></td>
+<td>Filled buttons now use a soft gold gradient, a thin lighter edge,
+rounded corners, a small shadow and a ripple when tapped (still the same
+theme colours).</td>
+<td><code>core/res/drawable/bg_button_gold.xml</code>,
+<code>bg_button_saffron.xml</code>, <code>styles.xml</code></td>
+</tr>
+<tr class="even">
+<td><strong>Food ready → waiter</strong></td>
+<td>When the kitchen taps <strong>Mark ready</strong>, the waiter gets a
+phone notification (<code>ReadyOrderNotifier</code> listens to Firestore
+for orders with status <code>ready</code> while a waiter/owner is signed
+in), a message on the waiter screen with a <strong>Serve</strong>
+button, and the order appears at the <strong>top of the waiter's Orders
+tab</strong> with a green border and a <strong>Mark served</strong>
+button. Mark served writes <code>status = "served"</code>; the guest's
+order stepper then shows <em>Served</em>.</td>
+<td><code>ReadyOrderNotifier</code>,
+<code>WaiterViewModel.onKitchenOrders</code>,
+<code>OrderQueueFragment</code>, <code>StaffOrderCard</code></td>
+</tr>
+<tr class="odd">
+<td><strong>Call waiter</strong></td>
+<td>The confusing bell icon was replaced by a new <strong>waiter +
+phone</strong> icon with the text "Call waiter" (menu header, Orders
+header, call sheet, waiter Calls tab, call notifications).</td>
+<td><code>core/res/drawable/ic_call_waiter.xml</code></td>
+</tr>
+<tr class="even">
+<td><strong>Find your table</strong></td>
+<td>Back arrow and the phone's back button both return to the welcome
+screen.</td>
+<td><code>EntryActivity</code></td>
+</tr>
+<tr class="odd">
+<td><strong>No membership</strong></td>
+<td>"Become a member / Create membership" is gone. There are only
+<strong>guests</strong> (no account) and <strong>customers</strong>
+(signed in with email or Google). Texts and buttons say "Customer".</td>
+<td><code>AccountFragment</code>, <code>CustomerAuthActivity</code>,
+<code>activity_welcome.xml</code></td>
+</tr>
+<tr class="even">
+<td><strong>Google sign-in</strong></td>
+<td>Now uses the "Sign in with Google" button flow
+(<code>GetSignInWithGoogleOption</code>), which always shows Google's
+account chooser, and shows the real reason when it fails instead of
+always saying "cancelled".</td>
+<td><code>GoogleSignInHelper</code></td>
+</tr>
+<tr class="odd">
+<td><strong>Staff home</strong></td>
+<td>After a staff sign-in a <strong>Staff home</strong> screen shows
+three big cards: <strong>Waiter</strong>, <strong>Kitchen</strong>,
+<strong>Owner / Admin</strong>. The owner can open all three; a waiter
+only Waiter; kitchen staff only Kitchen (other cards are greyed out with
+a lock). The owner's hamburger menu still works.</td>
+<td><code>StaffHomeActivity</code>,
+<code>activity_staff_home.xml</code></td>
+</tr>
+</tbody>
+</table>
+<p>Staff flow now: Welcome → Staff sign in → <strong>Staff home</strong>
+(choose dashboard) → Waiter / Kitchen / Owner screen (back arrow returns
+to Staff home).</p>
+<hr />
+<h2 id="2-the-big-picture">2. The big picture</h2>
+<pre><code> Android app (Java + XML)                         Firebase (free Spark plan)
+ ─────────────────────────                        ──────────────────────────
+ Screen (Activity / Fragment)                     Firebase Authentication
+     │  calls                                       – anonymous (guests)
+     ▼                                              – Google (customers)
+ Repository (core/data/…Repository.java)  ─────►   – email + password (staff)
+     │  FirebaseFirestore.getInstance()
+     │      .collection(&quot;orders&quot;) …       ─────►   Cloud Firestore (the database)
+     ▼                                              collections: users, tables, sessions,
+ DataCallback.onData(list)  ◄── live updates ────   orders, menuItems, categories, deals,
+     │                                              serviceCalls, bills, reviews, stats, config
+     ▼
+ Screen shows the data (RecyclerView, TextView …)</code></pre>
+<p><strong>Three modules</strong> (Gradle projects inside one Android
+Studio project):</p>
+<ul>
+<li><code>core</code> – shared code: model classes
+(<code>core/model</code>), <strong>repositories</strong>
+(<code>core/data</code>), helpers, theme.</li>
+<li><code>guest</code> – the app itself: welcome screen + guest/customer
+screens.</li>
+<li><code>staff</code> – waiter, kitchen and owner screens, packaged
+inside the same app.</li>
+</ul>
+<hr />
+<h2 id="3-the-3-firestore-operations-you-need-to-know">3. The 3
+Firestore operations you need to know</h2>
+<p>Everything in <code>core/data</code> is one of these three
+patterns.</p>
+<h3 id="a-listen-live-addsnapshotlistener">a) Listen live
+(<code>addSnapshotListener</code>)</h3>
+<p>The screen gets the data now <strong>and again every time it
+changes</strong> (that is how the guest sees "Cooking" the moment the
+cook taps Start).</p>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">// MenuRepository.observeMenuItems</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>FirebaseFirestore<span class="op">.</span><span class="fu">getInstance</span><span class="op">()</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>        <span class="op">.</span><span class="fu">collection</span><span class="op">(</span><span class="st">&quot;menuItems&quot;</span><span class="op">)</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>        <span class="op">.</span><span class="fu">addSnapshotListener</span><span class="op">((</span>snapshot<span class="op">,</span> error<span class="op">)</span> <span class="op">-&gt;</span> <span class="op">{</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> <span class="op">(</span>error <span class="op">!=</span> <span class="kw">null</span><span class="op">)</span> <span class="op">{</span> Log<span class="op">.</span><span class="fu">w</span><span class="op">(</span><span class="st">&quot;DineLink&quot;</span><span class="op">,</span> <span class="st">&quot;Could not read menu items&quot;</span><span class="op">,</span> error<span class="op">);</span> <span class="cf">return</span><span class="op">;</span> <span class="op">}</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>            <span class="bu">List</span><span class="op">&lt;</span><span class="bu">MenuItem</span><span class="op">&gt;</span> items <span class="op">=</span> snapshot<span class="op">.</span><span class="fu">toObjects</span><span class="op">(</span><span class="bu">MenuItem</span><span class="op">.</span><span class="fu">class</span><span class="op">);</span>   <span class="co">// documents → Java objects</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>            items<span class="op">.</span><span class="fu">sort</span><span class="op">((</span>a<span class="op">,</span> b<span class="op">)</span> <span class="op">-&gt;</span> <span class="bu">Integer</span><span class="op">.</span><span class="fu">compare</span><span class="op">(</span>a<span class="op">.</span><span class="fu">sortOrder</span><span class="op">,</span> b<span class="op">.</span><span class="fu">sortOrder</span><span class="op">));</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>            callback<span class="op">.</span><span class="fu">onData</span><span class="op">(</span>items<span class="op">);</span>                                      <span class="co">// give them to the screen</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>        <span class="op">});</span></span></code></pre></div>
+<ul>
+<li><code>toObjects(MenuItem.class)</code> copies each document's fields
+into the public fields of <code>MenuItem</code>.</li>
+<li><code>@DocumentId public String id;</code> in a model fills the
+field with the document id.</li>
+<li>The method returns a <code>ListenerRegistration</code>. Screens keep
+it and call <code>.remove()</code> when they close
+(<code>BaseFragment.listen(...)</code> and the ViewModels'
+<code>onCleared()</code> do this), so no listener keeps running.</li>
+</ul>
+<h3 id="b-read-once-get">b) Read once (<code>get()</code>)</h3>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co">// TableRepository.getTable</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>FirebaseFirestore<span class="op">.</span><span class="fu">getInstance</span><span class="op">().</span><span class="fu">collection</span><span class="op">(</span><span class="st">&quot;tables&quot;</span><span class="op">).</span><span class="fu">document</span><span class="op">(</span>tableId<span class="op">).</span><span class="fu">get</span><span class="op">();</span></span></code></pre></div>
+<h3 id="c-write-set-update-adddocumentset-delete-batch">c) Write
+(<code>set</code>, <code>update</code>,
+<code>add</code>/<code>document().set</code>, <code>delete</code>,
+batch)</h3>
+<div class="sourceCode" id="cb4"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co">// OrderRepository.placeOrder  – new document with an automatic id</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>FirebaseFirestore<span class="op">.</span><span class="fu">getInstance</span><span class="op">().</span><span class="fu">collection</span><span class="op">(</span><span class="st">&quot;orders&quot;</span><span class="op">).</span><span class="fu">document</span><span class="op">().</span><span class="fu">set</span><span class="op">(</span>order<span class="op">);</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="co">// OrderRepository.reject – change one field</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>FirebaseFirestore<span class="op">.</span><span class="fu">getInstance</span><span class="op">().</span><span class="fu">collection</span><span class="op">(</span><span class="st">&quot;orders&quot;</span><span class="op">).</span><span class="fu">document</span><span class="op">(</span>orderId<span class="op">).</span><span class="fu">update</span><span class="op">(</span><span class="st">&quot;status&quot;</span><span class="op">,</span> <span class="st">&quot;rejected&quot;</span><span class="op">);</span></span></code></pre></div>
+<ul>
+<li><code>set(fields, SetOptions.merge())</code> = save these fields,
+keep the others.</li>
+<li><code>FieldValue.serverTimestamp()</code> = "use the server's clock"
+(phone clocks can be wrong).</li>
+<li><strong>Batch</strong> (<code>db.batch()</code> …
+<code>batch.commit()</code>): several writes that succeed or fail
+<strong>together</strong>. Used when opening a table, closing a table
+and confirming payment.</li>
+<li><strong>Transaction</strong> (<code>db.runTransaction</code>):
+read-then-write safely. Used only for the cooking-time average in
+<code>KitchenRepository</code>.</li>
+</ul>
+<p>Writes return a <code>Task</code>. Screens add
+<code>.addOnSuccessListener(...)</code> and
+<code>.addOnFailureListener(...)</code>.
+<code>taskA.continueWithTask(t -&gt; taskB)</code> simply means "when A
+has finished, start B" (used in <code>AuthRepository</code> and
+<code>BillRepository.requestPayment</code>).</p>
+<p><code>DataCallback&lt;T&gt;</code> is a tiny interface with one
+method, <code>onData(T data)</code>, so a repository can hand the list
+back to whichever screen asked for it.</p>
+<hr />
+<h2 id="4-collections-and-who-uses-them">4. Collections and who uses
+them</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Collection / document</th>
+<th>What it stores</th>
+<th>Repository</th>
+<th>Read by</th>
+<th>Written by</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>users/{uid}</code></td>
+<td>name, email, <strong>role</strong> (guest, customer, pending,
+waiter, kitchen, owner), allergens to avoid</td>
+<td><code>UserRepository</code>, <code>AuthRepository</code></td>
+<td>StaffLaunch (routes by role), Guest app (allergen filter), Owner ›
+Staff</td>
+<td>Sign-in/registration, Account screen, Owner approves staff</td>
+</tr>
+<tr class="even">
+<td><code>users/{uid}/favourites/{itemId}</code></td>
+<td>hearts on dishes</td>
+<td><code>UserRepository</code></td>
+<td>Menu, Favourites page</td>
+<td>Heart button on a dish</td>
+</tr>
+<tr class="odd">
+<td><code>config/restaurant</code></td>
+<td>name, tax %, service %, tip options, bank details</td>
+<td><code>ConfigRepository</code></td>
+<td>Menu header, Bill, Kitchen, Waiter, QR codes</td>
+<td>Owner › Settings</td>
+</tr>
+<tr class="even">
+<td><code>config/private</code></td>
+<td>Wi-Fi name/password, "require PIN"</td>
+<td><code>ConfigRepository</code></td>
+<td>Waiter (when opening a table)</td>
+<td>Owner › Settings</td>
+</tr>
+<tr class="odd">
+<td><code>categories/{id}</code></td>
+<td>"Grills", "Drinks", sort order, active</td>
+<td><code>MenuRepository</code></td>
+<td>Guest menu chips, Owner menu</td>
+<td>Owner › Menu › Categories</td>
+</tr>
+<tr class="even">
+<td><code>menuItems/{id}</code></td>
+<td>dish: name, price, photo, allergens, spice, sizes, station,
+available</td>
+<td><code>MenuRepository</code></td>
+<td>Guest menu, item sheet, deal sheet, Owner menu</td>
+<td>Owner › Menu (add/edit/delete, sold-out switch), TheMealDB
+import</td>
+</tr>
+<tr class="odd">
+<td><code>deals/{id}</code></td>
+<td>title, description, <code>dealPrice</code>, list of
+<code>{itemId, qty}</code></td>
+<td><code>MenuRepository</code></td>
+<td>Guest menu deal cards + <strong>DealDetailBottomSheet</strong></td>
+<td>Owner › Deals</td>
+</tr>
+<tr class="even">
+<td><code>tables/{T04}</code></td>
+<td>number, seats, status open/closed, current
+<code>sessionId</code></td>
+<td><code>TableRepository</code></td>
+<td>Guest (is my table open?), Waiter floor map, Owner › Tables</td>
+<td>Waiter opens/closes, Owner adds/edits</td>
+</tr>
+<tr class="odd">
+<td><code>tables/{T04}/private/session</code></td>
+<td>the table <strong>PIN</strong></td>
+<td><code>TableRepository</code></td>
+<td>Waiter table sheet</td>
+<td>Waiter "Open table"</td>
+</tr>
+<tr class="even">
+<td><code>sessions/{sid}</code></td>
+<td>one visit to a table: status, Wi-Fi, opened by</td>
+<td><code>SessionRepository</code></td>
+<td>Guest (Wi-Fi card, can I order?), Waiter sheet</td>
+<td>Waiter opens/closes, payment confirmed</td>
+</tr>
+<tr class="odd">
+<td><code>sessions/{sid}/members/{uid}</code></td>
+<td>guests who joined (name)</td>
+<td><code>SessionRepository</code></td>
+<td>Guest, Waiter sheet</td>
+<td>Guest "Join table" (rules check the PIN)</td>
+</tr>
+<tr class="even">
+<td><code>orders/{id}</code></td>
+<td>items, subtotal, table, who ordered, <strong>status</strong>,
+timestamps</td>
+<td><code>OrderRepository</code>, <code>KitchenRepository</code></td>
+<td>Guest Orders/Bill/History, Waiter queue, Kitchen board,
+Dashboard</td>
+<td>Guest places/cancels; Waiter accepts/rejects/serves; Kitchen
+cooking/ready</td>
+</tr>
+<tr class="odd">
+<td><code>serviceCalls/{sid_type}</code></td>
+<td>water / bill / help request</td>
+<td><code>CallRepository</code></td>
+<td>Guest (acknowledged?), Waiter Calls tab</td>
+<td>Guest "Call waiter"; Waiter acknowledge/resolve</td>
+</tr>
+<tr class="even">
+<td><code>bills/{sid}</code></td>
+<td>totals, tip, split, payment method, status</td>
+<td><code>BillRepository</code></td>
+<td>Guest Bill, Waiter (amber tables, confirm)</td>
+<td>Guest "Request payment"; Waiter "Confirm payment"</td>
+</tr>
+<tr class="odd">
+<td><code>reviews/{sid_uid}</code></td>
+<td>1–5 stars + comment</td>
+<td><code>BillRepository</code></td>
+<td>Owner Dashboard (average rating)</td>
+<td>Guest after paying</td>
+</tr>
+<tr class="even">
+<td><code>stats/dish_{itemId}</code></td>
+<td>average real cooking time</td>
+<td><code>KitchenRepository</code></td>
+<td>Waiter (estimate "ready in ~N min")</td>
+<td>Kitchen "Mark ready"</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="5-one-order-start-to-finish-the-story-to-tell-in-the-viva">5.
+One order, start to finish (the story to tell in the viva)</h2>
+<ol type="1">
+<li><strong>Waiter opens Table 4</strong> →
+<code>TableRepository.openTable</code> (batch): creates
+<code>sessions/{new}</code>, sets <code>tables/T04</code> to open, saves
+the PIN in <code>tables/T04/private/session</code>.</li>
+<li><strong>Guest scans the QR</strong> → <code>EntryActivity</code>:
+<code>AuthRepository.ensureSignedIn()</code> (anonymous sign-in +
+<code>users/{uid}</code>), then
+<code>TableRepository.getTable("T04")</code>.</li>
+<li><strong>Guest joins</strong> with name + PIN →
+<code>SessionRepository.joinSession</code> creates
+<code>sessions/{sid}/members/{uid}</code>. The <strong>security
+rules</strong> compare the PIN; wrong PIN = refused.</li>
+<li><code>GuestViewModel</code> starts live listeners: restaurant,
+categories, menu items, deals, table, session, members, orders, calls,
+bill. All screens observe the ViewModel's <code>LiveData</code>.</li>
+<li><strong>Guest orders</strong> → cart is kept on the phone
+(SharedPreferences) → "Place order" →
+<code>OrderRepository.placeOrder</code> writes <code>orders/{id}</code>
+with <code>status = "pending"</code>.</li>
+<li><strong>Waiter</strong> sees it (listener on
+<code>status == pending</code>) → <strong>Accept</strong> →
+<code>OrderRepository.accept</code> (status <code>accepted</code> +
+estimated ready time from <code>PrepEstimator</code>).</li>
+<li><strong>Kitchen</strong> board (listener on accepted/cooking/ready)
+→ <strong>Start</strong> → <code>startCooking</code> →
+<strong>Ready</strong> → <code>markReady</code> (+ updates
+<code>stats/dish_…</code>). Guest gets a "ready" notification, and the
+waiter gets one too (<code>ReadyOrderNotifier</code> sees the order turn
+<code>ready</code>).</li>
+<li><strong>Waiter</strong> → Orders tab (ready food is on top with a
+green border) → <strong>Mark served</strong> → <code>markServed</code>
+(<code>status = "served"</code>); the guest's stepper moves to
+<em>Served</em>.</li>
+<li><strong>Guest</strong> → Bill → tip/split/method → <strong>Request
+payment</strong> → <code>BillRepository.requestPayment</code>.</li>
+<li><strong>Waiter</strong> → <strong>Confirm payment</strong> →
+<code>BillRepository.confirmPayment</code> (batch: bill paid, session
+closed, table closed). Guest sees the receipt and can leave a
+review.</li>
+</ol>
+<p>Order status:
+<code>pending → accepted → cooking → ready → served</code> (or
+<code>rejected</code> / <code>cancelled</code>).</p>
+<hr />
+<h2 id="6-where-the-security-is">6. Where the security is</h2>
+<p><code>firebase/firestore.rules</code> is the real protection.
+Examples:</p>
+<ul>
+<li>Only a member of the session can place an order for that table, and
+only while the table is open.</li>
+<li>A guest can only cancel their own order while it is still
+<code>pending</code>.</li>
+<li>Only kitchen staff can move an order to
+<code>cooking</code>/<code>ready</code>; only waiters can accept or
+serve.</li>
+<li>Nobody can make themselves <code>owner</code> from the app.</li>
+</ul>
+<hr />
+<h2 id="7-likely-viva-questions">7. Likely viva questions</h2>
+<ul>
+<li><strong>Why Firestore and not SQLite?</strong> Live updates between
+many phones (guest, waiter, kitchen) with no server code; free Spark
+plan.</li>
+<li><strong>How does the guest see the status change instantly?</strong>
+<code>addSnapshotListener</code> on the order query – Firestore pushes
+every change.</li>
+<li><strong>What is a batch?</strong> Several writes saved
+all-or-nothing (opening a table touches 3 documents).</li>
+<li><strong>Why <code>serverTimestamp()</code>?</strong> All times come
+from one clock, so timers and the dashboard are correct.</li>
+<li><strong>Why sort on the phone?</strong> Lists are small and
+Firestore would otherwise need a composite index for every query +
+sort.</li>
+<li><strong>How does the waiter know food is ready?</strong> A Firestore
+listener on orders with status <code>ready</code>
+(<code>ReadyOrderNotifier</code> + <code>WaiterViewModel</code>) shows a
+local notification and puts the order on top of the Orders tab.</li>
+<li><strong>Why is AI not in the app?</strong> It is future scope:
+planned with Firebase AI Logic (Gemini) for a menu assistant, voice
+ordering and review summaries.</li>
+<li><strong>What is a ViewModel / LiveData?</strong> The ViewModel keeps
+the Firestore data while the screen rotates; LiveData tells the screen
+when the data changed.</li>
+</ul>
+</body>
+</html>

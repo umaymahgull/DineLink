@@ -1,0 +1,36 @@
+// staff/build.gradle - the STAFF screens (waiter, kitchen and owner) as a library.
+// They are packaged inside the one DineLink app (:guest). Shared code comes from :core.
+plugins {
+    alias(libs.plugins.android.library)
+}
+
+android {
+    namespace 'com.dinelink.staff'
+    compileSdk 36
+    buildToolsVersion '35.0.0'
+
+    defaultConfig {
+        minSdk 24
+
+        // Host of the table QR links (set once in gradle.properties).
+        buildConfigField 'String', 'HOSTING_HOST', "\"${project.property('hostingHost')}\""
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    buildFeatures {
+        viewBinding true
+        buildConfig true
+    }
+}
+
+dependencies {
+    implementation project(':core')
+
+    // Staff app only (QR code images and printing)
+    implementation libs.zxing.core
+    implementation libs.androidx.print
+}

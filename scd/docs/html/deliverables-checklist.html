@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Deliverables checklist (all 18 items of the brief)</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<nav class="top"><a href="index.html">&larr; All documents</a></nav>
+<header id="title-block-header">
+<h1 class="title">Deliverables checklist (all 18 items of the
+brief)</h1>
+</header>
+<h1 id="deliverables-checklist-all-18-items-of-the-brief">Deliverables
+checklist (all 18 items of the brief)</h1>
+<p><strong>Included</strong> means the file is in this package.
+<strong>Your step</strong> means it needs something only you can do
+(push to GitHub, take screenshots, run the pipeline, present live).</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Deliverable</th>
+<th>Phase</th>
+<th>Location</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Working source code</td>
+<td>A</td>
+<td><code>core/</code>, <code>guest/</code>, <code>staff/</code>
+(<code>src/main/java</code>)</td>
+<td>Included</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Pattern documentation (3+ patterns, 6 used)</td>
+<td>A</td>
+<td><code>docs/patterns.md</code></td>
+<td>Included</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Specifications evidence (7 methods)</td>
+<td>A</td>
+<td><code>docs/specifications.md</code></td>
+<td>Included</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Error handling and logging note</td>
+<td>A</td>
+<td><code>docs/error-handling.md</code></td>
+<td>Included</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Concurrency description</td>
+<td>A</td>
+<td><code>docs/concurrency.md</code></td>
+<td>Included</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>JUnit test suite (128 tests)</td>
+<td>B</td>
+<td><code>core/src/test/java</code></td>
+<td>Included</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Test plan with partitions and boundaries</td>
+<td>B</td>
+<td><code>docs/test-plan.md</code></td>
+<td>Included. <strong>Your step:</strong> fill in the test-first commit
+hashes table</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>JaCoCo coverage report (93.6 %, target 70 %)</td>
+<td>B</td>
+<td><code>docs/coverage/</code> (HTML, PDF, PNG, XML)</td>
+<td>Included</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>Defect log (D-01 to D-11)</td>
+<td>B</td>
+<td><code>docs/defects.md</code></td>
+<td>Included</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>Static analysis reports before and after</td>
+<td>C</td>
+<td><code>docs/quality/before/</code>,
+<code>docs/quality/after/</code></td>
+<td>Included</td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td>Refactoring report with metrics</td>
+<td>C</td>
+<td><code>docs/refactoring-report.md</code></td>
+<td>Included. <strong>Your step:</strong> make one commit per
+refactoring (suggested sequence is in the report)</td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td>CI workflow with green build</td>
+<td>D</td>
+<td><code>.github/workflows/build.yml</code></td>
+<td>Workflow included. <strong>Your step:</strong> push and get a green
+run; put your <code>OWNER/REPO</code> in the README badge</td>
+</tr>
+<tr class="odd">
+<td>13</td>
+<td>Executable artifact</td>
+<td>D</td>
+<td>GitHub Release</td>
+<td><strong>Your step:</strong> build the APK
+(<code>./gradlew :guest:assembleDebug</code>), rename to
+<code>DineLink-1.0.0.apk</code>, attach it. The app is Android, so the
+APK replaces the <code>java -jar</code> file; tell your instructor</td>
+</tr>
+<tr class="even">
+<td>14</td>
+<td>Tag v1.0.0, release notes, changelog</td>
+<td>D</td>
+<td><code>CHANGELOG.md</code>,
+<code>docs/RELEASE_NOTES-v1.0.0.md</code></td>
+<td>Files included. <strong>Your step:</strong> branch
+<code>release/1.0.0</code>, tag, GitHub Release (commands in
+<code>docs/git-workflow.md</code>)</td>
+</tr>
+<tr class="odd">
+<td>15</td>
+<td>README, Javadoc, user guide</td>
+<td>E</td>
+<td><code>README.md</code>, <code>docs/javadoc/index.html</code>,
+<code>docs/user-guide.md</code></td>
+<td>Included. <strong>Your step:</strong> fill the Team table in the
+README</td>
+</tr>
+<tr class="even">
+<td>16</td>
+<td>Final report (8 to 10 pages)</td>
+<td>E</td>
+<td><code>docs/final-report.pdf</code> (also <code>.docx</code> and
+<code>.md</code>)</td>
+<td>Included. <strong>Your step:</strong> add team names, roll numbers
+and links on the first page</td>
+</tr>
+<tr class="odd">
+<td>17</td>
+<td>Demo (10 to 12 minutes)</td>
+<td>E</td>
+<td><code>docs/demo-script.md</code></td>
+<td>Script included. <strong>Your step:</strong> rehearse and present
+live in Week 3</td>
+</tr>
+<tr class="even">
+<td>18</td>
+<td>Individual contribution evidence</td>
+<td>All</td>
+<td>Git history, pull requests,
+<code>docs/contribution-evidence.md</code></td>
+<td>Template included. <strong>Your step:</strong> each member fills in
+their own commits and reviews</td>
+</tr>
+</tbody>
+</table>
+<h2 id="where-the-other-files-are">Where the other files are</h2>
+<table>
+<thead>
+<tr class="header">
+<th>File</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>docs/html/index.html</code></td>
+<td>Every Markdown document of the project rendered as HTML pages, for
+browsing without GitHub</td>
+</tr>
+<tr class="even">
+<td><code>docs/javadoc/index.html</code></td>
+<td>Generated Javadoc for all 147 classes of <code>core</code>,
+<code>guest</code> and <code>staff</code></td>
+</tr>
+<tr class="odd">
+<td><code>docs/viva-preparation.md</code></td>
+<td>Likely viva questions mapped to files</td>
+</tr>
+<tr class="even">
+<td><code>docs/git-workflow.md</code></td>
+<td>Branches, pull requests, commit messages, release and tag
+commands</td>
+</tr>
+<tr class="odd">
+<td><code>docs/changed-files.md</code></td>
+<td>Files added or changed in the SE 321 refactor</td>
+</tr>
+<tr class="even">
+<td><code>HOW_TO_RUN.md</code>, <code>VIVA_NOTES.md</code>,
+<code>DECISIONS.md</code></td>
+<td>Setup guide, Firebase study notes, design decisions</td>
+</tr>
+</tbody>
+</table>
+<h2 id="rules-that-apply-to-every-phase">Rules that apply to every
+phase</h2>
+<ul>
+<li>No direct pushes to <code>main</code>: feature branches and pull
+requests with a reviewer.</li>
+<li>Small, frequent commits with <code>feat:</code>, <code>fix:</code>,
+<code>test:</code>, <code>refactor:</code>, <code>docs:</code>
+prefixes.</li>
+<li>Every member must be able to explain everything they committed.</li>
+</ul>
+</body>
+</html>

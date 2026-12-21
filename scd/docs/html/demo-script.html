@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Demo script (10 to 12 minutes)</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<nav class="top"><a href="index.html">&larr; All documents</a></nav>
+<header id="title-block-header">
+<h1 class="title">Demo script (10 to 12 minutes)</h1>
+</header>
+<h1 id="demo-script-10-to-12-minutes">Demo script (10 to 12
+minutes)</h1>
+<p>Run the demo on one emulator or two phones: one signed in as
+<strong>owner</strong>, one as <strong>guest</strong>. Do the setup in
+<code>HOW_TO_RUN.md</code> first (Firebase project, owner role,
+<strong>Settings → Load demo data</strong>). Rehearse once with a
+timer.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Time</th>
+<th>What to show</th>
+<th>What to say</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0:00 – 1:00</td>
+<td>Slide or README: the problem, three modules (<code>core</code>,
+<code>guest</code>, <code>staff</code>)</td>
+<td>Guests order from the table QR; staff see everything live. Logic
+lives in <code>core</code>, screens only display.</td>
+</tr>
+<tr class="even">
+<td>1:00 – 2:00</td>
+<td>Owner: <strong>Settings → Load demo data</strong>, then Menu and
+Tables screens</td>
+<td>The owner manages menu, tables, deals and QR codes.</td>
+</tr>
+<tr class="odd">
+<td>2:00 – 3:00</td>
+<td>Waiter: floor map, tap <strong>Table 4 → Open table</strong></td>
+<td>The tile turns green and the table PIN appears.</td>
+</tr>
+<tr class="even">
+<td>3:00 – 4:30</td>
+<td>Guest: join table 4 with name and PIN, open a dish, choose size,
+<strong>Add to cart</strong>, close and reopen the app</td>
+<td>The cart is saved by a background thread in <code>cart.json</code>.
+This is the concurrent feature.</td>
+</tr>
+<tr class="odd">
+<td>4:30 – 5:30</td>
+<td>Guest: <strong>Place order</strong></td>
+<td><code>OrderBuilder</code> checks the order. Show a sold-out dish
+being refused with a clear message (Builder and
+<code>OrderValidationException</code>).</td>
+</tr>
+<tr class="even">
+<td>5:30 – 7:00</td>
+<td>Waiter <strong>Accept</strong>, Kitchen <strong>Start</strong> and
+<strong>Ready</strong>, waiter <strong>Mark served</strong>, watch the
+guest stepper</td>
+<td>State pattern: each status knows its next statuses. Tap a stale
+button to show "This order has already moved on".</td>
+</tr>
+<tr class="odd">
+<td>7:00 – 7:45</td>
+<td>Guest: <strong>Call waiter → Water</strong>, waiter Calls tab</td>
+<td>Live calls with a timer.</td>
+</tr>
+<tr class="even">
+<td>7:45 – 9:00</td>
+<td>Guest: <strong>Bill</strong>, tip 10 %, <strong>Split
+equally</strong>, <strong>Request payment</strong>; waiter
+<strong>Confirm payment</strong>; rating dialog</td>
+<td>Strategy pattern: the split classes always add up exactly to the
+total.</td>
+</tr>
+<tr class="odd">
+<td>9:00 – 9:45</td>
+<td>Owner <strong>Dashboard</strong></td>
+<td>Numbers come from <code>SalesReport</code>, written with streams and
+unit tested.</td>
+</tr>
+<tr class="even">
+<td>9:45 – 11:00</td>
+<td>Android Studio: run <code>./gradlew :core:testDebugUnitTest</code>,
+open <code>docs/coverage/html/index.html</code></td>
+<td>128 tests, 93.6 % core-logic line coverage.</td>
+</tr>
+<tr class="odd">
+<td>11:00 – 12:00</td>
+<td>GitHub: green Actions run, Release page with the APK,
+<code>CHANGELOG.md</code></td>
+<td>CI runs the tests and the 70 % gate on every push.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Backup plan.</strong> If the network fails, show the unit
+tests, the coverage report and the Javadoc
+(<code>docs/javadoc/index.html</code>) from the local folder, and
+describe the live flow from <code>docs/user-guide.md</code>.</p>
+<p><strong>Checklist before the demo:</strong> phones charged,
+notifications allowed on both, demo data loaded, Table 4 closed (so you
+can open it live), APK installed on a second phone, Actions run is
+green, release tag visible.</p>
+</body>
+</html>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Staff screens. They are merged into the one DineLink app, which opens them from the welcome screen. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <activity
+            android:name=".StaffLaunchActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".StaffHomeActivity" android:exported="false" />
+        <activity android:name=".WaiterActivity" android:exported="false" />
+        <activity
+            android:name=".KitchenActivity"
+            android:exported="false"
+            android:theme="@style/Theme.DineLink.Kitchen" />
+        <activity
+            android:name=".OwnerActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+    </application>
+</manifest>

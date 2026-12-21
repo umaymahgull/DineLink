@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <group android:checkableBehavior="single">
+        <item android:id="@+id/nav_menu" android:icon="@drawable/ic_menu_book" android:title="Menu" />
+        <item android:id="@+id/nav_tables" android:icon="@drawable/ic_table" android:title="Tables" />
+        <item android:id="@+id/nav_staff" android:icon="@drawable/ic_group" android:title="Staff" />
+        <item android:id="@+id/nav_dashboard" android:icon="@drawable/ic_bar_chart" android:title="Dashboard" />
+        <item android:id="@+id/nav_deals" android:icon="@drawable/ic_sell" android:title="Deals" />
+        <item android:id="@+id/nav_settings" android:icon="@drawable/ic_settings" android:title="Settings" />
+    </group>
+    <group android:id="@+id/group_views">
+        <item android:id="@+id/nav_waiter_view" android:icon="@drawable/ic_room_service" android:title="Waiter view" />
+        <item android:id="@+id/nav_kitchen_view" android:icon="@drawable/ic_cooking" android:title="Kitchen view" />
+        <item android:id="@+id/nav_sign_out" android:icon="@drawable/ic_logout" android:title="Sign out" />
+    </group>
+</menu>

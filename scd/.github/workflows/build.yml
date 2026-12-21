@@ -1,0 +1,49 @@
+# CI for DineLink (SE321 Phase D).
+# Every push and pull request: run the unit tests, check core-logic coverage (fails under 70 %),
+# and build the debug APK. The build turns red if any test fails.
+name: build
+
+on:
+  push:
+    branches: [ "main", "develop", "release/**", "feature/**" ]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+
+      - name: Set up the Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Point Gradle at the SDK
+        run: echo "sdk.dir=$ANDROID_HOME" > local.properties
+
+      - name: Unit tests + coverage gate + APK
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon :core:testDebugUnitTest :core:jacocoCoreLogicCheck :guest:assembleDebug
+
+      - name: Upload test and coverage reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reports
+          path: |
+            core/build/reports/tests/
+            core/build/reports/jacoco/coreLogic/
+
+      - name: Upload the APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: DineLink-debug-apk
+          path: guest/build/outputs/apk/debug/guest-debug.apk

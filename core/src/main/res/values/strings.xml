@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- app_name is defined by each app module (guest, staff). -->
+<resources>
+    <string name="allergy_hint">Allergy information is a guide. Please confirm with staff.</string>
+    <string name="notif_channel_name">Order updates</string>
+    <string name="drawer_open">Open menu</string>
+    <string name="drawer_close">Close menu</string>
+</resources>

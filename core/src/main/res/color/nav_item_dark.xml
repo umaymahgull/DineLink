@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Bottom tabs on the dark charcoal bar (same on the guest and staff apps). -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:color="@color/saffron" android:state_checked="true" />
+    <item android:color="#B9AEA6" />
+</selector>

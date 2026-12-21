@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>DineLink: QR Code Restaurant Ordering</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+    /* CSS for syntax highlighting */
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<nav class="top"><a href="index.html">&larr; All documents</a> &middot; <a href="../final-report.pdf">PDF version</a></nav>
+<header id="title-block-header">
+<h1 class="title">DineLink: QR Code Restaurant Ordering</h1>
+<p class="subtitle">SE 321 Semester Project: Final Report (Construction,
+Testing, Refactoring, Release)</p>
+</header>
+<table>
+<tbody>
+<tr class="odd">
+<td><strong>Course</strong></td>
+<td>SE 321, Fall 2026</td>
+</tr>
+<tr class="even">
+<td><strong>Project</strong></td>
+<td>DineLink, version 1.0.0</td>
+</tr>
+<tr class="odd">
+<td><strong>Team members</strong></td>
+<td><em>[Name 1 (Roll No.)], [Name 2 (Roll No.)], …</em></td>
+</tr>
+<tr class="even">
+<td><strong>Repository</strong></td>
+<td><em>[GitHub link]</em></td>
+</tr>
+<tr class="odd">
+<td><strong>Release</strong></td>
+<td><em>[GitHub Release v1.0.0 link]</em></td>
+</tr>
+<tr class="even">
+<td><strong>Date</strong></td>
+<td>December 2026</td>
+</tr>
+</tbody>
+</table>
+<h1 id="introduction">1. Introduction</h1>
+<p>DineLink is a QR-code ordering system for a restaurant. A guest scans
+the QR code on the table, joins the table with a PIN, browses the menu,
+orders, follows the order live, calls the waiter, splits the bill and
+leaves a review. The staff side gives the waiter a floor map and order
+queue, the kitchen a ticket board with timers, and the owner screens for
+the menu, tables, QR codes, staff, deals and a sales dashboard.</p>
+<p>The product was designed first (requirements, UML and a build
+specification). This report covers the remaining phases of the SE 321
+project: <strong>construction with design patterns (A), testing and
+coverage (B), refactoring and quality (C), continuous integration and
+release (D), and documentation (E)</strong>. Each section says what was
+done, shows the evidence, and points to the file in the repository where
+the detail is.</p>
+<p><strong>Technology.</strong> Java 17 and XML layouts in Android
+Studio, Gradle build, Firebase Authentication and Cloud Firestore (free
+Spark plan), JUnit 4, JaCoCo, Checkstyle, PMD, SpotBugs and GitHub
+Actions.</p>
+<p><strong>A note on the GUI.</strong> The brief describes a Swing GUI.
+DineLink was designed and approved as an Android app, so its screens are
+Android Activities and Fragments. The MVC and Observer requirement is
+met in the Android way (section 3.2), and the executable-JAR step of
+Phase D is met with an installable APK (section 8).</p>
+<h1 id="design-summary">2. Design summary</h1>
+<h2 id="modules">2.1 Modules</h2>
+<p>The project is one Android Studio project with three Gradle
+modules.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Module</th>
+<th>Role</th>
+<th>Main contents</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>core</code></td>
+<td>Android library shared by everything</td>
+<td>models, one repository per Firestore collection, bill, order, cart
+and report logic, exceptions, utilities, shared UI helpers</td>
+</tr>
+<tr class="even">
+<td><code>guest</code></td>
+<td><strong>the app</strong> (<code>com.dinelink.guest</code>)</td>
+<td>welcome screen, guest and customer screens (menu, cart, orders,
+bill, account)</td>
+</tr>
+<tr class="odd">
+<td><code>staff</code></td>
+<td>library packaged inside the app</td>
+<td>waiter, kitchen and owner screens</td>
+</tr>
+</tbody>
+</table>
+<p>All business rules sit in <code>core</code>, in plain Java packages
+that do not need a phone to be tested. The screens only display data and
+forward taps.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Package in <code>core</code></th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>model</code></td>
+<td>Firestore model classes (<code>Order</code>, <code>MenuItem</code>,
+<code>Bill</code>, <code>CartLine</code> and others)</td>
+</tr>
+<tr class="even">
+<td><code>data</code></td>
+<td>repositories and the <code>FirestoreListeners</code> adapter</td>
+</tr>
+<tr class="odd">
+<td><code>order</code></td>
+<td>order State objects, <code>OrderLifecycle</code> and
+<code>OrderBuilder</code></td>
+</tr>
+<tr class="even">
+<td><code>bill</code></td>
+<td>bill split strategies and their factory</td>
+</tr>
+<tr class="odd">
+<td><code>cart</code></td>
+<td>observable <code>Cart</code>, <code>CartLineFactory</code>,
+<code>CartStore</code> (file) and <code>CartAutoSaver</code> (background
+thread)</td>
+</tr>
+<tr class="even">
+<td><code>report</code></td>
+<td><code>SalesReport</code>: dashboard numbers with streams</td>
+</tr>
+<tr class="odd">
+<td><code>exception</code></td>
+<td>three custom exceptions</td>
+</tr>
+<tr class="even">
+<td><code>util</code></td>
+<td><code>BillCalculator</code>, <code>PrepEstimator</code>,
+<code>Contract</code>, formatting helpers</td>
+</tr>
+</tbody>
+</table>
+<h2 id="features">2.2 Features</h2>
+<p>The must-have features of the specification are built: QR entry,
+table join with PIN, menu with search and allergen filter, cart and
+order, staff registration and approval, floor map, kitchen board, live
+order tracking, call waiter, owner menu and table management with QR
+generation, bill with tip and split, reviews, order history, deals and a
+prep-time estimate. The AI menu assistant, voice ordering and review
+insights were removed from this version and listed as future scope, to
+keep the project small enough to explain in full. Menu translation (an
+optional “Could” item) was not built. The full feature table is in the
+README.</p>
+<h1 id="phase-a-construction-and-patterns">3. Phase A: Construction and
+patterns</h1>
+<h2 id="design-patterns">3.1 Design patterns</h2>
+<p>Six patterns are used. Each one replaced a real problem in the code,
+and the “before” state is described in <code>docs/patterns.md</code> and
+in the refactoring report.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Pattern</th>
+<th>Category</th>
+<th>Classes</th>
+<th>Problem it solves</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Builder</td>
+<td>Creational</td>
+<td><code>OrderBuilder</code></td>
+<td>One 59-line method built the order map and checked everything
+inline. Each part now has a named step and <code>build()</code>
+validates the order.</td>
+</tr>
+<tr class="even">
+<td>Factory</td>
+<td>Creational</td>
+<td><code>CartLineFactory</code>, <code>SplitStrategies</code></td>
+<td>Cart lines were created in two places in two ways. One factory now
+makes dish lines and deal lines, and a second one turns a split-mode
+string into a strategy object.</td>
+</tr>
+<tr class="odd">
+<td>Adapter</td>
+<td>Structural</td>
+<td><code>FirestoreListeners</code>, <code>DataCallback</code></td>
+<td>Firestore needs an <code>EventListener</code>, the screens want a
+simple callback. The same 8 to 12 lines of conversion and error handling
+were repeated <strong>19 times</strong>.</td>
+</tr>
+<tr class="even">
+<td>Strategy</td>
+<td>Behavioral</td>
+<td><code>SplitStrategy</code>, <code>WholeSplit</code>,
+<code>EqualSplit</code>, <code>ByPersonSplit</code></td>
+<td>Bill splitting was an if / else-if chain on a string. Each rule is
+now a class, so a new mode is a new class.</td>
+</tr>
+<tr class="odd">
+<td>State</td>
+<td>Behavioral</td>
+<td><code>OrderState</code>, <code>PendingState</code> …
+<code>FinalState</code>, <code>OrderLifecycle</code></td>
+<td>Status rules were repeated <code>if</code> chains in three classes
+and nothing stopped an illegal change. Each status now knows its allowed
+next statuses.</td>
+</tr>
+<tr class="even">
+<td>Observer (MVC)</td>
+<td>Behavioral</td>
+<td><code>Cart</code>, <code>CartListener</code>,
+<code>GuestViewModel</code>, <code>CartAutoSaver</code>,
+<code>LiveData</code></td>
+<td>The cart lived inside a 566-line ViewModel with saving mixed into
+every change. Now the cart announces each change and its observers react
+independently.</td>
+</tr>
+</tbody>
+</table>
+<p>The order lifecycle that the State pattern enforces is:</p>
+<pre><code>pending -&gt; accepted -&gt; cooking -&gt; ready -&gt; served
+   |           |
+   +-&gt; rejected  +-&gt; cancelled   (cancel is also allowed from pending)</code></pre>
+<p>Before every status write the waiter and kitchen screens call
+<code>OrderLifecycle.requireTransition(from, to)</code>. An illegal
+change throws <code>IllegalOrderTransitionException</code>, the user
+sees “This order has already moved on”, and nothing is written to
+Firestore. The Firestore security rules enforce the same arrows on the
+server, so phone and server agree.</p>
+<h2 id="mvc-with-observer">3.2 MVC with Observer</h2>
+<p>The Fragments are the <strong>View</strong>, the ViewModels
+(<code>GuestViewModel</code>, <code>WaiterViewModel</code>) are the
+<strong>Controller</strong>, and <code>Cart</code> and the repositories
+are the <strong>Model</strong>. <code>Cart</code> keeps a list of
+<code>CartListener</code>s and calls
+<code>onCartChanged(snapshot)</code> after every change. The ViewModel’s
+listener puts the snapshot in <code>LiveData</code>, the Menu and Cart
+fragments observe that <code>LiveData</code> and redraw, and the
+autosaver’s listener writes the file. The view therefore reacts to model
+changes without the model knowing the view exists, and the fragments
+contain no business logic.</p>
+<h2 id="specifications-in-code">3.3 Specifications in code</h2>
+<p>Preconditions are explicit <code>if</code> checks that throw
+<code>IllegalArgumentException</code>. Postconditions and invariants use
+<code>Contract.ensure(condition, rule)</code>, which throws
+<code>IllegalStateException</code>. This is used instead of
+<code>assert</code> because Android does not switch assertions on in an
+installed app, so an <code>assert</code> would only run in tests (this
+was defect D-08). Seven methods carry specifications:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Method</th>
+<th>Precondition</th>
+<th>Postcondition or invariant</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>BillCalculator.computeBill</code></td>
+<td>orders not null, tip percent at least 0, custom tip at least -1</td>
+<td>total = subtotal + service + tax + tip; shares add up to total</td>
+</tr>
+<tr class="even">
+<td><code>BillCalculator.splitShares</code></td>
+<td>none</td>
+<td>at least one share; shares add up exactly to total</td>
+</tr>
+<tr class="odd">
+<td><code>PrepEstimator.computeRunningAverage</code></td>
+<td>actual seconds greater than 0</td>
+<td>sample count grows by exactly 1; new average lies between old
+average and the new value</td>
+</tr>
+<tr class="even">
+<td><code>Cart.add</code></td>
+<td>line not null, quantity 1 to 20</td>
+<td>count grows by at most the line quantity; class invariant holds</td>
+</tr>
+<tr class="odd">
+<td><code>Cart</code> (invariant)</td>
+<td>not applicable</td>
+<td>every quantity is 1 to 20; no two lines are the same dish, size and
+note</td>
+</tr>
+<tr class="even">
+<td><code>OrderBuilder.build</code></td>
+<td>session, table, placedBy set; cart valid</td>
+<td>one item per cart line; subtotal = sum of quantity times unit
+price</td>
+</tr>
+<tr class="odd">
+<td><code>OrderLifecycle.requireTransition</code></td>
+<td>target must be an allowed next status</td>
+<td>not applicable</td>
+</tr>
+</tbody>
+</table>
+<h2 id="exceptions-and-logging">3.4 Exceptions and logging</h2>
+<p>Three custom exceptions are used.
+<code>OrderValidationException</code> (checked) is thrown by
+<code>OrderBuilder.build()</code> and its message is shown to the guest,
+for example “Chicken Karahi is no longer available”.
+<code>IllegalOrderTransitionException</code> (unchecked) signals a
+programming or race-condition problem. <code>CartStorageException</code>
+(checked) wraps <code>IOException</code> and <code>JSONException</code>
+from the cart file and is logged, while the cart keeps working in
+memory.</p>
+<p>No catch block is empty. The formerly silent catch blocks (cart save
+and load, TheMealDB parsing, install referrer, QR drawing, table-number
+parsing) now handle the problem and log it. All logging uses
+<code>java.util.logging</code> with levels SEVERE (a feature failed
+completely), WARNING (failed but the app carries on), INFO (normal but
+notable) and FINE (developer detail). <code>android.util.Log</code> and
+<code>System.out</code> are no longer used anywhere in the main
+code.</p>
+<h2 id="data-handling-and-persistence">3.5 Data handling and
+persistence</h2>
+<p>Collections are chosen for the job: <code>List</code> for ordered
+cart lines and menus, <code>Map</code> for per-dish counts and stats,
+<code>Set</code> for favourites. <code>SalesReport</code> uses streams
+to filter today’s and yesterday’s billable orders, group counts by hour
+and rank the top five dishes. Cloud data (menu, tables, orders, bills,
+reviews) is stored in Firestore. The guest’s cart is saved to
+<code>cart.json</code> in the app’s private folder as a JSON array with
+one object per line, so it survives a restart. The format is described
+in the README.</p>
+<h2 id="concurrent-feature-background-cart-autosave">3.6 Concurrent
+feature: background cart autosave</h2>
+<p>Every cart change is written to <code>cart.json</code> by a worker
+thread (<code>CartAutoSaver</code>, a single-thread executor), so the UI
+thread never waits for the disk. Race conditions are avoided in five
+ways:</p>
+<ol type="1">
+<li>Every method of <code>Cart</code> that reads or changes the list is
+<code>synchronized</code>; the listener list is a
+<code>CopyOnWriteArrayList</code>.</li>
+<li>Listeners receive a <strong>deep, read-only snapshot</strong> made
+inside the lock, so the worker never sees a half-changed line.</li>
+<li>The newest snapshot is held in an <code>AtomicReference</code> and
+the worker takes it with <code>getAndSet(null)</code>. When the guest
+taps quickly, several tasks are queued but only the first writes, and it
+writes the newest cart, so an older cart can never overwrite a newer
+one.</li>
+<li>Only the single worker thread writes the file, and each write goes
+to <code>cart.json.tmp</code> first and is then renamed, so a crash
+cannot leave half a file.</li>
+<li>Shutdown (<code>onCleared</code>) lets queued saves finish for at
+most two seconds, and a change after shutdown is ignored safely.</li>
+</ol>
+<p><code>CartTest.add_fromManyThreads_noLostUpdates</code> starts 8
+threads that each add 100 times to one cart and checks that no update is
+lost.</p>
+<h1 id="phase-b-testing-and-coverage">4. Phase B: Testing and
+coverage</h1>
+<h2 id="test-suite">4.1 Test suite</h2>
+<p>The suite has <strong>128 JUnit 4 tests</strong> in
+<code>core/src/test/java</code>, mirroring the main packages. Test names
+follow <code>method_condition_expectedResult</code>, every test asserts
+a result, and tests are independent (files go in a JUnit
+<code>TemporaryFolder</code>).</p>
+<table>
+<colgroup>
+<col style="width: 30%" />
+<col style="width: 40%" />
+<col style="width: 30%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Test class</th>
+<th style="text-align: right;">Tests</th>
+<th>Covers</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>OrderLifecycleTest</code></td>
+<td style="text-align: right;">12</td>
+<td>every allowed and refused status change</td>
+</tr>
+<tr class="even">
+<td><code>OrderBuilderTest</code></td>
+<td style="text-align: right;">12</td>
+<td>line-count partitions, unavailable dish or deal, missing steps</td>
+</tr>
+<tr class="odd">
+<td><code>SplitStrategyTest</code></td>
+<td style="text-align: right;">15</td>
+<td>three strategies, factory, rounding remainders, zero totals</td>
+</tr>
+<tr class="even">
+<td><code>CartTest</code></td>
+<td style="text-align: right;">20</td>
+<td>add, merge, cap, quantity changes, observers, snapshots, 8-thread
+concurrency</td>
+</tr>
+<tr class="odd">
+<td><code>CartStoreTest</code></td>
+<td style="text-align: right;">6</td>
+<td>file round trip, missing file, broken JSON, unwritable folder</td>
+</tr>
+<tr class="even">
+<td><code>CartAutoSaverTest</code></td>
+<td style="text-align: right;">4</td>
+<td>background save, latest wins, shutdown, failing disk</td>
+</tr>
+<tr class="odd">
+<td><code>CartLineFactoryTest</code></td>
+<td style="text-align: right;">4</td>
+<td>dish line, blank notes, deal line</td>
+</tr>
+<tr class="even">
+<td><code>SalesReportTest</code></td>
+<td style="text-align: right;">9</td>
+<td>counts, sales, busiest hour, top five, ratings</td>
+</tr>
+<tr class="odd">
+<td><code>ModelTest</code></td>
+<td style="text-align: right;">10</td>
+<td>helper methods on model classes</td>
+</tr>
+<tr class="even">
+<td><code>SpecificationTest</code>, <code>ContractTest</code></td>
+<td style="text-align: right;">11</td>
+<td>preconditions and postconditions</td>
+</tr>
+<tr class="odd">
+<td><code>BillCalculatorTest</code>, <code>PrepEstimatorTest</code>,
+<code>AllergenMapperTest</code>, <code>FormatTest</code></td>
+<td style="text-align: right;">25</td>
+<td>existing tests for bill, prep time, allergens, formatting</td>
+</tr>
+<tr class="even">
+<td><strong>Total</strong></td>
+<td style="text-align: right;"><strong>128</strong></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="partitions-boundaries-and-both-testing-views">4.2 Partitions,
+boundaries and both testing views</h2>
+<p>For each important method the input partitions and boundary values
+are listed in <code>docs/test-plan.md</code>. For example,
+<code>Cart.add</code> quantity has the valid partition 1 to 20, invalid
+partitions of zero or less and 21 or more, and boundaries 0, 1, 20 and
+21 are all tested. <code>OrderBuilder.build</code> line count is tested
+at 0, 1, 30 and 31.</p>
+<p><strong>Black-box</strong> tests come from the requirements (bill
+maths from the mockup, split rules, order limits and messages, dashboard
+numbers). <strong>White-box</strong> tests exercise every branch:
+<code>OrderLifecycleTest</code> covers every <code>canMoveTo</code>
+branch of every state, and <code>CartTest</code> covers both sides of
+each <code>if</code> in <code>add</code>, <code>changeQty</code>,
+<code>remove</code> and <code>replaceAll</code>. Exceptions are checked
+with <code>assertThrows</code>-style tests, including exact
+messages.</p>
+<h2 id="test-first-evidence">4.3 Test-first evidence</h2>
+<p>The plan lists four test-first pairs (failing test commit followed by
+the commit that makes it pass): order status transitions, bill split
+strategies, <code>OrderBuilder</code> limits and cart file storage. The
+commit hashes are recorded in <code>docs/test-plan.md</code> once
+pushed.</p>
+<h2 id="coverage">4.4 Coverage</h2>
+<p>JaCoCo measures <strong>core-logic line coverage of 93.6 %</strong>
+(574 of 613 lines; the target is 70 %). GUI and Firebase repository
+classes are excluded, as the brief allows for GUI code, and the
+Firestore security rules are tested separately by 13 emulator tests in
+<code>firebase/rules-test</code>. The report is in
+<code>docs/coverage/</code> as HTML, PDF and PNG, and the build fails if
+coverage drops below 70 % (<code>jacocoCoreLogicCheck</code>). Coverage
+only shows what is untested, so quality also depends on the partitions
+and assertions above.</p>
+<h2 id="defect-log">4.5 Defect log</h2>
+<p>Eleven defects (D-01 to D-11) were found by code review, SpotBugs,
+Checkstyle and while writing tests, and are all fixed. The most
+instructive were: silent catch blocks that hid failures (D-01, D-04,
+D-05), shared mutable cart lines that the old code handed to the screen
+(D-02), postconditions written with <code>assert</code>, which Android
+never runs (D-08), and <code>File.renameTo</code> not replacing an
+existing file on Windows (D-09). The log with severities is in
+<code>docs/defects.md</code>.</p>
+<h1 id="phase-c-refactoring-and-quality">5. Phase C: Refactoring and
+quality</h1>
+<p>All tests passed before refactoring started, and the suite was run
+after every step.</p>
+<h2 id="smells-found-and-fixed">5.1 Smells found and fixed</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Smell</th>
+<th>Where</th>
+<th>Technique</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Duplicated code</td>
+<td>19 repository listeners, three duplicated UI blocks</td>
+<td>Extract Class (<code>FirestoreListeners</code> adapter,
+<code>OrderCardActions</code>, <code>OwnerListHeader</code>)</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Long method</td>
+<td><code>GuestViewModel.placeOrder</code> (59 lines),
+<code>DemoDataSeeder.seed</code> (79) and four more</td>
+<td>Method Object with Builder, Extract Method</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Large class</td>
+<td><code>GuestViewModel</code> (566 lines)</td>
+<td>Extract Class (<code>Cart</code>, <code>CartLineFactory</code>,
+<code>CartStore</code>, <code>CartAutoSaver</code>,
+<code>OrderBuilder</code>)</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>If-else chains on type</td>
+<td>bill split in <code>BillCalculator</code>, order status in three
+classes</td>
+<td>Replace Conditional with Polymorphism (Strategy, State)</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Feature envy</td>
+<td><code>DashboardFragment.renderNumbers</code> used <code>Order</code>
+data more than its own</td>
+<td>Move Method into <code>SalesReport</code></td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Magic numbers</td>
+<td>20, 30, 50, 5, 20 000 and others</td>
+<td>Replace with named constants such as <code>Cart.MAX_QTY</code>,
+<code>OrderBuilder.MAX_LINES</code></td>
+</tr>
+</tbody>
+</table>
+<p>A typical before and after, for the dashboard (smell 5):</p>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">// before: a Fragment doing business maths</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> <span class="op">(</span>Order o <span class="op">:</span> weekOrders<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>o<span class="op">.</span><span class="fu">createdAt</span> <span class="op">==</span> <span class="kw">null</span> <span class="op">||</span> <span class="op">!</span>o<span class="op">.</span><span class="fu">isBillable</span><span class="op">())</span> <span class="cf">continue</span><span class="op">;</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    <span class="dt">long</span> t <span class="op">=</span> o<span class="op">.</span><span class="fu">createdAt</span><span class="op">.</span><span class="fu">toDate</span><span class="op">().</span><span class="fu">getTime</span><span class="op">();</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>t <span class="op">&gt;=</span> today<span class="op">)</span> <span class="op">{</span> ordersToday<span class="op">++;</span> salesToday <span class="op">+=</span> o<span class="op">.</span><span class="fu">subtotal</span><span class="op">;</span> <span class="kw">...</span> <span class="op">}</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    <span class="kw">...</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="co">// after: business maths in core, testable without a phone</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>SalesReport report <span class="op">=</span> SalesReport<span class="op">.</span><span class="fu">build</span><span class="op">(</span>weekOrders<span class="op">,</span> <span class="fu">startOfDay</span><span class="op">(</span><span class="dv">0</span><span class="op">).</span><span class="fu">getTime</span><span class="op">(),</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>        <span class="fu">startOfDay</span><span class="op">(-</span><span class="dv">1</span><span class="op">).</span><span class="fu">getTime</span><span class="op">(),</span> <span class="bu">TimeZone</span><span class="op">.</span><span class="fu">getDefault</span><span class="op">());</span></span></code></pre></div>
+<h2 id="before-and-after-metrics">5.2 Before and after metrics</h2>
+<table>
+<colgroup>
+<col style="width: 27%" />
+<col style="width: 36%" />
+<col style="width: 36%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Metric</th>
+<th style="text-align: right;">Before</th>
+<th style="text-align: right;">After</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Checkstyle warnings</td>
+<td style="text-align: right;">332</td>
+<td style="text-align: right;">269</td>
+</tr>
+<tr class="even">
+<td>PMD violations (all rules)</td>
+<td style="text-align: right;">541</td>
+<td style="text-align: right;">514</td>
+</tr>
+<tr class="odd">
+<td>PMD violations excluding the one-line-<code>if</code> brace style
+rule</td>
+<td style="text-align: right;">101</td>
+<td style="text-align: right;">77</td>
+</tr>
+<tr class="even">
+<td>SpotBugs findings</td>
+<td style="text-align: right;">80</td>
+<td style="text-align: right;">76</td>
+</tr>
+<tr class="odd">
+<td>Longest method (lines)</td>
+<td style="text-align: right;">79</td>
+<td style="text-align: right;">49</td>
+</tr>
+<tr class="even">
+<td>Methods longer than 30 lines</td>
+<td style="text-align: right;">35</td>
+<td style="text-align: right;">31</td>
+</tr>
+<tr class="odd">
+<td>Duplicated code blocks (PMD CPD)</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr class="even">
+<td>Copies of the Firestore listener boilerplate</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td>Largest logic class (<code>GuestViewModel</code>, lines)</td>
+<td style="text-align: right;">566</td>
+<td style="text-align: right;">494</td>
+</tr>
+<tr class="even">
+<td>Core-logic line coverage</td>
+<td style="text-align: right;">58.5 %</td>
+<td style="text-align: right;">93.6 %</td>
+</tr>
+<tr class="odd">
+<td>Unit tests</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">128</td>
+</tr>
+</tbody>
+</table>
+<p>The brace-style rule is reported separately because one-line
+<code>if</code> statements are a deliberate style choice of the project
+(recorded in <code>DECISIONS.md</code>). Remaining known smells (a
+15-parameter demo-data helper, two screen set-up methods of 45 to 49
+lines) are listed in the refactoring report with the reason they were
+left. Raw tool output is in <code>docs/quality/before</code> and
+<code>docs/quality/after</code>.</p>
+<h1 id="phase-d-ci-and-release">6. Phase D: CI and release</h1>
+<p><strong>Continuous integration.</strong>
+<code>.github/workflows/build.yml</code> runs on every push and pull
+request. It sets up JDK 17 and the Android SDK, then runs the unit
+tests, the 70 % coverage gate and the debug APK build, and uploads the
+test and coverage reports and the APK as artifacts. The build is red if
+any test fails or coverage falls below 70 %. The build badge is shown at
+the top of the README.</p>
+<p><strong>Release branch and version.</strong> The release is cut on
+branch <code>release/1.0.0</code>, which accepts bug fixes only, and
+tagged <code>v1.0.0</code> with semantic versioning
+(MAJOR.MINOR.PATCH).</p>
+<p><strong>Deliverable.</strong> Because DineLink is an Android
+application, the runnable artifact is the installable
+<strong>APK</strong> (<code>DineLink-1.0.0.apk</code>), attached to the
+GitHub Release, instead of a <code>java -jar</code> file. It is
+installed with <code>adb install</code> or by opening the file on an
+Android 7.0+ phone. The same step the brief asks for, testing on another
+computer, is done by installing the APK on a second phone.</p>
+<p><strong>Release notes.</strong> <code>CHANGELOG.md</code> and the
+GitHub Release page list new features, changed behaviour, fixed bugs,
+known issues (notifications only arrive while the app is open, because
+server push needs a paid Firebase plan) and run instructions.</p>
+<h1 id="phase-e-documentation-and-demo">7. Phase E: Documentation and
+demo</h1>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Item</th>
+<th>Location</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>README with features, setup, run, data format, team, badge</td>
+<td><code>README.md</code></td>
+</tr>
+<tr class="even">
+<td>Javadoc for all classes (147 classes, 3 modules)</td>
+<td><code>docs/javadoc/index.html</code></td>
+</tr>
+<tr class="odd">
+<td>One-page user guide</td>
+<td><code>docs/user-guide.md</code></td>
+</tr>
+<tr class="even">
+<td>Step-by-step setup from Android Studio to a full demo</td>
+<td><code>HOW_TO_RUN.md</code></td>
+</tr>
+<tr class="odd">
+<td>Viva study notes</td>
+<td><code>VIVA_NOTES.md</code>,
+<code>docs/viva-preparation.md</code></td>
+</tr>
+<tr class="even">
+<td>Demo script (10 to 12 minutes)</td>
+<td><code>docs/demo-script.md</code></td>
+</tr>
+</tbody>
+</table>
+<h1 id="lessons-learned">8. Lessons learned</h1>
+<ul>
+<li><strong>Write the specification into the code.</strong> Writing
+preconditions and postconditions made the contract of
+<code>computeBill</code> and <code>Cart.add</code> explicit, and the
+tests then wrote themselves from the partitions.</li>
+<li><strong>Test what the platform really runs.</strong>
+<code>assert</code> looked right but Android never runs it, so the
+postconditions would have been silent in the installed app.
+<code>Contract.ensure</code> fixed that, and the same lesson applied to
+<code>File.renameTo</code> on Windows.</li>
+<li><strong>Pull logic out of the screens.</strong> Moving cart, order
+and dashboard code from ViewModels and Fragments into plain Java classes
+in <code>core</code> is what made coverage jump from 58.5 % to 93.6
+%.</li>
+<li><strong>A pattern must remove a problem.</strong> The Adapter
+removed 19 copies of the same code and State removed three scattered
+if-chains. Patterns that remove nothing were left out.</li>
+<li><strong>Concurrency needs a story you can tell.</strong> Snapshots,
+one writer thread and an atomic “latest” reference are simple enough to
+explain in one minute, which matters in a viva.</li>
+<li><strong>Measure before you refactor.</strong> Taking the Checkstyle,
+PMD and SpotBugs reports first meant every claim of improvement has a
+number behind it, including the metrics that barely moved.</li>
+<li><strong>Start CI and the release early.</strong> Run the pipeline
+from the first week, and test the APK on another phone before the last
+two days.</li>
+</ul>
+<h1 id="limitations-and-future-scope">9. Limitations and future
+scope</h1>
+<p>Notifications work only while the app is open. Payments are recorded,
+never processed. The AI menu assistant, voice or chat ordering, AI
+review insights and menu translation are planned but not built. Android
+UI classes and the Firestore repositories are covered by the
+security-rules tests and manual testing rather than by JaCoCo.</p>
+<h1 id="appendix-deliverables-map">Appendix: deliverables map</h1>
+<p>See <code>docs/deliverables-checklist.md</code> for all 18 items of
+the brief, each with its file location and status.</p>
+</body>
+</html>

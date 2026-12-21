@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>DECISIONS.md</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<nav class="top"><a href="index.html">&larr; All documents</a></nav>
+<header id="title-block-header">
+<h1 class="title">DECISIONS.md</h1>
+</header>
+<h1 id="decisionsmd">DECISIONS.md</h1>
+<p>Every place where the specification left room, the simplest option
+was picked and written down here.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Date</th>
+<th>Decision</th>
+<th>Reasoning</th>
+<th>Alternatives considered</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>2026-12-01</td>
+<td>Tax is charged on subtotal + service charge, not subtotal alone</td>
+<td>Matches common PKR receipt practice; the brief didn't fix an
+order</td>
+<td>Tax on subtotal only</td>
+</tr>
+<tr class="even">
+<td>2026-12-01</td>
+<td><code>KITCHEN_PARALLELISM = 3</code> in
+<code>PrepEstimator</code></td>
+<td>Simple constant good enough for a single-kitchen demo</td>
+<td>Per-station parallelism config in
+<code>config/restaurant</code></td>
+</tr>
+<tr class="odd">
+<td>2026-12-04</td>
+<td>No Navigation component, no Hilt/Dagger, no Room. Screens are
+swapped with <code>FragmentManager.replace()</code> and the back
+stack</td>
+<td>Fewer libraries and less "magic" for a student to explain in a
+viva</td>
+<td>Jetpack Navigation with a nav graph; dependency injection</td>
+</tr>
+<tr class="even">
+<td>2026-12-04</td>
+<td>Plain <code>RecyclerView.Adapter</code> classes, no
+ListAdapter/DiffUtil or Paging</td>
+<td>Lists are small (one restaurant);
+<code>notifyDataSetChanged()</code> is easy to read</td>
+<td>ListAdapter with DiffUtil</td>
+</tr>
+<tr class="odd">
+<td>2026-12-04</td>
+<td>Model classes use public fields; writes to Firestore use
+<code>Map</code>s</td>
+<td>Firestore maps public fields directly; Maps make it obvious which
+fields each write touches</td>
+<td>Getters/setters on every model; <code>set(object)</code> writes</td>
+</tr>
+<tr class="even">
+<td>2026-12-04</td>
+<td>Sorting of small lists (orders, calls, staff) is done on the
+phone</td>
+<td>Fewer composite indexes to create; lists are tiny</td>
+<td>One Firestore index per sort order</td>
+</tr>
+<tr class="odd">
+<td>2026-12-04</td>
+<td>Screen texts are written in the layouts/code, not in
+<code>strings.xml</code></td>
+<td>Easier to read next to the code for a class project</td>
+<td>Full <code>strings.xml</code> extraction for translation</td>
+</tr>
+<tr class="even">
+<td>2026-12-04</td>
+<td>Headings use the system <code>serif</code> font</td>
+<td>Closest to the mockups' serif headings without bundling a font
+file</td>
+<td>Downloadable Google Fonts</td>
+</tr>
+<tr class="odd">
+<td>2026-12-04</td>
+<td>Demo dish photos are bundled in <code>res/drawable-nodpi</code>;
+<code>imageUrl</code> is either an <code>https://</code> link (loaded
+with Picasso) or a drawable name such as <code>dish_karahi</code></td>
+<td>Demo works offline and needs no paid Storage bucket</td>
+<td>Firebase Storage uploads (needs billing on new projects)</td>
+</tr>
+<tr class="even">
+<td>2026-12-04</td>
+<td>Owner Settings has a "Load demo data" button (Dera Kitchen: 6
+categories, 15 dishes, 12 tables, 3 deals)</td>
+<td>A teacher can see a full restaurant in one tap</td>
+<td>Importing a JSON file with the Firebase CLI</td>
+</tr>
+<tr class="odd">
+<td>2026-12-04</td>
+<td>A deal goes into the cart as one line (<code>itemId</code> =
+<code>deal:&lt;id&gt;</code>) at the deal price; its dishes are written
+in the line's note for the kitchen</td>
+<td>The bill shows the saving clearly and the deal price cannot be split
+wrongly between dishes</td>
+<td>One cart line per dish with a share of the discount</td>
+</tr>
+<tr class="even">
+<td>2026-12-04</td>
+<td>The floor-map "Billing" colour comes from bills with status
+<code>payment_requested</code> for the table's session</td>
+<td>No extra table field to keep in sync</td>
+<td>A <code>billing</code> status written on the table</td>
+</tr>
+<tr class="odd">
+<td>2026-12-04</td>
+<td>Sessions also store <code>openedByName</code> and
+<code>seats</code>; a closed session stores <code>closeReason</code>
+(<code>paid</code>, <code>walk_out</code>, <code>comped</code>,
+<code>other</code>) and a note</td>
+<td>The Session tab and the owner need them; the spec listed no field
+for a close without payment</td>
+<td>Only <code>status</code></td>
+</tr>
+<tr class="even">
+<td>2026-12-04</td>
+<td>The prep-time estimate is calculated once, when the waiter accepts
+the order</td>
+<td>The queue at that moment is what matters; no background job is
+needed</td>
+<td>Re-calculating on every kitchen change</td>
+</tr>
+<tr class="odd">
+<td>2026-12-04</td>
+<td>F-22 Menu translation (Could) is not built</td>
+<td>ML Kit on-device models are large downloads and the dish names are
+already English</td>
+<td>ML Kit Translate for Urdu</td>
+</tr>
+<tr class="even">
+<td>2026-12-04</td>
+<td>Edge-to-edge layout with window insets applied to the root
+views</td>
+<td>Required by <code>targetSdk 36</code> (Android 15+ always draws
+edge-to-edge)</td>
+<td>Opting out (no longer allowed)</td>
+</tr>
+<tr class="odd">
+<td>2026-12-04</td>
+<td>Money is formatted with <code>Locale.US</code> as
+<code>Rs 1,450</code> and whole rupees only</td>
+<td>Same digits and separators on every phone; PKR has no paisa in
+practice</td>
+<td>Device locale formatting</td>
+</tr>
+<tr class="even">
+<td>2026-12-04</td>
+<td>The QR hosting address is one <code>HOSTING_HOST</code> value in
+<code>app/build.gradle</code></td>
+<td>One place to change it for the student's own Firebase project</td>
+<td>Reading it from Firestore at runtime</td>
+</tr>
+<tr class="odd">
+<td>2026-12-04</td>
+<td>A placeholder <code>google-services.json</code> ships with the
+project</td>
+<td>The first Gradle sync works before Firebase is set up</td>
+<td>Failing sync until the real file is added</td>
+</tr>
+<tr class="even">
+<td>2026-12-04</td>
+<td>Release builds are signed with the debug key</td>
+<td>The APK installs anywhere for a class demo; replace before
+publishing</td>
+<td>A generated keystore in the project (unsafe to share)</td>
+</tr>
+<tr class="odd">
+<td>2026-12-04</td>
+<td>On phones the kitchen board shows one column at a time with a
+toggle; tablets (<code>sw600dp</code>) show all three</td>
+<td>Three columns do not fit a phone screen</td>
+<td>Horizontal scrolling</td>
+</tr>
+<tr class="even">
+<td>2026-12-04</td>
+<td>"Print all" QR codes is one multi-page print job (save as PDF from
+the print screen)</td>
+<td>Uses Android's built-in print system, no PDF library needed</td>
+<td>iText or a PDF library</td>
+</tr>
+<tr class="odd">
+<td>2026-12-04</td>
+<td>Dashboard "Sales today" shows the bill totals including tax and
+service; best sellers and rating use the last 7 days</td>
+<td>Matches the mockup labels ("after tax and service", "this
+week")</td>
+<td>Calendar-month figures</td>
+</tr>
+<tr class="even">
+<td>2026-12-04</td>
+<td><code>Bill</code> keeps its document id in <code>id</code> and the
+session in a separate <code>sessionId</code> field</td>
+<td>A <code>@DocumentId</code> field must not also be written as data,
+which would crash the reader</td>
+<td>Using the session id as the bill id field</td>
+</tr>
+<tr class="odd">
+<td>2026-12-04</td>
+<td>The owner role is set once by hand in the Firebase console; after
+that the owner approves staff in the app</td>
+<td>Rules forbid anyone from making themselves owner; this is the
+simplest safe bootstrap</td>
+<td>A Cloud Function (needs the paid Blaze plan)</td>
+</tr>
+<tr class="even">
+<td>2026-12-08</td>
+<td>The project is split into three Gradle modules: <code>core</code>
+(Android library), <code>guest</code> (app) and <code>staff</code>
+(app), instead of one <code>app</code> module with <code>guest</code> /
+<code>staff</code> product flavors</td>
+<td>Each app now has its own folder, manifest, <code>build.gradle</code>
+and <code>google-services.json</code>, so nothing is hidden in
+<code>src/guest</code> or <code>src/staff</code>; the shared code in
+<code>core</code> is easy to find. <strong>This replaces the
+single-module flavor layout of spec Section 3</strong></td>
+<td>Keeping product flavors in one <code>app</code> module (the spec
+layout)</td>
+</tr>
+<tr class="odd">
+<td>2026-12-08</td>
+<td><code>android.nonTransitiveRClass=false</code> in
+<code>gradle.properties</code></td>
+<td><code>guest</code> and <code>staff</code> use the shared colours,
+drawables and styles of <code>core</code> as <code>R.color...</code>,
+<code>R.drawable...</code>; with the transitive R class that works
+without touching 29 files</td>
+<td>Keep it <code>true</code> and write
+<code>com.dinelink.core.R.color...</code> for every shared resource</td>
+</tr>
+<tr class="even">
+<td>2026-12-08</td>
+<td>The Firebase hosting address is one <code>hostingHost</code> value
+in <code>gradle.properties</code>, used by both apps</td>
+<td>One place to change it; it replaces the <code>HOSTING_HOST</code>
+value in <code>app/build.gradle</code>. This also fixed the guest App
+Link host, which had been left as <code>.web.app</code></td>
+<td>One value per app</td>
+</tr>
+<tr class="odd">
+<td>2026-12-08</td>
+<td><code>app_name</code> is a normal string resource in each app module
+(<code>guest/src/main/res/values/strings.xml</code>, same for
+<code>staff</code>)</td>
+<td>There are no product flavors any more, so <code>resValue</code> is
+not needed</td>
+<td>Keep <code>resValue</code> in each <code>build.gradle</code></td>
+</tr>
+<tr class="even">
+<td>2026-12-08</td>
+<td>R8 keep rules for the Firestore model classes live in
+<code>core/consumer-rules.pro</code> (and still in each app's
+<code>proguard-rules.pro</code>)</td>
+<td>The library protects its own model classes in every app that uses
+it</td>
+<td>Only in the app modules</td>
+</tr>
+<tr class="odd">
+<td>2026-12-13</td>
+<td>The guest and staff apps are merged into one app
+(<code>com.dinelink.guest</code>); <code>staff</code> became an Android
+library packaged into it. A Welcome screen offers Guest, Customer sign
+in and Staff sign in, and the choice is remembered
+(<code>Prefs.MODE</code>)</td>
+<td>One install for everyone; staff keep their own screens and approval
+flow. QR links skip the Welcome screen. New <code>customer</code> role
+for members</td>
+<td>Two apps; a single module with role switching only</td>
+</tr>
+<tr class="even">
+<td>2026-12-14</td>
+<td>AI features (menu assistant, voice/chat ordering, review insights)
+removed and moved to <strong>Future scope</strong></td>
+<td>Keeps the project small and easy to explain in the viva</td>
+<td>Keeping Firebase AI Logic (Gemini)</td>
+</tr>
+<tr class="odd">
+<td>2026-12-14</td>
+<td>Repositories are plain classes with <code>static</code> methods that
+call <code>FirebaseFirestore.getInstance()</code> directly; the
+<code>ServiceLocator</code> and <code>Fs</code> helper classes were
+removed</td>
+<td>A beginner can read one method and see the exact collection, query
+and write</td>
+<td>A service locator or dependency injection</td>
+</tr>
+<tr class="even">
+<td>2026-12-14</td>
+<td>Wi-Fi card keeps only the <strong>Copy</strong> button; one-tap
+<strong>Connect</strong> was removed</td>
+<td>Simpler, no extra permission
+(<code>CHANGE_NETWORK_STATE</code>)</td>
+<td>Android 10+ <code>WifiNetworkSpecifier</code> connect</td>
+</tr>
+<tr class="odd">
+<td>2026-12-14</td>
+<td>Tapping a deal card opens <code>DealDetailBottomSheet</code>
+(dishes, prices, savings, Add to cart)</td>
+<td>Guests can see what a deal contains before adding it</td>
+<td>Only the Add button</td>
+</tr>
+<tr class="even">
+<td>2026-12-14</td>
+<td>Every screen has a back arrow; the owner toolbar shows the hamburger
+on main pages and a back arrow on sub-pages</td>
+<td>Users can always go back</td>
+<td>Relying on the phone's back button only</td>
+</tr>
+<tr class="odd">
+<td>2026-12-19</td>
+<td>SE321 refactor: six design patterns (Builder, Factory, Adapter,
+Strategy, State, Observer), each replacing duplicated or if-chain code.
+See <code>docs/patterns.md</code></td>
+<td>The brief asks for at least one creational, one structural and one
+behavioral pattern, each solving a real problem</td>
+<td>Adding patterns that solve nothing</td>
+</tr>
+<tr class="even">
+<td>2026-12-19</td>
+<td>Postconditions and invariants use <code>Contract.ensure(...)</code>
+instead of <code>assert</code></td>
+<td>Android never turns assertions on in the app, so <code>assert</code>
+would only run in unit tests</td>
+<td>Plain <code>assert</code> (the brief's example)</td>
+</tr>
+<tr class="odd">
+<td>2026-12-19</td>
+<td>Logging uses <code>java.util.logging</code></td>
+<td>The brief asks for java.util.logging or SLF4J; JUL needs no extra
+library and shows up in Logcat</td>
+<td>SLF4J + an Android binding</td>
+</tr>
+<tr class="even">
+<td>2026-12-19</td>
+<td>The cart moved from SharedPreferences to <code>cart.json</code>,
+written by one background thread</td>
+<td>The brief asks for file I/O and a concurrent feature; disk writes
+leave the UI thread</td>
+<td>Keep SharedPreferences</td>
+</tr>
+<tr class="odd">
+<td>2026-12-19</td>
+<td>One-line <code>if</code> statements without braces are kept</td>
+<td>The project's readable short style; the PMD brace rule is reported
+separately in the refactoring report</td>
+<td>Add braces everywhere</td>
+</tr>
+</tbody>
+</table>
+</body>
+</html>

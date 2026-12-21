@@ -1,0 +1,85 @@
+Found a 10 line (76 tokens) duplication in the following files: 
+Starting at line 48 of staff/src/main/java/com/dinelink/staff/CallsFragment.java
+Starting at line 34 of staff/src/main/java/com/dinelink/staff/OrderQueueFragment.java
+
+    @Nullable
+    @Override
+    public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle s) {
+        b = FragmentStaffListBinding.inflate(inflater, container, false);
+        return b.getRoot();
+    }
+
+    @Override
+    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+        vm = new ViewModelProvider(requireActivity()).get(WaiterViewModel.class);
+
+=====================================================================
+Found a 8 line (71 tokens) duplication in the following files: 
+Starting at line 63 of guest/src/main/java/com/dinelink/guest/DealDetailBottomSheet.java
+Starting at line 61 of guest/src/main/java/com/dinelink/guest/ItemDetailBottomSheet.java
+
+            FrameLayout sheet = dialog.findViewById(com.google.android.material.R.id.design_bottom_sheet);
+            if (sheet != null) BottomSheetBehavior.from(sheet).setState(BottomSheetBehavior.STATE_EXPANDED);
+        }
+    }
+
+    @Override
+    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+        vm = new ViewModelProvider(requireActivity()).get(GuestViewModel.class);
+
+=====================================================================
+Found a 10 line (70 tokens) duplication in the following files: 
+Starting at line 41 of guest/src/main/java/com/dinelink/guest/AccountFragment.java
+Starting at line 62 of guest/src/main/java/com/dinelink/guest/BillFragment.java
+Starting at line 50 of guest/src/main/java/com/dinelink/guest/OrdersFragment.java
+
+        b = FragmentAccountBinding.inflate(inflater, container, false);
+        return b.getRoot();
+    }
+
+    @Override
+    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+        // Back arrow: return to the Menu tab
+        b.backButton.setOnClickListener(v -> ((GuestMainActivity) requireActivity()).backToMenuTab());
+
+        vm = new ViewModelProvider(requireActivity()).get(GuestViewModel.class);
+
+=====================================================================
+Found a 12 line (68 tokens) duplication in the following files: 
+Starting at line 40 of staff/src/main/java/com/dinelink/staff/DealsFragment.java
+Starting at line 30 of staff/src/main/java/com/dinelink/staff/QrCodesFragment.java
+Starting at line 39 of staff/src/main/java/com/dinelink/staff/StaffManagementFragment.java
+Starting at line 36 of staff/src/main/java/com/dinelink/staff/TablesFragment.java
+
+    private final DealAdapter adapter = new DealAdapter();
+
+    @Nullable
+    @Override
+    public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle s) {
+        b = FragmentOwnerListBinding.inflate(inflater, container, false);
+        return b.getRoot();
+    }
+
+    @Override
+    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+        b.title.setText("Deals");
+
+=====================================================================
+Found a 10 line (66 tokens) duplication in the following files: 
+Starting at line 40 of staff/src/main/java/com/dinelink/staff/CategoryManagementFragment.java
+Starting at line 42 of staff/src/main/java/com/dinelink/staff/DealsFragment.java
+Starting at line 32 of staff/src/main/java/com/dinelink/staff/QrCodesFragment.java
+Starting at line 41 of staff/src/main/java/com/dinelink/staff/StaffManagementFragment.java
+Starting at line 38 of staff/src/main/java/com/dinelink/staff/TablesFragment.java
+
+    @Nullable
+    @Override
+    public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle s) {
+        b = FragmentOwnerListBinding.inflate(inflater, container, false);
+        return b.getRoot();
+    }
+
+    @Override
+    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+        b.title.setText("Categories");
+

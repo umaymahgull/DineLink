@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>DiningTable.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">core</a> &gt; <a href="index.source.html" class="el_package">com.dinelink.core.model</a> &gt; <span class="el_source">DiningTable.java</span></div><h1>DiningTable.java</h1><pre class="source lang-java linenums">package com.dinelink.core.model;
+
+import com.google.firebase.Timestamp;
+import com.google.firebase.firestore.DocumentId;
+import com.google.firebase.firestore.Exclude;
+
+/** tables/{tableId} - document id like &quot;T04&quot;. Called DiningTable because &quot;Table&quot; is too generic. */
+public class DiningTable {
+    @DocumentId public String id;
+    public int number;
+    public String label;
+    public int seats;
+<span class="fc" id="L13">    public String status = TableStatus.CLOSED;</span>
+    public String sessionId;
+    public Timestamp openedAt;
+    public boolean requirePin;
+
+<span class="fc" id="L18">    public DiningTable() { }</span>
+
+    @Exclude
+    public boolean isOpen() {
+<span class="fc bfc" id="L22" title="All 4 branches covered.">        return TableStatus.OPEN.equals(status) &amp;&amp; sessionId != null;</span>
+    }
+
+    /** &quot;T4&quot; -&gt; table id helper: 4 -&gt; &quot;T04&quot;. */
+    public static String idForNumber(int number) {
+<span class="fc" id="L27">        return String.format(java.util.Locale.US, &quot;T%02d&quot;, number);</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

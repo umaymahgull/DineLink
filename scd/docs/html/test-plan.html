@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Test plan</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<nav class="top"><a href="index.html">&larr; All documents</a></nav>
+<header id="title-block-header">
+<h1 class="title">Test plan</h1>
+</header>
+<h1 id="test-plan">Test plan</h1>
+<p><strong>Framework:</strong> JUnit 4.13.2. Tests live in
+<code>core/src/test/java</code>, in the same packages as the main code.
+<strong>Run:</strong> <code>./gradlew :core:testDebugUnitTest</code> (or
+right-click <code>core/src/test/java</code> → <em>Run 'Tests'</em> in
+Android Studio). <strong>Coverage:</strong>
+<code>./gradlew :core:jacocoCoreLogicReport</code> →
+<code>core/build/reports/jacoco/coreLogic/html/index.html</code>.
+<strong>Firestore rules:</strong> 13 extra tests in
+<code>firebase/rules-test</code> (run against the Firebase emulator, see
+HOW_TO_RUN.md).</p>
+<h2 id="summary">Summary</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Test class</th>
+<th>Tests</th>
+<th>What it covers</th>
+<th>View</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>order.OrderLifecycleTest</code></td>
+<td>12</td>
+<td>every allowed and refused status change, end states, unknown
+status</td>
+<td>white-box (every arrow) + black-box</td>
+</tr>
+<tr class="even">
+<td><code>order.OrderBuilderTest</code></td>
+<td>12</td>
+<td>line-count partitions, unavailable dish or deal, missing steps,
+field copying</td>
+<td>black-box + boundaries</td>
+</tr>
+<tr class="odd">
+<td><code>bill.SplitStrategyTest</code></td>
+<td>15</td>
+<td>the three strategies, the factory, rounding remainders, zero
+totals</td>
+<td>partitions + boundaries</td>
+</tr>
+<tr class="even">
+<td><code>cart.CartTest</code></td>
+<td>20</td>
+<td>add / merge / cap, change quantity, remove, observers, read-only
+snapshot, <strong>8-thread concurrency</strong></td>
+<td>partitions + boundaries + white-box</td>
+</tr>
+<tr class="odd">
+<td><code>cart.CartStoreTest</code></td>
+<td>6</td>
+<td>file round trip, replace, missing file, broken JSON, unwritable
+folder, old format</td>
+<td>exceptions + I/O</td>
+</tr>
+<tr class="even">
+<td><code>cart.CartAutoSaverTest</code></td>
+<td>4</td>
+<td>background save, latest wins, shutdown, failing disk</td>
+<td>concurrency</td>
+</tr>
+<tr class="odd">
+<td><code>cart.CartLineFactoryTest</code></td>
+<td>4</td>
+<td>dish line with size, blank notes, deal line,
+<code>isDeal</code></td>
+<td>black-box</td>
+</tr>
+<tr class="even">
+<td><code>report.SalesReportTest</code></td>
+<td>9</td>
+<td>today / yesterday counts, sales, busiest hour, top 5, ratings</td>
+<td>black-box + boundaries</td>
+</tr>
+<tr class="odd">
+<td><code>model.ModelTest</code></td>
+<td>10</td>
+<td>helper methods on <code>Order</code>, <code>MenuItem</code>,
+<code>AppUser</code>, <code>DiningTable</code>,
+<code>CartLine</code></td>
+<td>black-box</td>
+</tr>
+<tr class="even">
+<td><code>util.SpecificationTest</code></td>
+<td>9</td>
+<td>preconditions and postconditions of <code>computeBill</code> and
+<code>computeRunningAverage</code></td>
+<td>exceptions + boundaries</td>
+</tr>
+<tr class="odd">
+<td><code>util.ContractTest</code></td>
+<td>2</td>
+<td><code>Contract.ensure</code> passes and fails</td>
+<td>white-box</td>
+</tr>
+<tr class="even">
+<td><code>util.BillCalculatorTest</code> <em>(existing)</em></td>
+<td>10</td>
+<td>bill maths from the mockup</td>
+<td>black-box</td>
+</tr>
+<tr class="odd">
+<td><code>util.PrepEstimatorTest</code> <em>(existing)</em></td>
+<td>6</td>
+<td>ready-time estimate</td>
+<td>black-box</td>
+</tr>
+<tr class="even">
+<td><code>util.AllergenMapperTest</code> <em>(existing)</em></td>
+<td>5</td>
+<td>allergen guessing</td>
+<td>black-box</td>
+</tr>
+<tr class="odd">
+<td><code>util.FormatTest</code> <em>(existing)</em></td>
+<td>4</td>
+<td>money and time formatting</td>
+<td>black-box</td>
+</tr>
+<tr class="even">
+<td><strong>Total</strong></td>
+<td><strong>128</strong></td>
+<td>all passing</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Test names follow <code>method_condition_expectedResult</code>. Every
+test asserts on a result, and no test depends on another test or on the
+order they run in (each one makes its own objects; files go in a JUnit
+<code>TemporaryFolder</code>).</p>
+<h2 id="input-partitions-and-boundary-values">Input partitions and
+boundary values</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Method</th>
+<th>Input</th>
+<th>Valid partition</th>
+<th>Invalid partition</th>
+<th>Boundary values tested</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>Cart.add</code></td>
+<td><code>line.qty</code></td>
+<td>1 – 20</td>
+<td>≤ 0, ≥ 21, <code>null</code> line</td>
+<td>0, 1, 20, 21</td>
+</tr>
+<tr class="even">
+<td><code>Cart.add</code> (merge)</td>
+<td>existing + new qty</td>
+<td>sum ≤ 20</td>
+<td>sum &gt; 20 (capped, not an error)</td>
+<td>15 + 10 → 20</td>
+</tr>
+<tr class="odd">
+<td><code>Cart.changeQty</code></td>
+<td>resulting qty</td>
+<td>1 – 20</td>
+<td>≤ 0 (row removed), &gt; 20 (stays 20)</td>
+<td>1 → 0, 20 → 21</td>
+</tr>
+<tr class="even">
+<td><code>Cart.changeQty</code> / <code>remove</code></td>
+<td>index</td>
+<td>0 … size−1</td>
+<td>−1, ≥ size (ignored)</td>
+<td>−1, 5 on a 1-line cart</td>
+</tr>
+<tr class="odd">
+<td><code>OrderBuilder.build</code></td>
+<td>number of lines</td>
+<td>1 – 30</td>
+<td>0, &gt; 30</td>
+<td>0, 1, 30, 31</td>
+</tr>
+<tr class="even">
+<td><code>OrderBuilder.build</code></td>
+<td>dish / deal</td>
+<td>available / active</td>
+<td>sold out / inactive</td>
+<td>one bad line among good ones</td>
+</tr>
+<tr class="odd">
+<td><code>EqualSplit.split</code></td>
+<td>people</td>
+<td>≥ 1</td>
+<td>≤ 0 (treated as 1)</td>
+<td>−3, 0, 1, 3</td>
+</tr>
+<tr class="even">
+<td><code>EqualSplit.split</code></td>
+<td>total</td>
+<td>≥ 0</td>
+<td>(n/a)</td>
+<td>0, 1 (fewer rupees than people), 1000 (even), 1001 (remainder)</td>
+</tr>
+<tr class="odd">
+<td><code>ByPersonSplit.split</code></td>
+<td>members</td>
+<td>1 +</td>
+<td><code>null</code> / empty (falls back to whole)</td>
+<td>1 member, 3 equal members (remainder to last)</td>
+</tr>
+<tr class="even">
+<td><code>computeBill</code></td>
+<td><code>tipPercent</code></td>
+<td>≥ 0</td>
+<td>&lt; 0</td>
+<td>−1, 0</td>
+</tr>
+<tr class="odd">
+<td><code>computeBill</code></td>
+<td><code>customTipAmount</code></td>
+<td>−1 (use %), ≥ 0</td>
+<td>≤ −2</td>
+<td>−2, −1, 0</td>
+</tr>
+<tr class="even">
+<td><code>computeRunningAverage</code></td>
+<td><code>actualSeconds</code></td>
+<td>≥ 1</td>
+<td>≤ 0</td>
+<td>−5, 0, 1</td>
+</tr>
+<tr class="odd">
+<td><code>OrderLifecycle.requireTransition</code></td>
+<td>(from, to)</td>
+<td>the 7 arrows of the status flow</td>
+<td>every other pair, <code>null</code></td>
+<td>each end state × every status</td>
+</tr>
+<tr class="even">
+<td><code>SalesReport.build</code></td>
+<td>order time</td>
+<td>today / yesterday / earlier</td>
+<td>not saved yet (<code>createdAt == null</code>)</td>
+<td>midnight today, 1 ms after</td>
+</tr>
+</tbody>
+</table>
+<h2 id="black-box-and-white-box">Black-box and white-box</h2>
+<ul>
+<li><strong>Black-box (from the requirements):</strong> the bill maths
+from the mockup, split rules, order limits and messages, dashboard
+numbers, cart behaviour as the guest sees it.</li>
+<li><strong>White-box (from the code):</strong>
+<code>OrderLifecycleTest</code> covers every <code>canMoveTo</code>
+branch of every state. <code>CartTest</code> covers both sides of every
+<code>if</code> in <code>add</code>, <code>changeQty</code>,
+<code>remove</code> and <code>replaceAll</code> (JaCoCo branch coverage
+for <code>cart</code> is 82 % and for <code>order</code> 95 %).
+<code>CartStoreTest</code> covers the missing-file, broken-file and
+rename branches.</li>
+</ul>
+<h2 id="exceptions-and-specifications-tested">Exceptions and
+specifications tested</h2>
+<ul>
+<li><code>OrderValidationException</code>: empty, too many lines,
+sold-out dish, inactive deal (exact messages checked).</li>
+<li><code>IllegalOrderTransitionException</code>: illegal moves,
+<code>null</code> status; <code>getFrom()</code> and
+<code>getTo()</code> checked.</li>
+<li><code>CartStorageException</code>: broken JSON, unwritable
+folder.</li>
+<li><code>IllegalArgumentException</code> (preconditions):
+<code>computeBill</code>, <code>computeRunningAverage</code>,
+<code>Cart.add</code>.</li>
+<li><code>IllegalStateException</code>: <code>OrderBuilder</code> with a
+skipped step; <code>Contract.ensure(false, …)</code>.</li>
+</ul>
+<h2 id="test-first-evidence-git">Test-first evidence (Git)</h2>
+<p>The brief needs the Git history to show a failing test committed
+<strong>before</strong> the code that makes it pass, for at least three
+examples. That history has to come from your own commits. Suggested
+order, one pair of commits per item:</p>
+<ol type="1">
+<li><code>test: add failing tests for order status transitions</code>
+(<code>OrderLifecycleTest</code>) →
+<code>feat: add OrderState / OrderLifecycle</code></li>
+<li><code>test: add failing tests for bill split strategies</code>
+(<code>SplitStrategyTest</code>) →
+<code>refactor: replace split if-chain with SplitStrategy</code></li>
+<li><code>test: add failing tests for OrderBuilder limits</code>
+(<code>OrderBuilderTest</code>) →
+<code>feat: build orders with OrderBuilder</code></li>
+<li><code>test: add failing tests for cart file storage</code>
+(<code>CartStoreTest</code>) →
+<code>feat: save cart to cart.json</code></li>
+</ol>
+<p>List the commit hashes here once they are pushed:</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Test commit</th>
+<th>Code commit</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</body>
+</html>

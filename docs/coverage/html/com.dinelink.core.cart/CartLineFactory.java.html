@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>CartLineFactory.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">core</a> &gt; <a href="index.source.html" class="el_package">com.dinelink.core.cart</a> &gt; <span class="el_source">CartLineFactory.java</span></div><h1>CartLineFactory.java</h1><pre class="source lang-java linenums">package com.dinelink.core.cart;
+
+import com.dinelink.core.model.CartLine;
+import com.dinelink.core.model.Deal;
+import com.dinelink.core.model.DealItem;
+import com.dinelink.core.model.MenuItem;
+import com.dinelink.core.model.Station;
+
+import java.util.function.Function;
+
+/**
+ * FACTORY: the one place that knows how to create a {@link CartLine}.
+ * A line can come from a dish (with a size and a note) or from a deal (one line at the deal price,
+ * with the deal's dishes written in the note for the kitchen). Callers just ask for a line and do
+ * not need to know these rules.
+ */
+public final class CartLineFactory {
+
+    /** Cart lines for deals use this prefix in {@code itemId}, e.g. &quot;deal:abc123&quot;. */
+    public static final String DEAL_PREFIX = &quot;deal:&quot;;
+    /** How the line was added to the cart (the only source in this version). */
+    public static final String SOURCE_MANUAL = &quot;manual&quot;;
+
+    private CartLineFactory() { }
+
+    /**
+     * Builds a cart line for one dish.
+     *
+     * @param item      the dish
+     * @param sizeName  chosen size, or null for one-size dishes
+     * @param sizeDelta price change of that size (e.g. -500 for &quot;Half&quot;)
+     * @param qty       how many
+     * @param notes     guest's note for the kitchen; blank means none
+     * @param source    how it was added (usually {@link #SOURCE_MANUAL})
+     * @return a new line whose unit price already includes the size change
+     */
+    public static CartLine fromMenuItem(MenuItem item, String sizeName, int sizeDelta, int qty,
+                                        String notes, String source) {
+<span class="fc" id="L39">        CartLine l = new CartLine();</span>
+<span class="fc" id="L40">        l.itemId = item.id;</span>
+<span class="fc" id="L41">        l.name = item.name;</span>
+<span class="fc" id="L42">        l.unitPrice = item.price + sizeDelta;</span>
+<span class="fc" id="L43">        l.qty = qty;</span>
+<span class="fc" id="L44">        l.sizeName = sizeName;</span>
+<span class="fc" id="L45">        l.spiceLevel = item.spiceLevel;</span>
+<span class="fc" id="L46">        l.notes = blankToNull(notes);</span>
+<span class="fc" id="L47">        l.station = item.station;</span>
+<span class="fc" id="L48">        l.imageUrl = item.imageUrl;</span>
+<span class="fc" id="L49">        l.source = source;</span>
+<span class="fc" id="L50">        return l;</span>
+    }
+
+    /**
+     * Builds the single cart line for a deal.
+     *
+     * @param deal   the deal
+     * @param lookup finds a dish by id so its name can go in the note (may return null)
+     * @return one line at the deal price, quantity 1, note like &quot;2x Naan, 1x Karahi&quot;
+     */
+    public static CartLine fromDeal(Deal deal, Function&lt;String, MenuItem&gt; lookup) {
+<span class="fc" id="L61">        StringBuilder note = new StringBuilder();</span>
+<span class="fc bfc" id="L62" title="All 2 branches covered.">        for (DealItem di : deal.items) {</span>
+<span class="fc" id="L63">            MenuItem m = lookup.apply(di.itemId);</span>
+<span class="fc bfc" id="L64" title="All 2 branches covered.">            if (note.length() &gt; 0) note.append(&quot;, &quot;);</span>
+<span class="fc bfc" id="L65" title="All 2 branches covered.">            note.append(di.qty).append(&quot;x &quot;).append(m != null ? m.name : di.itemId);</span>
+<span class="fc" id="L66">        }</span>
+<span class="fc" id="L67">        CartLine l = new CartLine();</span>
+<span class="fc" id="L68">        l.itemId = DEAL_PREFIX + deal.id;</span>
+<span class="fc" id="L69">        l.name = deal.title;</span>
+<span class="fc" id="L70">        l.unitPrice = deal.dealPrice;</span>
+<span class="fc" id="L71">        l.qty = 1;</span>
+<span class="fc" id="L72">        l.notes = note.toString();</span>
+<span class="fc" id="L73">        l.station = Station.OTHER;</span>
+<span class="fc" id="L74">        l.imageUrl = deal.imageUrl;</span>
+<span class="fc" id="L75">        return l;</span>
+    }
+
+    /**
+     * @param line a cart line
+     * @return an independent copy, so another thread can read it while the original changes
+     */
+    public static CartLine copy(CartLine line) {
+<span class="fc" id="L83">        CartLine c = new CartLine();</span>
+<span class="fc" id="L84">        c.itemId = line.itemId;</span>
+<span class="fc" id="L85">        c.name = line.name;</span>
+<span class="fc" id="L86">        c.unitPrice = line.unitPrice;</span>
+<span class="fc" id="L87">        c.qty = line.qty;</span>
+<span class="fc" id="L88">        c.sizeName = line.sizeName;</span>
+<span class="fc" id="L89">        c.spiceLevel = line.spiceLevel;</span>
+<span class="fc" id="L90">        c.notes = line.notes;</span>
+<span class="fc" id="L91">        c.station = line.station;</span>
+<span class="fc" id="L92">        c.imageUrl = line.imageUrl;</span>
+<span class="fc" id="L93">        c.source = line.source;</span>
+<span class="fc" id="L94">        return c;</span>
+    }
+
+    /** @return true if the line is a deal rather than a single dish */
+    public static boolean isDeal(CartLine line) {
+<span class="fc" id="L99">        String id = line.itemId;</span>
+<span class="fc bfc" id="L100" title="All 4 branches covered.">        return id != null &amp;&amp; id.startsWith(DEAL_PREFIX);</span>
+    }
+
+    /** @return the deal id of a deal line (&quot;deal:abc&quot; gives &quot;abc&quot;), or null for a normal dish */
+    public static String dealId(CartLine line) {
+<span class="fc" id="L105">        String id = line.itemId;</span>
+<span class="pc bpc" id="L106" title="2 of 4 branches missed.">        return id != null &amp;&amp; id.startsWith(DEAL_PREFIX) ? id.substring(DEAL_PREFIX.length()) : null;</span>
+    }
+
+    private static String blankToNull(String s) {
+<span class="fc bfc" id="L110" title="All 4 branches covered.">        return s == null || s.trim().isEmpty() ? null : s.trim();</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

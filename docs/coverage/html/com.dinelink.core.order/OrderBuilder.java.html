@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>OrderBuilder.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">core</a> &gt; <a href="index.source.html" class="el_package">com.dinelink.core.order</a> &gt; <span class="el_source">OrderBuilder.java</span></div><h1>OrderBuilder.java</h1><pre class="source lang-java linenums">package com.dinelink.core.order;
+
+import com.dinelink.core.cart.CartLineFactory;
+import com.dinelink.core.exception.OrderValidationException;
+import com.dinelink.core.model.CartLine;
+import com.dinelink.core.util.Contract;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.function.Predicate;
+
+/**
+ * BUILDER pattern: assembles the Firestore document for a new order step by step and checks it
+ * before it is sent.
+ *
+ * &lt;p&gt;An order needs a session, a table, who placed it, the cart lines, a note and two availability
+ * checks. Before, all of this was done inside one 59-line method of {@code GuestViewModel}. The
+ * builder gives each part a named step, so the ViewModel now reads like a sentence:&lt;/p&gt;
+ * &lt;pre&gt;
+ *   Map&amp;lt;String, Object&amp;gt; order = new OrderBuilder()
+ *           .session(sessionId).table(tableId, tableNumber).placedBy(uid, name)
+ *           .lines(cart).note(note)
+ *           .dishAvailable(id -&amp;gt; ...).dealActive(id -&amp;gt; ...)
+ *           .build();
+ * &lt;/pre&gt;
+ */
+<span class="fc" id="L29">public class OrderBuilder {</span>
+
+    /** Most cart lines allowed in one order. */
+    public static final int MAX_LINES = 30;
+    /** Shown when the cart is empty. */
+    public static final String MSG_EMPTY = &quot;Your cart is empty.&quot;;
+    /** Shown when the cart has more than {@link #MAX_LINES} lines. */
+    public static final String MSG_TOO_MANY = &quot;Too many lines in one order (max &quot; + MAX_LINES + &quot;).&quot;;
+    private static final String MSG_GONE = &quot; is no longer available. Remove it from your cart.&quot;;
+
+    private String sessionId;
+    private String tableId;
+    private int tableNumber;
+    private String placedByUid;
+    private String placedByName;
+    private String note;
+<span class="fc" id="L45">    private final List&lt;CartLine&gt; lines = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L46">    private Predicate&lt;String&gt; dishAvailable = id -&gt; true;</span>
+<span class="pc" id="L47">    private Predicate&lt;String&gt; dealActive = id -&gt; true;</span>
+
+    /** @param sessionId the table visit this order belongs to */
+    public OrderBuilder session(String sessionId) {
+<span class="fc" id="L51">        this.sessionId = sessionId;</span>
+<span class="fc" id="L52">        return this;</span>
+    }
+
+    /**
+     * @param tableId     e.g. &quot;T04&quot;
+     * @param tableNumber e.g. 4
+     */
+    public OrderBuilder table(String tableId, int tableNumber) {
+<span class="fc" id="L60">        this.tableId = tableId;</span>
+<span class="fc" id="L61">        this.tableNumber = tableNumber;</span>
+<span class="fc" id="L62">        return this;</span>
+    }
+
+    /**
+     * @param uid  user id of the guest who pressed &quot;Place order&quot;
+     * @param name the guest's name at the table
+     */
+    public OrderBuilder placedBy(String uid, String name) {
+<span class="fc" id="L70">        this.placedByUid = uid;</span>
+<span class="fc" id="L71">        this.placedByName = name;</span>
+<span class="fc" id="L72">        return this;</span>
+    }
+
+    /** @param cartLines the lines to order (copied) */
+    public OrderBuilder lines(List&lt;CartLine&gt; cartLines) {
+<span class="fc" id="L77">        lines.clear();</span>
+<span class="fc bfc" id="L78" title="All 2 branches covered.">        if (cartLines != null) lines.addAll(cartLines);</span>
+<span class="fc" id="L79">        return this;</span>
+    }
+
+    /** @param note the guest's note for the whole order; blank means none */
+    public OrderBuilder note(String note) {
+<span class="fc bfc" id="L84" title="All 4 branches covered.">        this.note = note == null || note.trim().isEmpty() ? null : note.trim();</span>
+<span class="fc" id="L85">        return this;</span>
+    }
+
+    /** @param check answers &quot;is this dish id on the menu and not sold out?&quot; */
+    public OrderBuilder dishAvailable(Predicate&lt;String&gt; check) {
+<span class="fc" id="L90">        this.dishAvailable = check;</span>
+<span class="fc" id="L91">        return this;</span>
+    }
+
+    /** @param check answers &quot;is this deal id still active?&quot; */
+    public OrderBuilder dealActive(Predicate&lt;String&gt; check) {
+<span class="fc" id="L96">        this.dealActive = check;</span>
+<span class="fc" id="L97">        return this;</span>
+    }
+
+    /**
+     * Checks the order and builds the Firestore fields.
+     *
+     * &lt;p&gt;&lt;b&gt;Preconditions:&lt;/b&gt; session, table and placedBy were set (a programming error if not).&lt;br&gt;
+     * &lt;b&gt;Postconditions:&lt;/b&gt; one item per cart line, and {@code subtotal} equals the sum of
+     * {@code qty * unitPrice} of the items.&lt;/p&gt;
+     *
+     * @return the order fields; {@code OrderRepository.placeOrder} adds status and createdAt
+     * @throws OrderValidationException if the guest must change the cart first (message is for the guest)
+     * @throws IllegalStateException    if a required step was skipped
+     */
+    public Map&lt;String, Object&gt; build() throws OrderValidationException {
+<span class="pc bpc" id="L112" title="1 of 6 branches missed.">        if (sessionId == null || tableId == null || placedByUid == null) {</span>
+<span class="fc" id="L113">            throw new IllegalStateException(&quot;session, table and placedBy must be set before build()&quot;);</span>
+        }
+<span class="fc bfc" id="L115" title="All 2 branches covered.">        if (lines.isEmpty()) throw new OrderValidationException(MSG_EMPTY);</span>
+<span class="fc bfc" id="L116" title="All 2 branches covered.">        if (lines.size() &gt; MAX_LINES) throw new OrderValidationException(MSG_TOO_MANY);</span>
+
+<span class="fc" id="L118">        List&lt;Map&lt;String, Object&gt;&gt; items = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L119">        int subtotal = 0;</span>
+<span class="fc bfc" id="L120" title="All 2 branches covered.">        for (CartLine line : lines) {</span>
+<span class="fc" id="L121">            requireAvailable(line);</span>
+<span class="fc" id="L122">            items.add(itemFields(line));</span>
+<span class="fc" id="L123">            subtotal += line.lineTotal();</span>
+<span class="fc" id="L124">        }</span>
+
+<span class="fc" id="L126">        Map&lt;String, Object&gt; order = new HashMap&lt;&gt;();</span>
+<span class="fc" id="L127">        order.put(&quot;sessionId&quot;, sessionId);</span>
+<span class="fc" id="L128">        order.put(&quot;tableId&quot;, tableId);</span>
+<span class="fc" id="L129">        order.put(&quot;tableNumber&quot;, tableNumber);</span>
+<span class="fc" id="L130">        order.put(&quot;placedByUid&quot;, placedByUid);</span>
+<span class="fc" id="L131">        order.put(&quot;placedByName&quot;, placedByName);</span>
+<span class="fc" id="L132">        order.put(&quot;items&quot;, items);</span>
+<span class="fc" id="L133">        order.put(&quot;subtotal&quot;, subtotal);</span>
+<span class="fc" id="L134">        order.put(&quot;note&quot;, note);</span>
+<span class="fc" id="L135">        order.put(&quot;source&quot;, CartLineFactory.SOURCE_MANUAL);</span>
+
+<span class="pc bpc" id="L137" title="1 of 2 branches missed.">        Contract.ensure(items.size() == lines.size(), &quot;one item per cart line&quot;);</span>
+<span class="fc" id="L138">        return order;</span>
+    }
+
+    private void requireAvailable(CartLine line) throws OrderValidationException {
+<span class="fc bfc" id="L142" title="All 2 branches covered.">        boolean ok = CartLineFactory.isDeal(line)</span>
+<span class="fc" id="L143">                ? dealActive.test(CartLineFactory.dealId(line))</span>
+<span class="fc" id="L144">                : dishAvailable.test(line.itemId);</span>
+<span class="fc bfc" id="L145" title="All 2 branches covered.">        if (!ok) throw new OrderValidationException(line.name + MSG_GONE);</span>
+<span class="fc" id="L146">    }</span>
+
+    private static Map&lt;String, Object&gt; itemFields(CartLine l) {
+<span class="fc" id="L149">        Map&lt;String, Object&gt; it = new HashMap&lt;&gt;();</span>
+<span class="fc" id="L150">        it.put(&quot;itemId&quot;, l.itemId);</span>
+<span class="fc" id="L151">        it.put(&quot;name&quot;, l.name);</span>
+<span class="fc" id="L152">        it.put(&quot;qty&quot;, l.qty);</span>
+<span class="fc" id="L153">        it.put(&quot;unitPrice&quot;, l.unitPrice);</span>
+<span class="fc" id="L154">        it.put(&quot;sizeName&quot;, l.sizeName);</span>
+<span class="fc" id="L155">        it.put(&quot;spiceLevel&quot;, l.spiceLevel);</span>
+<span class="fc" id="L156">        it.put(&quot;notes&quot;, l.notes);</span>
+<span class="fc" id="L157">        it.put(&quot;station&quot;, l.station);</span>
+<span class="fc" id="L158">        return it;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

@@ -1,0 +1,116 @@
+// core/build.gradle - the shared Android LIBRARY used by both apps.
+// It holds everything the guest and staff apps have in common: models, Firebase repositories,
+// bill / prep-time logic, theme, icons and shared UI helpers. It has no launcher screen.
+plugins {
+    alias(libs.plugins.android.library)
+    id 'jacoco'
+}
+
+android {
+    namespace 'com.dinelink.core'
+    compileSdk 36
+    buildToolsVersion '35.0.0'
+
+    defaultConfig {
+        minSdk 24
+        // Keeps the Firestore model classes safe from R8 in every app that uses this library.
+        consumerProguardFiles 'consumer-rules.pro'
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    buildFeatures {
+        viewBinding true
+    }
+
+    buildTypes {
+        debug {
+            // Records which lines the unit tests run, for the JaCoCo report below.
+            enableUnitTestCoverage true
+        }
+    }
+
+    testOptions {
+        unitTests.returnDefaultValues = true
+        unitTests.all {
+            // Assertions (postconditions and invariants) are checked while the tests run.
+            enableAssertions = true
+        }
+    }
+}
+
+dependencies {
+    // "api" = the apps can use these libraries too, without listing them again.
+    // Firebase (versions come from the BoM)
+    api platform(libs.firebase.bom)
+    api libs.firebase.auth
+    api libs.firebase.firestore
+
+    // AndroidX + Material
+    api libs.appcompat
+    api libs.material
+    api libs.constraintlayout
+    api libs.recyclerview
+    api libs.lifecycle.viewmodel
+    api libs.lifecycle.livedata
+
+    // Networking (TheMealDB) and images
+    api libs.okhttp
+    api libs.picasso
+
+    // Unit tests (right-click core/src/test > Run 'Tests')
+    testImplementation libs.junit
+    testImplementation libs.org.json
+}
+
+// ---------------------------------------------------------------------------------------------
+// JaCoCo coverage of the CORE LOGIC (Phase B target: 70 % line coverage).
+//   ./gradlew :core:jacocoCoreLogicReport
+//   report: core/build/reports/jacoco/coreLogic/html/index.html
+// Left out, as the brief allows for GUI code: Android screens and views (ui, databinding,
+// NotificationHelper, Prefs, DineLinkApp) and the Firebase repositories (data), which need a
+// phone or the Firestore emulator and are tested by firebase/rules-test instead.
+// ---------------------------------------------------------------------------------------------
+def coreLogicExcludes = [
+        '**/R.class', '**/R$*.class', '**/BuildConfig.*', '**/databinding/**',
+        '**/core/ui/**', '**/core/data/**', '**/DineLinkApp.class',
+        '**/util/NotificationHelper*', '**/util/Prefs*'
+]
+
+tasks.register('jacocoCoreLogicReport', JacocoReport) {
+    group = 'verification'
+    description = 'Line coverage of the core logic (models, bill, order, cart, report, util).'
+    dependsOn 'testDebugUnitTest'
+    executionData.from(fileTree(layout.buildDirectory) { include 'outputs/unit_test_code_coverage/debugUnitTest/*.exec' })
+    classDirectories.from(fileTree(layout.buildDirectory.dir('intermediates/javac/debug/compileDebugJavaWithJavac/classes')) {
+        exclude coreLogicExcludes
+    })
+    sourceDirectories.from(files('src/main/java'))
+    reports {
+        html.required = true
+        xml.required = true
+        html.outputLocation = layout.buildDirectory.dir('reports/jacoco/coreLogic/html')
+        xml.outputLocation = layout.buildDirectory.file('reports/jacoco/coreLogic/report.xml')
+    }
+}
+
+// Quality gate: the build fails if core-logic line coverage drops below 70 %.
+tasks.register('jacocoCoreLogicCheck', JacocoCoverageVerification) {
+    group = 'verification'
+    dependsOn 'jacocoCoreLogicReport'
+    executionData.from(fileTree(layout.buildDirectory) { include 'outputs/unit_test_code_coverage/debugUnitTest/*.exec' })
+    classDirectories.from(fileTree(layout.buildDirectory.dir('intermediates/javac/debug/compileDebugJavaWithJavac/classes')) {
+        exclude coreLogicExcludes
+    })
+    violationRules {
+        rule {
+            limit {
+                counter = 'LINE'
+                minimum = 0.70
+            }
+        }
+    }
+}

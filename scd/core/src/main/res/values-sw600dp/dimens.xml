@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tablets: four-column menu and a wider floor map. -->
+<resources>
+    <integer name="menu_columns">4</integer>
+    <integer name="floor_columns">4</integer>
+    <!-- Kitchen board: true shows all three columns side by side -->
+    <bool name="kitchen_wide">true</bool>
+</resources>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Changelog</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<nav class="top"><a href="index.html">&larr; All documents</a></nav>
+<header id="title-block-header">
+<h1 class="title">Changelog</h1>
+</header>
+<h1 id="changelog">Changelog</h1>
+<p>All notable changes to DineLink. Versions follow <a
+href="https://semver.org">semantic versioning</a>
+(MAJOR.MINOR.PATCH).</p>
+<h2 id="100---2026-12-19">[1.0.0] - 2026-12-19</h2>
+<p>First stable release for SE321.</p>
+<h3 id="added">Added</h3>
+<ul>
+<li>Design patterns: Builder (<code>OrderBuilder</code>), Factory
+(<code>CartLineFactory</code>, <code>SplitStrategies</code>), Adapter
+(<code>FirestoreListeners</code>), Strategy (bill split), State (order
+lifecycle), Observer (<code>Cart</code> → ViewModel and autosaver).</li>
+<li>Background cart autosave on its own thread
+(<code>CartAutoSaver</code>); the cart is now kept in
+<code>cart.json</code>. Carts saved by older versions are moved over
+once.</li>
+<li>Custom exceptions <code>OrderValidationException</code>,
+<code>IllegalOrderTransitionException</code>,
+<code>CartStorageException</code>.</li>
+<li>Preconditions, postconditions and invariants
+(<code>Contract.ensure</code>) in <code>BillCalculator</code>,
+<code>PrepEstimator</code>, <code>Cart</code> and
+<code>OrderBuilder</code>.</li>
+<li><code>SalesReport</code>: owner dashboard numbers worked out with
+Java streams.</li>
+<li>103 new unit tests (128 in total), JaCoCo core-logic coverage
+report, and a 70 % coverage gate.</li>
+<li>GitHub Actions CI (<code>.github/workflows/build.yml</code>): tests,
+coverage gate and APK on every push and pull request.</li>
+<li>Documentation in <code>docs/</code>.</li>
+</ul>
+<h3 id="changed">Changed</h3>
+<ul>
+<li>Logging uses <code>java.util.logging</code> everywhere instead of
+<code>android.util.Log</code>.</li>
+<li>Waiter and kitchen status buttons check the order's state first; a
+stale tap shows "This order has already moved on" instead of a generic
+error.</li>
+<li>Long methods split up (<code>DemoDataSeeder.seed</code>,
+<code>DealsFragment.edit</code>, <code>MenuItemEditFragment.save</code>,
+<code>DashboardFragment.renderNumbers</code>,
+<code>GuestViewModel.placeOrder</code>).</li>
+<li>Duplicated UI code moved into <code>OrderCardActions</code>,
+<code>OwnerListHeader</code> and
+<code>StaffSession.showAccountMenu</code>.</li>
+<li>Best-seller ties on the dashboard are sorted by name, so the list no
+longer changes order between refreshes.</li>
+</ul>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li>Exceptions that were silently swallowed (cart save and load,
+TheMealDB parsing, install referrer, QR drawing) are now handled and
+logged. See <code>docs/defects.md</code>.</li>
+</ul>
+<h3 id="known-issues">Known issues</h3>
+<ul>
+<li>Notifications only arrive while the app is open (no server push on
+the free Firebase plan).</li>
+<li>AI features (menu assistant, voice ordering, review insights) and
+menu translation are future scope.</li>
+</ul>
+<h3 id="how-to-run">How to run</h3>
+<p>Install <code>DineLink-1.0.0.apk</code> on an Android 7.0+ phone
+(<code>adb install DineLink-1.0.0.apk</code>, or open the file on the
+phone and allow installing from this source). To build it yourself, see
+README.md.</p>
+</body>
+</html>

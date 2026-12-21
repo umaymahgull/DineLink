@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- DineLink logo from the mockups: gold tile with a charcoal table "QR" mark. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="40dp" android:height="40dp"
+    android:viewportWidth="40" android:viewportHeight="40">
+    <path android:fillColor="#E6C08A"
+        android:pathData="M9,0h22a9,9 0,0 1,9 9v22a9,9 0,0 1,-9 9h-22a9,9 0,0 1,-9 -9v-22a9,9 0,0 1,9 -9z" />
+    <path android:strokeColor="#1C1C1C" android:strokeWidth="3"
+        android:pathData="M20,8.5a11.5,11.5 0,1 1,0 23a11.5,11.5 0,1 1,0 -23z" />
+    <path android:fillColor="#1C1C1C"
+        android:pathData="M17,15.5h6a1.5,1.5 0,0 1,1.5 1.5v6a1.5,1.5 0,0 1,-1.5 1.5h-6a1.5,1.5 0,0 1,-1.5 -1.5v-6a1.5,1.5 0,0 1,1.5 -1.5z" />
+    <path android:fillColor="#E6C08A" android:pathData="M18,18h4v4h-4z" />
+</vector>

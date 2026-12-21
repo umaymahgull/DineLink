@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Rounded pill used by status chips. The colour is changed in code (StatusChip). -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <solid android:color="@color/tag_bg" />
+    <corners android:radius="999dp" />
+</shape>

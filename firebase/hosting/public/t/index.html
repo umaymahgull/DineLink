@@ -1,0 +1,67 @@
+<!doctype html>
+<!--
+  DineLink table link: https://YOUR_PROJECT.web.app/t/T04
+  - App installed: Android App Links open the guest app straight away; this page is never shown.
+  - Not installed: send the guest to the Play Store with the table in the install referrer,
+    or (no Play Store account) offer the APK download. Edit the two settings below.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DineLink - Open your table</title>
+  <style>
+    :root { --pine: #143D32; --saffron: #E8A22A; --ink: #F1F6F2; --muted: #B5CBC0; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+           background: var(--pine); color: var(--ink); font-family: system-ui, sans-serif; padding: 24px; }
+    main { max-width: 380px; width: 100%; text-align: center; }
+    h1 { font-family: Georgia, serif; font-weight: normal; font-size: 30px; margin: 12px 0 4px; }
+    p { color: var(--muted); line-height: 1.5; }
+    .btn { display: block; padding: 14px 18px; border-radius: 10px; text-decoration: none; font-weight: 600;
+           margin-top: 12px; }
+    .primary { background: var(--saffron); color: #2A1A00; }
+    .secondary { border: 1px solid var(--muted); color: var(--ink); }
+    .small { font-size: 13px; }
+    .logo { font-family: Georgia, serif; font-size: 22px; }
+  </style>
+</head>
+<body>
+<main>
+  <div class="logo">DineLink</div>
+  <h1 id="title">Opening your table</h1>
+  <p id="text">Install the DineLink app to see the menu and order from your table.</p>
+
+  <a id="store" class="btn primary" href="#">Get DineLink on Google Play</a>
+  <a id="apk" class="btn secondary" href="/apk/dinelink-guest.apk" hidden>Download the APK</a>
+  <p id="apkNote" class="small" hidden>Your phone will ask you to allow "install unknown apps". After installing,
+    open the app and type your table number.</p>
+</main>
+<script>
+  // ---- settings ----
+  var PACKAGE = "com.dinelink.guest";
+  // true while the app is not on Google Play yet: show the APK download instead
+  var USE_APK = false;
+  // -------------------
+
+  // Table id from the address: /t/T04 -> "T04" (only letters and digits are kept)
+  var parts = location.pathname.split("/").filter(Boolean);
+  var tableId = (parts[parts.length - 1] || "").replace(/[^A-Za-z0-9]/g, "").toUpperCase();
+  var number = parseInt(tableId.replace(/\D/g, ""), 10);
+  if (number) document.getElementById("title").textContent = "Table " + number;
+
+  var storeUrl = "https://play.google.com/store/apps/details?id=" + PACKAGE
+      + (tableId ? "&referrer=" + encodeURIComponent("table=" + tableId) : "");
+  document.getElementById("store").href = storeUrl;
+
+  if (USE_APK) {
+    document.getElementById("store").hidden = true;
+    document.getElementById("apk").hidden = false;
+    document.getElementById("apkNote").hidden = false;
+  } else {
+    // Give App Links a moment, then go to the Play Store
+    setTimeout(function () { location.href = storeUrl; }, 1500);
+  }
+</script>
+</body>
+</html>
