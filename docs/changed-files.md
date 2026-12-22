@@ -107,3 +107,7 @@
 - `staff/src/main/java/com/dinelink/staff/TablesFragment.java`
 - `staff/src/main/java/com/dinelink/staff/WaiterActivity.java`
 - `staff/src/main/java/com/dinelink/staff/WaiterViewModel.java`
+## Documentation workflow
+- Created the `feature/project-documentation` branch for documentation updates.
+- Reviewed the existing project documentation before making changes.
+- Used a separate feature branch to prepare changes for review through a Pull Request into `main`.
