@@ -32,3 +32,14 @@ First stable release for SE321.
 
 ### How to run
 Install `DineLink-1.0.0.apk` on an Android 7.0+ phone (`adb install DineLink-1.0.0.apk`, or open the file on the phone and allow installing from this source). To build it yourself, see README.md.
+
+### Release verification checklist
+
+Before publishing a release, verify:
+
+- [ ] Android APK builds successfully.
+- [ ] Automated unit tests pass.
+- [ ] JaCoCo coverage meets the configured threshold.
+- [ ] Release notes and version number are reviewed.
+- [ ] Git tag matches the release version.
+- [ ] APK is attached to the GitHub Release.
